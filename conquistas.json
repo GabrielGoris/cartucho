@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "gerado": "2026-11-24T12:20:48.366Z",
+ "gerado": "2026-11-30T19:44:56.173Z",
  "jogos": [
   {
    "repos": [
@@ -16,6 +16,14 @@
    ],
    "procurar": [
     "trophies.jsonl"
+   ]
+  },
+  {
+   "repos": [
+    "CaduGimenes/SanctuaryPort"
+   ],
+   "procurar": [
+    "trophies.txt"
    ]
   },
   {
@@ -44,6 +52,23 @@
   },
   {
    "repos": [
+    "Dittobyte/Recompia"
+   ],
+   "procurar": [
+    "achievement-counts.json",
+    "earned.tsv"
+   ]
+  },
+  {
+   "repos": [
+    "djrobson5/Hellmouth-buffy-recomp"
+   ],
+   "procurar": [
+    "achievements.txt"
+   ]
+  },
+  {
+   "repos": [
     "fabioap-cpu/Burnout-Revenge-Recomp"
    ],
    "procurar": [
@@ -64,15 +89,6 @@
    ],
    "procurar": [
     "achievements.toml"
-   ]
-  },
-  {
-   "repos": [
-    "featureJosh/Recompia"
-   ],
-   "procurar": [
-    "achievement-counts.json",
-    "earned.tsv"
    ]
   },
   {
@@ -117,6 +133,15 @@
    ],
    "procurar": [
     "achievements.txt"
+   ]
+  },
+  {
+   "repos": [
+    "Grissyelda/dx-rust"
+   ],
+   "procurar": [
+    "achievements.txt",
+    "achievements_global.txt"
    ]
   },
   {
@@ -219,6 +244,15 @@
   },
   {
    "repos": [
+    "Revivedx/SavageWindRecomp"
+   ],
+   "procurar": [
+    "achievement-rewards.txt",
+    "achievements.txt"
+   ]
+  },
+  {
+   "repos": [
     "Ryu7w7/OCTR-NitroFueled-PC"
    ],
    "procurar": [
@@ -235,7 +269,9 @@
    "repos": [
     "saulob/dragons-crown-pro-pc"
    ],
-   "nota": "formato binário: trophy_key.bin"
+   "procurar": [
+    "leaderboards_trophy_sync.txt"
+   ]
   },
   {
    "repos": [
@@ -277,6 +313,14 @@
    ],
    "procurar": [
     "achievements.txt"
+   ]
+  },
+  {
+   "repos": [
+    "TekRantGaming/Battlefield-1943-Reborn"
+   ],
+   "procurar": [
+    "achievements.toml"
    ]
   },
   {
