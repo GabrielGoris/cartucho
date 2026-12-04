@@ -32,6 +32,10 @@
     "griby-man/bardown": {
       "nombre": "NHL 14",
       "consola": "x360"
+    },
+    "Buyukcaglar/NFSSE": {
+      "nombre": "The Need for Speed: Special Edition",
+      "consola": "pc"
     }
   }
 }

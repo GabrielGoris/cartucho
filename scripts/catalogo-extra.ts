@@ -112,7 +112,7 @@ async function getIgdbToken() {
   return ((await r.json()) as { access_token?: string }).access_token ?? null;
 }
 
-async function resolveIgdbTitle(title: string, platform: string | null): Promise<string | null> {
+async function resolveIgdbGame(title: string, platform: string | null): Promise<IgdbGame | null> {
   if (!igdbTok) return null;
   const wait = igdbAt + 300 - Date.now();
   if (wait > 0) await sleep(wait);
@@ -128,7 +128,7 @@ async function resolveIgdbTitle(title: string, platform: string | null): Promise
     });
     if (!r.ok) return null;
     const games = (await r.json()) as IgdbGame[];
-    return matchIgdb(title, platform, games)?.name ?? null;
+    return matchIgdb(title, platform, games) ?? matchIgdb(title, null, games);
   } catch { return null; }
 }
 
@@ -146,6 +146,7 @@ const VIA_TAIL = String.raw`(?:via|using|built\s+with|made\s+(?:by|with))\b`;
 
 function stripExtracted(raw: string): string {
   return raw
+    .replace(/^(?:(?:unofficial|native|experimental|static)\s+)*(?:(?:pc|windows(?:\s+x64)?|linux)\s+)*ports?\s+of\s+/i, '')
     .replace(/^(?:the\s+)?(?:(?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube|original\s+xbox)\s+)?(?:\([^)]*\)\s*)?games?\s+/i, '')
     .replace(/\s*\([^)]*\)\s*(?:static\s*)?$/gi, '')
     .replace(new RegExp(String.raw`\s+${PLAT_TAIL}.*$`, 'i'), '')
@@ -159,21 +160,26 @@ function stripExtracted(raw: string): string {
 export function extractTitleFromDesc(desc: string | null | undefined): string | null {
   if (!desc) return null;
   const s = desc.replace(/\s+/g, ' ').trim();
-  const patterns = [
+  const ofPatterns = [
     new RegExp(String.raw`(?:static\s+)?recompilation\s+of\s+(?:the\s+(?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube|original\s+xbox)\s+version\s+of\s+)?([^;?]+?)(?:\.\s|\s+${PLAT_TAIL}|\s+${VIA_TAIL}|\s*\((?:xbox|ps2|ps3|n64|wii|switch|gamecube|psp|dreamcast|19\d\d|20\d\d)|$)`, 'i'),
     new RegExp(String.raw`(?:unofficial\s+|native\s+)?(?:pc\s+|windows(?:\s+x64)?\s+)?(?:and\s+linux\s+)?ports?\s*(?:\([^)]*\)\s*)?of\s+([^;?]+?)(?:\.\s|\s+${PLAT_TAIL}|\s+${VIA_TAIL}|\s*,|\s*\((?:xbox|ps2|ps3|n64|wii|switch|gamecube|psp|dreamcast|19\d\d|20\d\d)|$)`, 'i'),
+  ];
+  const headPatterns = [
     /^play\s+([^.;?]+?)\s+natively\b/i,
     /^([^.;?]{3,80}?)\s*(?:\((?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube|psp|xbox|dreamcast|dos)[^)]*\)|,?\s*(?:statically|natively)\s+recompiled\b|\s+for\s+(?:the\s+)?(?:original\s+)?(?:xbox|ps2|ps3|n64|wii|switch|gamecube|psp|dreamcast)\s*,\s*recompiled\b|native\s+pc\s+port\b|(?:pc\s+)?recompilation\b)/i,
   ];
-  const hits: { idx: number; title: string }[] = [];
-  for (const re of patterns) {
-    const m = s.match(re);
-    if (!m?.[1] || m.index == null) continue;
-    const first = m[1].split(/\s+and\s+(?=[A-Z0-9])/)[0]!;
-    const t = stripExtracted(first);
-    if (t.length >= 2 && t.length <= 80 && !/^(a|an)\s+/i.test(t) && !GENERIC_TITLE.test(t)) hits.push({ idx: m.index, title: t });
-  }
-  return hits.sort((a, b) => a.idx - b.idx)[0]?.title ?? null;
+  const pick = (list: RegExp[]) => {
+    const hits: { idx: number; title: string }[] = [];
+    for (const re of list) {
+      const m = s.match(re);
+      if (!m?.[1] || m.index == null) continue;
+      const first = m[1].split(/\s+and\s+(?=[A-Z0-9])/)[0]!;
+      const t = stripExtracted(first);
+      if (t.length >= 2 && t.length <= 80 && !/^(a|an)\s+/i.test(t) && !GENERIC_TITLE.test(t)) hits.push({ idx: m.index, title: t });
+    }
+    return hits.sort((a, b) => a.idx - b.idx)[0]?.title ?? null;
+  };
+  return pick(ofPatterns) ?? pick(headPatterns);
 }
 
 function hasPcBinary(assets: Asset[]): boolean {
@@ -228,11 +234,12 @@ async function main() {
     const fromDesc = extractTitleFromDesc(repo.description);
     const fallbackTitle = cleanTitle(repo.name);
     let nombre = aj?.nombre ?? fromDesc ?? fallbackTitle;
-    if (!aj?.nombre) {
+    if (!aj?.nombre && igdbTok) {
       const plat = artPlatform(cid, CONSOLE_NAME[cid] ?? consola);
-      nombre = (await resolveIgdbTitle(nombre, plat))
-        ?? (fromDesc && fromDesc !== fallbackTitle ? await resolveIgdbTitle(fallbackTitle, plat) : null)
-        ?? nombre;
+      const matched = (await resolveIgdbGame(nombre, plat))
+        ?? (fromDesc && fromDesc !== fallbackTitle ? await resolveIgdbGame(fallbackTitle, plat) : null);
+      if (!matched?.name) continue;
+      nombre = matched.name;
     }
     entradas.push({
       entry: `gh:${key}`,
