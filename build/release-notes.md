@@ -1,12 +1,9 @@
-## Cartucho 1.5.3
+## Cartucho 1.6.0
 
-### Capa do seu jeito
+### Adicionar pelo GitHub
 
-- Dá para trocar a capa de qualquer jogo: na página do jogo, clique na capa (ou vá em **Mais opções → Trocar a capa**, pelo controle) e escolha uma imagem PNG, JPG, WEBP ou GIF.
-- A capa nova aparece em todo lugar: biblioteca, fileiras dos consoles e página do jogo. Ela continua lá mesmo se você desinstalar e instalar o jogo de novo.
-- **Mais opções → Voltar para a capa original** desfaz a troca.
-- A janela de escolher arquivo do Cartucho, a que funciona com o controle, agora também mostra imagens e tem atalho para a pasta Imagens.
+- Novo botão **Adicionar pelo GitHub** na tela inicial, nos consoles e no menu do Cartucho: cole o link ou `dono/projeto` (por exemplo `kelvynzucco/majistic-recomp`) para baixar a versão mais nova, instalar e passar a receber avisos de atualização.
 
-### Correções
+### Catálogo complementar automático
 
-- Uma capa que falhava ao carregar ficava presa no desenho genérico mesmo quando a imagem chegava depois.
+- O Cartucho agora mescla ao Recompendium um catálogo complementar gerado diariamente com recomps novos de PC encontrados no GitHub, sem duplicar jogos e migrando automaticamente para o catálogo oficial quando o Recompendium passar a incluí-los.
