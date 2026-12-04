@@ -166,6 +166,30 @@ export function App() {
     onData: () => { void qc.invalidateQueries({ queryKey: trpc.games.list.queryKey() }); void qc.invalidateQueries({ queryKey: trpc.achievements.pathKey() }); void qc.invalidateQueries({ queryKey: trpc.library.summary.queryKey() }); },
   }));
 
+  const connectHorizon = useMutation(trpc.horizon.connect.mutationOptions({
+    onSuccess: s => {
+      void qc.invalidateQueries({ queryKey: trpc.horizon.pathKey() });
+      toast({ k: tt('HORIZON CONECTADO'), n: tt('{0} jogos sincronizados', { 0: s.lastCount }), g: tt('Sua biblioteca e horas jogadas estão no Horizon.') });
+    },
+    onError: e => {
+      toast({ k: tt('HORIZON'), n: tt('Não deu para vincular'), g: e.message });
+    },
+  }));
+  const pendingHorizon = useQuery(trpc.horizon.pendingLink.queryOptions());
+  const askHorizonLink = (link: { token: string; url?: string }) => {
+    void askConfirm({
+      title: tt('Deseja vincular ao Horizon?'),
+      text: tt('O Horizon pediu para conectar sua biblioteca do Cartucho e enviar seus jogos e horas jogadas automaticamente.'),
+      ok: tt('Vincular'),
+      cancel: tt('Agora não'),
+    }).then(yes => { if (yes) connectHorizon.mutate(link); });
+  };
+  useEffect(() => { if (pendingHorizon.data && !booting) askHorizonLink(pendingHorizon.data); }, [pendingHorizon.data, booting]);
+  useSubscription(trpc.horizon.onLink.subscriptionOptions(undefined, { onData: link => askHorizonLink(link) }));
+  useSubscription(trpc.horizon.onChanged.subscriptionOptions(undefined, {
+    onData: s => qc.setQueryData(trpc.horizon.state.queryKey(), s),
+  }));
+
   const tvClass = useMemo(() => [
     tvAnim, (inside && HUBS[inside.id]?.hd) || all ? 'hd' : '', s.crtLvl ? '' : 'no-crt', s.flicker && !s.reduce ? '' : 'no-flicker', s.frame ? '' : 'no-frame',
     s.glow ? '' : 'no-glow', s.blur ? '' : 'no-blur', s.reduce ? 'reduce' : '',

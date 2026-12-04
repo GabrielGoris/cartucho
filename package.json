@@ -60,6 +60,14 @@
   "build": {
     "appId": "app.cartucho",
     "productName": "Cartucho",
+    "protocols": [
+      {
+        "name": "Cartucho",
+        "schemes": [
+          "cartucho"
+        ]
+      }
+    ],
     "directories": {
       "output": "release"
     },

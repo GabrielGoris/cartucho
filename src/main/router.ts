@@ -31,10 +31,11 @@ import type { WinCtl, WinState } from './window';
 import type { Background } from './background';
 import { logFile } from './log';
 import type { Updater, UpdState } from './updater';
+import type { HorizonLink, HorizonState, HorizonSync } from './horizon';
 import { setLang, tt } from '@shared/i18n';
 import { bindsFor, cleanBind, readAllBinds, sameBind } from '@shared/binds';
 
-export interface RouterDeps { gog?: import('./gog').GogAccount; mainWindow?: () => BrowserWindow | null; db: DB; ach: AchievementService; ports: Ports; player: Player; art: Artwork; info?: GameInfoService; ingame?: InGame; web?: WebPane; tr: Translator; defaultPortsDir: string; win?: () => WinCtl | null; bg?: () => Background | null; upd?: () => Updater | null }
+export interface RouterDeps { gog?: import('./gog').GogAccount; horizon?: HorizonSync; mainWindow?: () => BrowserWindow | null; db: DB; ach: AchievementService; ports: Ports; player: Player; art: Artwork; info?: GameInfoService; ingame?: InGame; web?: WebPane; tr: Translator; defaultPortsDir: string; win?: () => WinCtl | null; bg?: () => Background | null; upd?: () => Updater | null }
 export const portsDirOf = (d: Pick<RouterDeps, 'db' | 'defaultPortsDir'>) => kvGet(d.db, 'portsDir') || d.defaultPortsDir;
 
 export interface PickRequest { id: number; title: string; kind: 'dir' | 'exe' | 'img'; start: string; explicit: boolean }
@@ -171,6 +172,25 @@ export function createRouter(deps: RouterDeps) {
       setFullScreen: t.procedure.input(z.object({ on: z.boolean() })).mutation(({ input }) => { deps.win?.()?.setFullScreen(input.on); }),
       toggleFullScreen: t.procedure.mutation(() => { deps.win?.()?.toggle(); }),
       overlay: t.procedure.input(z.object({ color: z.string().regex(/^#[0-9a-f]{6}$/i), symbol: z.string().regex(/^#[0-9a-f]{6}$/i) })).mutation(({ input }) => { deps.win?.()?.setOverlay(input.color, input.symbol); }),
+    }),
+
+    horizon: t.router({
+      state: t.procedure.query(() => deps.horizon?.state() ?? { connected: false, url: '', lastSyncedAt: null, lastCount: 0, lastError: null }),
+      connect: t.procedure.input(z.object({ token: z.string(), url: z.string().optional() })).mutation(({ input }) => {
+        if (!deps.horizon) throw new Error('Horizon indisponível.');
+        return deps.horizon.connect(input.token, input.url);
+      }),
+      sync: t.procedure.mutation(() => deps.horizon?.sync()),
+      disconnect: t.procedure.mutation(() => deps.horizon?.disconnect()),
+      pendingLink: t.procedure.query(() => deps.horizon?.consumePendingLink() ?? null),
+      onChanged: t.procedure.subscription(async function* ({ signal }) {
+        if (!deps.horizon) return;
+        for await (const [s] of on(deps.horizon.events, 'changed', { signal })) yield s as HorizonState;
+      }),
+      onLink: t.procedure.subscription(async function* ({ signal }) {
+        if (!deps.horizon) return;
+        for await (const [l] of on(deps.horizon.events, 'link', { signal })) yield l as HorizonLink;
+      }),
     }),
 
     updates: t.router({

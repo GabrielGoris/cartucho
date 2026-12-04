@@ -69,12 +69,43 @@ export function MeOverlay({ onClose }: { onClose: () => void }) {
   const dismiss = useMutation(trpc.achievements.dismiss.mutationOptions({ onSuccess: () => void qc.invalidateQueries({ queryKey: trpc.achievements.recent.pathKey() }) }));
   const drop = (items?: { gameId: string; achId: number }[]) => { sfx.play('back'); dismiss.mutate(items ? { items } : {}); };
   const stats = useQuery(trpc.play.stats.queryOptions());
+  const hz = useQuery(trpc.horizon.state.queryOptions());
+  const hzSync = useMutation(trpc.horizon.sync.mutationOptions({ onSuccess: () => void qc.invalidateQueries({ queryKey: trpc.horizon.pathKey() }) }));
+  const hzDisc = useMutation(trpc.horizon.disconnect.mutationOptions({ onSuccess: () => void qc.invalidateQueries({ queryKey: trpc.horizon.pathKey() }) }));
+  const hzConn = useMutation(trpc.horizon.connect.mutationOptions({ onSuccess: () => { setCode(''); setAskCode(false); void qc.invalidateQueries({ queryKey: trpc.horizon.pathKey() }); } }));
+  const [askCode, setAskCode] = useState(false);
+  const [code, setCode] = useState('');
   const a = summary.data?.achievements, st = stats.data;
   const week = st ? st.days.slice(7).reduce((x, y) => x + y, 0) : 0;
   return (
     <Shell title={me.name.toUpperCase()} onClose={onClose}>
       <div className="hm-big glow">{fmtPlay(st?.totalMs ?? 0)}<small>{tt('{0} nos últimos 7 dias · {1} na biblioteca', { 0: fmtPlay(week * 3600_000), 1: plural(summary.data?.installed ?? 0, tt('jogo'), tt('jogos')) })}</small></div>
       {st && <Bars days={st.days.slice(7)} />}
+      <div className="hm-sub hm-achbar">
+        <span>{tt('HORIZON')}</span><span className="grow" />
+        {hz.data?.connected ? (
+          <>
+            <button data-hf disabled={hzSync.isPending} onClick={() => hzSync.mutate()}>{hzSync.isPending ? tt('Sincronizando…') : tt('Sincronizar agora')}</button>
+            <button data-hf disabled={hzDisc.isPending} onClick={() => hzDisc.mutate()}>{tt('Desconectar')}</button>
+          </>
+        ) : (
+          <button data-hf onClick={() => setAskCode(v => !v)}>{askCode ? tt('Fechar') : tt('Conectar ao Horizon')}</button>
+        )}
+      </div>
+      {hz.data?.connected ? (
+        <p className="dim" style={{ margin: '4px 0 12px', fontSize: 18 }}>
+          {hz.data.lastSyncedAt ? tt('Conectado · {0} jogos · sincronizado {1}', { 0: hz.data.lastCount, 1: ago(hz.data.lastSyncedAt) }) : tt('Conectado ao Horizon.')}
+          {hz.data.lastError ? ` · ${hz.data.lastError}` : ''}
+        </p>
+      ) : askCode ? (
+        <div className="gl-addr" style={{ margin: '6px 0 12px' }}>
+          <input className="gl-path" placeholder={tt('Cole o código gerado no Horizon (crt_…)')} value={code} onChange={e => setCode(e.target.value)} />
+          <button className="btn acc" data-hf disabled={hzConn.isPending || !code.trim()} onClick={() => hzConn.mutate({ token: code.trim() })}>{hzConn.isPending ? tt('Conectando…') : tt('Vincular')}</button>
+        </div>
+      ) : (
+        <p className="dim" style={{ margin: '4px 0 12px', fontSize: 18 }}>{tt('Não conectado. No Horizon, vá em Configurações → Integrações → Conectar Cartucho.')}</p>
+      )}
+      {hzConn.error && <p className="gl-err" style={{ marginBottom: 10 }}>{hzConn.error.message}</p>}
       <div className="hm-sub hm-achbar"><span>{tt('CONQUISTAS · {0} de {1}', { 0: a?.unlocked ?? 0, 1: a?.total ?? 0 })}</span><span className="grow" />
         {!!recent.data?.length && <button data-hf onClick={() => drop()}>{tt('Limpar')}</button>}</div>
       <div className="hm-ach">

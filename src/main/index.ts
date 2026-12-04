@@ -29,6 +29,7 @@ import { getLang, pickLang, setLang, tt } from '@shared/i18n';
 import { fmtPct, isRare } from '@shared/rarity';
 import { setAchNet } from './achievements/net';
 import { GogAccount } from './gog';
+import { HorizonSync, parseHorizonDeepLink } from './horizon';
 
 if (process.env.CARTUCHO_USER_DATA) app.setPath('userData', process.env.CARTUCHO_USER_DATA);
 const lockData = { version: app.getVersion() };
@@ -49,6 +50,7 @@ let win: BrowserWindow | null = null;
 let ctl: WinCtl | null = null;
 let bg: Background | null = null;
 let upd: Updater | null = null;
+let horizon: HorizonSync | null = null;
 
 function appIcon() {
   const ext = process.platform === 'win32' ? 'ico' : 'png';
@@ -87,6 +89,8 @@ app.on('second-instance', (_e, argv, _dir, data) => {
   const key = JSON.stringify(argv.slice(1)), now = Date.now();
   if (key === lastArgs.key && now - lastArgs.at < 12_000) return;
   lastArgs = { key, at: now };
+  const link = argv.map(parseHorizonDeepLink).find(Boolean);
+  if (link) { horizon?.pushLink(link); bg?.show(); return; }
   void bg?.handleArgs(argv).then(played => { if (!played) bg?.show(); });
 });
 let lastArgs = { key: '', at: 0 };
@@ -193,13 +197,27 @@ void app.whenReady().then(async () => {
     });
   });
   const ports = new Ports(db, ach, gh, () => portsDirOf({ db, defaultPortsDir }), player.isRunning);
+  horizon = new HorizonSync(db, ach, ((url, init) => net.fetch(url, init as RequestInit)) as Fetch);
+  if (app.isPackaged) app.setAsDefaultProtocolClient('cartucho');
+  app.on('open-url', (e, url) => {
+    const link = parseHorizonDeepLink(url);
+    if (!link) return;
+    e.preventDefault();
+    horizon?.pushLink(link);
+    bg?.show();
+  });
+  ach.events.on('changed', () => horizon?.scheduleSync());
+  player.events.on('play', () => horizon?.scheduleSync(4000));
   player.events.on('progress', p => ports.events.emit('progress', p));
   wineEvents.on('progress', p => ports.events.emit('progress', p));
   createIPCHandler({
-    router: createRouter({ db, ach, ports, player, art, info, ingame, gog: gogAcc, mainWindow: () => win, web: new WebPane(() => win), win: () => ctl, bg: () => bg, upd: () => upd, tr: new Translator(db, ((url, init) => net.fetch(url, init as RequestInit)) as ConstructorParameters<typeof Translator>[1]), defaultPortsDir }),
+    router: createRouter({ db, ach, ports, player, art, info, ingame, gog: gogAcc, horizon, mainWindow: () => win, web: new WebPane(() => win), win: () => ctl, bg: () => bg, upd: () => upd, tr: new Translator(db, ((url, init) => net.fetch(url, init as RequestInit)) as ConstructorParameters<typeof Translator>[1]), defaultPortsDir }),
     preload: false,
     allow: e => isOurPage(e.senderFrame?.url ?? ''),
   });
+  const startLink = process.argv.map(parseHorizonDeepLink).find(Boolean);
+  if (startLink) horizon.pushLink(startLink);
+  setTimeout(() => horizon?.scheduleSync(0), 10_000);
   bg = new Background(db, () => ctl, player, ach, appIcon() ?? '');
   upd = new Updater(() => { if (bg) bg.quitting = true; });
   bg.hiddenStart = startHidden(process.argv) || !!playArg(process.argv);
