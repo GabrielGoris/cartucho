@@ -118,7 +118,7 @@
 .gv-pills .pill.score { position: relative; min-width: 58px; text-align: center; font-weight: 800; color: #fff; cursor: pointer; transition: transform .12s, box-shadow .12s; }
 .gv-pills .pill.score.hi { background: #1f8a4c; } .gv-pills .pill.score.mid { background: #d8a80d; color: #1b1b1b; } .gv-pills .pill.score.lo { background: #c0392b; }
 .gv-pills .pill.score.on { box-shadow: var(--d-focus); transform: scale(1.06); }
-.gv-pop { display: none; position: absolute; top: calc(100% + 12px); left: 0; z-index: 8; min-width: 360px; padding: 16px 20px; border-radius: 12px; background: var(--d-panel, #1b1d25); color: var(--d-ink); border: 2px solid var(--d-line); box-shadow: 0 12px 32px rgba(0,0,0,.35); text-align: left; font-weight: 400; cursor: default; }
+.gv-pop { display: none; position: absolute; top: calc(100% + 12px); left: 0; z-index: 8; min-width: 360px; padding: 16px 20px; border-radius: 12px; background: var(--gv-solid, #1b1d25); color: var(--d-ink); border: 2px solid var(--d-line); box-shadow: 0 12px 32px rgba(0,0,0,.45); text-align: left; font-weight: 400; cursor: default; }
 .gv-pop b { display: block; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
 .gv-pop span { display: block; font-size: 19px; opacity: .85; }
 .gv-pop small { display: block; margin-top: 10px; font-size: 16px; opacity: .6; }

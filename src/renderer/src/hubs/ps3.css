@@ -12,6 +12,7 @@
 .p3-cats button { color: rgba(255,255,255,.42); display: flex; align-items: center; gap: 12px; transition: color .25s, text-shadow .25s; white-space: nowrap; }
 .p3-cats button .ico { font-size: 0; transition: font-size .25s; }
 .p3-cats button.on { color: #fff; font-weight: 400; text-shadow: 0 0 18px rgba(255,255,255,.65); }
+.p3-cats.focus button.on { border-bottom: 3px solid #fff; padding-bottom: 6px; text-shadow: 0 0 24px #fff; }
 .p3-cats button.on .ico { font-size: 40px; }
 .p3-cats .n { font-size: 18px; color: #fff; background: rgba(255,90,140,.85); border-radius: 999px; padding: 0 9px; text-shadow: none; }
 .p3-st { position: absolute; top: 52px; right: 0; width: 560px; height: 72px; border: 2px solid rgba(255,255,255,.28); border-right: 0; border-radius: 6px 0 0 6px; background: rgba(255,255,255,.07); backdrop-filter: blur(4px); display: flex; align-items: center; gap: 20px; padding: 0 70px 0 30px; font-size: 28px; font-weight: 400; }

@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CONSOLE_NAME, toConsoleId } from '../src/shared/consoles';
 import { type Asset, githubToken, guessAsset } from '../src/main/ports/github';
 import { artPlatform } from '../src/main/artwork/service';
@@ -70,8 +70,8 @@ function isNoiseRepo(repo: GhRepo): boolean {
   const name = repo.name.toLowerCase();
   const desc = (repo.description ?? '').toLowerCase();
   const topics = new Set((repo.topics ?? []).map(t => t.toLowerCase()));
-  if (topics.has('recompiler') || topics.has('decompiler') || topics.has('emulator')) return true;
-  if (/\b(static recompiler|recompiler for|recompiler|decompiler|toolchain|compatibility layer|app store|launcher for|converts .* into native|turns a .* into a native|daily tracking)\b/.test(desc)) return true;
+  if (topics.has('recompiler') || topics.has('decompiler') || topics.has('emulator') || topics.has('sdk')) return true;
+  if (/\b(static recompiler|recompiler for|recompiler|decompiler|toolchain|compatibility layer|app store|launcher for|converts .* into native|turns a .* into a native|daily tracking|tradução|translation|language pack|pacote de idioma|xdelta|artwork|timers?|sdk)\b/.test(desc)) return true;
   if (/\b(nintendo switch|for switch|switch \(homebrew\)|jailbroken ps5|ps5 homebrew)\b/.test(desc) || /-nx$/i.test(name)) return true;
   if (/\b(on iphone|ipad|apple silicon macs|macos only|ios)\b/.test(desc) && !/\b(windows|linux|pc)\b/.test(desc)) return true;
   return false;
@@ -139,12 +139,17 @@ const cleanTitle = (name: string) => name
   .trim()
   .replace(/\b\w/g, c => c.toUpperCase()) || name;
 
+const GENERIC_TITLE = /^(static|experimental(?:\s+static)?|unofficial|native|early|wip|pc|recomp|recompiled|port|custom|how to take.*)$/i;
+
+const PLAT_TAIL = String.raw`(?:for|on|to)\s+(?:the\s+)?(?:windows|linux|pc|macos|steam\s*deck|nintendo|n64|xbox|x360|ps2|ps3|wii|switch|gamecube|psp|dreamcast|64-bit)\b`;
+const VIA_TAIL = String.raw`(?:via|using|built\s+with|made\s+(?:by|with))\b`;
+
 function stripExtracted(raw: string): string {
   return raw
-    .replace(/^(?:the\s+)?(?:(?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube)\s+)?games?\s+/i, '')
-    .replace(/\s*\([^)]*\)\s*$/g, '')
-    .replace(/\s+(?:for|on|to)\s+(?:windows|linux|pc|macos|steam\s*deck|nintendo\s*64|n64|xbox\s*360|x360|ps2|ps3|wii|switch).*$/i, '')
-    .replace(/\s+(?:via|using|with|built\s+with)\s+.*$/i, '')
+    .replace(/^(?:the\s+)?(?:(?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube|original\s+xbox)\s+)?(?:\([^)]*\)\s*)?games?\s+/i, '')
+    .replace(/\s*\([^)]*\)\s*(?:static\s*)?$/gi, '')
+    .replace(new RegExp(String.raw`\s+${PLAT_TAIL}.*$`, 'i'), '')
+    .replace(new RegExp(String.raw`\s+${VIA_TAIL}.*$`, 'i'), '')
     .replace(/\s+(?:native\s+)?pc\s+port.*$/i, '')
     .replace(/\s+\d+(?:\.\d+){1,3}$/, '')
     .replace(/^[\s:–—-]+|[\s:–—.,-]+$/g, '')
@@ -155,17 +160,17 @@ export function extractTitleFromDesc(desc: string | null | undefined): string | 
   if (!desc) return null;
   const s = desc.replace(/\s+/g, ' ').trim();
   const patterns = [
-    /(?:static\s+)?recompilation\s+of\s+(?:the\s+(?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube|original\s+xbox)\s+version\s+of\s+)?([^.!?;]+?)(?:\s+(?:for|on|to|with|via|in)\b|\s*\(|$)/i,
-    /(?:unofficial\s+|native\s+)?(?:pc\s+|windows(?:\s+x64)?\s+)?(?:and\s+linux\s+)?ports?\s+of\s+([^.!?;]+?)(?:\s+(?:for|on|to|with|via|built|made)\b|\s*,|\s*\(|$)/i,
-    /^play\s+([^.!?;]+?)\s+natively\b/i,
-    /^([^.!?;]{3,80}?)\s*(?:\((?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube|psp|xbox|dreamcast|dos)[^)]*\)|(?:statically|natively)\s+recompiled\b|native\s+pc\s+port\b|(?:pc\s+)?recompilation\b)/i,
+    new RegExp(String.raw`(?:static\s+)?recompilation\s+of\s+(?:the\s+(?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube|original\s+xbox)\s+version\s+of\s+)?([^;?]+?)(?:\.\s|\s+${PLAT_TAIL}|\s+${VIA_TAIL}|\s*\((?:xbox|ps2|ps3|n64|wii|switch|gamecube|psp|dreamcast|19\d\d|20\d\d)|$)`, 'i'),
+    new RegExp(String.raw`(?:unofficial\s+|native\s+)?(?:pc\s+|windows(?:\s+x64)?\s+)?(?:and\s+linux\s+)?ports?\s*(?:\([^)]*\)\s*)?of\s+([^;?]+?)(?:\.\s|\s+${PLAT_TAIL}|\s+${VIA_TAIL}|\s*,|\s*\((?:xbox|ps2|ps3|n64|wii|switch|gamecube|psp|dreamcast|19\d\d|20\d\d)|$)`, 'i'),
+    /^play\s+([^.;?]+?)\s+natively\b/i,
+    /^([^.;?]{3,80}?)\s*(?:\((?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube|psp|xbox|dreamcast|dos)[^)]*\)|,?\s*(?:statically|natively)\s+recompiled\b|\s+for\s+(?:the\s+)?(?:original\s+)?(?:xbox|ps2|ps3|n64|wii|switch|gamecube|psp|dreamcast)\s*,\s*recompiled\b|native\s+pc\s+port\b|(?:pc\s+)?recompilation\b)/i,
   ];
   for (const re of patterns) {
     const m = s.match(re);
     if (!m?.[1]) continue;
     const first = m[1].split(/\s+and\s+(?=[A-Z0-9])/)[0]!;
     const t = stripExtracted(first);
-    if (t.length >= 2 && t.length <= 80 && !/^(a|an|the)\s+/i.test(t)) return t;
+    if (t.length >= 2 && t.length <= 80 && !/^(a|an)\s+/i.test(t) && !GENERIC_TITLE.test(t)) return t;
   }
   return null;
 }
@@ -248,4 +253,6 @@ async function main() {
   console.log(`Catálogo extra: ${entradas.length} entradas salvas em ${outFile}`);
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main().catch(e => { console.error(e); process.exit(1); });
+}
