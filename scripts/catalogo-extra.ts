@@ -139,7 +139,7 @@ const cleanTitle = (name: string) => name
   .trim()
   .replace(/\b\w/g, c => c.toUpperCase()) || name;
 
-const GENERIC_TITLE = /^(static|experimental(?:\s+static)?|unofficial|native|early|wip|pc|recomp|recompiled|port|custom|how to take.*)$/i;
+const GENERIC_TITLE = /^(static|experimental(?:\s+static)?|unofficial|native|early|wip|pc|recomp|recompiled|port|custom|how to take.*|(?:the\s+)?original\s+game(?:\s+program)?)$/i;
 
 const PLAT_TAIL = String.raw`(?:for|on|to)\s+(?:the\s+)?(?:windows|linux|pc|macos|steam\s*deck|nintendo|n64|xbox|x360|ps2|ps3|wii|switch|gamecube|psp|dreamcast|64-bit)\b`;
 const VIA_TAIL = String.raw`(?:via|using|built\s+with|made\s+(?:by|with))\b`;
@@ -165,14 +165,15 @@ export function extractTitleFromDesc(desc: string | null | undefined): string | 
     /^play\s+([^.;?]+?)\s+natively\b/i,
     /^([^.;?]{3,80}?)\s*(?:\((?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube|psp|xbox|dreamcast|dos)[^)]*\)|,?\s*(?:statically|natively)\s+recompiled\b|\s+for\s+(?:the\s+)?(?:original\s+)?(?:xbox|ps2|ps3|n64|wii|switch|gamecube|psp|dreamcast)\s*,\s*recompiled\b|native\s+pc\s+port\b|(?:pc\s+)?recompilation\b)/i,
   ];
+  const hits: { idx: number; title: string }[] = [];
   for (const re of patterns) {
     const m = s.match(re);
-    if (!m?.[1]) continue;
+    if (!m?.[1] || m.index == null) continue;
     const first = m[1].split(/\s+and\s+(?=[A-Z0-9])/)[0]!;
     const t = stripExtracted(first);
-    if (t.length >= 2 && t.length <= 80 && !/^(a|an)\s+/i.test(t) && !GENERIC_TITLE.test(t)) return t;
+    if (t.length >= 2 && t.length <= 80 && !/^(a|an)\s+/i.test(t) && !GENERIC_TITLE.test(t)) hits.push({ idx: m.index, title: t });
   }
-  return null;
+  return hits.sort((a, b) => a.idx - b.idx)[0]?.title ?? null;
 }
 
 function hasPcBinary(assets: Asset[]): boolean {
