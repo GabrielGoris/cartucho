@@ -1,10 +1,10 @@
 {
   "formato": 1,
-  "generado": "2026-12-04T17:27:21.032Z",
+  "generado": "2026-12-04T17:50:57.767Z",
   "entradas": [
     {
       "entry": "gh:vnnc1/mk8-online",
-      "nombre": "Experimental static",
+      "nombre": "Mario Kart 8 Deluxe",
       "repo": "Vnnc1/MK8-online",
       "consola": "switch",
       "consola_nombre": "Nintendo Switch",
@@ -49,7 +49,7 @@
     },
     {
       "entry": "gh:mormonftp-hub/gt5-recomp",
-      "nombre": "Gran Turismo 5",
+      "nombre": "Gran Turismo 5 on ps3recomp",
       "repo": "MormonFTP-hub/gt5-recomp",
       "consola": "ps3",
       "consola_nombre": "PlayStation 3",
@@ -58,7 +58,7 @@
       "desc": {
         "en": "Unofficial PC port of Gran Turismo 5 on ps3recomp. Needs your own GT5 disc, EBOOT v1.00, no update: Europe BCES00569 (tested) or US BCUS98114 (untested). Code and tools only: no game files, keys or firmware."
       },
-      "version": "v0.1.177",
+      "version": "v0.1.179",
       "fecha": "2026-12-04",
       "estrellas": 107
     },
@@ -75,7 +75,7 @@
       },
       "version": "v0.3.2",
       "fecha": "2026-11-22",
-      "estrellas": 105
+      "estrellas": 106
     },
     {
       "entry": "gh:destinity13/timesplitters-2-native-recomp-windows-linux-steamdeck",
@@ -108,38 +108,8 @@
       "estrellas": 97
     },
     {
-      "entry": "gh:flippage/gears-of-war-3-recomp",
-      "nombre": "Gears of War 3",
-      "repo": "Flippage/gears-of-war-3-recomp",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "Flippage",
-      "estado": "playable",
-      "desc": {
-        "en": "Gears of War 3 (Xbox 360) statically recompiled to native Windows x64 with the ReXGlue SDK. Bring your own copy of the game; no game files are included."
-      },
-      "version": "v0.3.1",
-      "fecha": "2026-10-30",
-      "estrellas": 89
-    },
-    {
-      "entry": "gh:ivanbarbosafilho/yakuza-kenzan-recomp",
-      "nombre": "Ryuu ga Gotoku Kenzan!",
-      "repo": "IvanBarbosaFilho/Yakuza-Kenzan-Recomp",
-      "consola": "ps3",
-      "consola_nombre": "PlayStation 3",
-      "desarrollador": "IvanBarbosaFilho",
-      "estado": "playable",
-      "desc": {
-        "en": "Unofficial native PC port of Ryu ga Gotoku Kenzan! (PS3, BLJM60064) for Linux and Windows. Statically recompiled with ps3recomp and rendered with Vulkan, with the English fan translation, 30/60/120 FPS options and a launcher that installs from your own copy of the game. No game files included."
-      },
-      "version": "V1.1.0",
-      "fecha": "2026-11-30",
-      "estrellas": 85
-    },
-    {
       "entry": "gh:speedbreakerproject/speedbreaker-carbon",
-      "nombre": "Need for Speed: Most Wanted",
+      "nombre": "Need for Speed: Carbon",
       "repo": "SpeedBreakerProject/speedbreaker-carbon",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
@@ -154,7 +124,7 @@
     },
     {
       "entry": "gh:russophone/tomodachi-ltd-recomp",
-      "nombre": "Unofficial",
+      "nombre": "Tomodachi Life: Living the Dream",
       "repo": "RussoPhone/tomodachi-ltd-recomp",
       "consola": "switch",
       "consola_nombre": "Nintendo Switch",
@@ -199,7 +169,7 @@
     },
     {
       "entry": "gh:buyukcaglar/nfsse",
-      "nombre": "NFSSE",
+      "nombre": "the original game program",
       "repo": "Buyukcaglar/NFSSE",
       "consola": "ps3",
       "consola_nombre": "PlayStation 3",
@@ -258,21 +228,6 @@
       "estrellas": 48
     },
     {
-      "entry": "gh:neguchads/cdos-nintendods-recomp",
-      "nombre": "Castlevania: Dawn of Sorrow",
-      "repo": "Neguchads/cdos-nintendods-recomp",
-      "consola": "nds",
-      "consola_nombre": "Nintendo DS",
-      "desarrollador": "Neguchads",
-      "estado": "playable",
-      "desc": {
-        "en": "Static AOT recompilation of Castlevania: Dawn of Sorrow (Nintendo DS / ACVE) with Direct3D 12 & Vulkan GPU shaders, Dear ImGui menu, in-memory PT-BR patch, and RecompLauncher support."
-      },
-      "version": "v1.4.1",
-      "fecha": "2026-12-02",
-      "estrellas": 46
-    },
-    {
       "entry": "gh:saulob/el-chavo-kart-recompiled",
       "nombre": "El Chavo Kart",
       "repo": "saulob/el-chavo-kart-recompiled",
@@ -288,8 +243,23 @@
       "estrellas": 46
     },
     {
+      "entry": "gh:neguchads/cdos-nintendods-recomp",
+      "nombre": "Static AOT",
+      "repo": "Neguchads/cdos-nintendods-recomp",
+      "consola": "nds",
+      "consola_nombre": "Nintendo DS",
+      "desarrollador": "Neguchads",
+      "estado": "playable",
+      "desc": {
+        "en": "Static AOT recompilation of Castlevania: Dawn of Sorrow (Nintendo DS / ACVE) with Direct3D 12 & Vulkan GPU shaders, Dear ImGui menu, in-memory PT-BR patch, and RecompLauncher support."
+      },
+      "version": "v1.4.1",
+      "fecha": "2026-12-02",
+      "estrellas": 46
+    },
+    {
       "entry": "gh:guuzzeji/otogi-xunchain",
-      "nombre": "Otogi: Myth of Demons",
+      "nombre": "(no emulator) with widescreen, high frame rates and up to 4x resolution",
       "repo": "Guuzzeji/otogi-xunchain",
       "consola": "xbox",
       "consola_nombre": "Xbox",
@@ -438,21 +408,6 @@
       "estrellas": 26
     },
     {
-      "entry": "gh:nikolaygorb/fuserecomp",
-      "nombre": "Fuse",
-      "repo": "nikolaygorb/FuseRecomp",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "nikolaygorb",
-      "estado": "playable",
-      "desc": {
-        "en": "Fuse game (2013) [Xbox360] game static recompilation project based on RexGlue-SDK"
-      },
-      "version": "1.6",
-      "fecha": "2026-12-03",
-      "estrellas": 25
-    },
-    {
       "entry": "gh:elguslml/ghvanhrecomp",
       "nombre": "Guitar Hero: Van Halen",
       "repo": "ElGuslml/GHVanHRecomp",
@@ -499,7 +454,7 @@
     },
     {
       "entry": "gh:thebozos/dc_recomp",
-      "nombre": "Dark Cloud (NTSC-U, SCUS-97111) static",
+      "nombre": "Dark Cloud",
       "repo": "TheBozos/DC_Recomp",
       "consola": "ps2",
       "consola_nombre": "PlayStation 2",
@@ -574,7 +529,7 @@
     },
     {
       "entry": "gh:rash-pro/lionheart",
-      "nombre": "Final Fantasy VIII",
+      "nombre": "Lionheart",
       "repo": "rash-pro/lionheart",
       "consola": "ps1",
       "consola_nombre": "PlayStation",
@@ -588,23 +543,8 @@
       "estrellas": 17
     },
     {
-      "entry": "gh:mtg9t4/strikers-recomp",
-      "nombre": "Mario Strikers: Battle League",
-      "repo": "MTG9T4/strikers-recomp",
-      "consola": "switch",
-      "consola_nombre": "Nintendo Switch",
-      "desarrollador": "MTG9T4",
-      "estado": "experimental",
-      "desc": {
-        "en": "Static recompilation of Mario Strikers: Battle League to native Windows. Bring your own game: setup takes the ExeFS and RomFS you extracted from your own Switch; no game code, data, artwork or keys included, and nothing is decrypted."
-      },
-      "version": "v0.3.0-rc.2",
-      "fecha": "2026-12-04",
-      "estrellas": 17
-    },
-    {
       "entry": "gh:bdragoncore/pommy-recomp",
-      "nombre": "Pommy",
+      "nombre": "Bomberman 64: The Second Attack!",
       "repo": "bdragoncore/pommy-recomp",
       "consola": "n64",
       "consola_nombre": "Nintendo 64",
@@ -693,21 +633,6 @@
       "estrellas": 13
     },
     {
-      "entry": "gh:springah/futari_recomp",
-      "nombre": "Mushihimesama Futari",
-      "repo": "springah/futari_recomp",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "springah",
-      "estado": "playable",
-      "desc": {
-        "en": "Mushihimesama Futari (Xbox 360) recompiled to native Windows and macOS on the ReXGlue SDK, with an opt-in Vulkan renderer (Renut). No game data included: build it from a copy you own."
-      },
-      "version": "v1.5.14",
-      "fecha": "2026-11-29",
-      "estrellas": 13
-    },
-    {
       "entry": "gh:finalpantasy/new-pokemon-snap-recomp",
       "nombre": "New Pokémon Snap",
       "repo": "finalpantasy/new-pokemon-snap-recomp",
@@ -769,7 +694,7 @@
     },
     {
       "entry": "gh:coasterpop/project-geofortress",
-      "nombre": "Shining Force EXA",
+      "nombre": "Project GeoFortress",
       "repo": "coasterpop/Project-GeoFortress",
       "consola": "ps2",
       "consola_nombre": "PlayStation 2",
@@ -781,36 +706,6 @@
       "version": "v0.8.1-beta",
       "fecha": "2026-12-03",
       "estrellas": 12
-    },
-    {
-      "entry": "gh:nacholuver1/blitz-theleague-recomp",
-      "nombre": "Blitz: The League",
-      "repo": "nacholuver1/Blitz-TheLeague-Recomp",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "nacholuver1",
-      "estado": "playable",
-      "desc": {
-        "en": "Native Windows & Linux port of Blitz: The League (Xbox 360) via static recompilation with the ReXGlue SDK. No emulator, no game data included: bring your own disc dump."
-      },
-      "version": "v1.2.7",
-      "fecha": "2026-11-28",
-      "estrellas": 10
-    },
-    {
-      "entry": "gh:nacholuver1/blitz-theleague-ii-recomp",
-      "nombre": "Blitz: The League II",
-      "repo": "nacholuver1/Blitz-TheLeague-II-Recomp",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "nacholuver1",
-      "estado": "playable",
-      "desc": {
-        "en": "Native Windows & Linux port of Blitz: The League II (Xbox 360) via static recompilation with the ReXGlue SDK. No emulator, no game data included: bring your own disc dump."
-      },
-      "version": "v1.2.9",
-      "fecha": "2026-11-29",
-      "estrellas": 10
     },
     {
       "entry": "gh:armducks/digimonworld3-recomp",
@@ -853,7 +748,7 @@
       "desc": {
         "en": "Unofficial native Windows port of Skylanders: Spyro's Adventure (Xbox 360). Works with your real Portal of Power and figures, or without them. Recompiled with ReXGlue."
       },
-      "version": "v0.8.0-beta.8",
+      "version": "v0.8.0-beta.9",
       "fecha": "2026-12-04",
       "estrellas": 10
     },
@@ -873,23 +768,23 @@
       "estrellas": 9
     },
     {
-      "entry": "gh:thebozos/tlotr_tta_recomp",
-      "nombre": "Native Windows port of The Lord of the Rings: The Third Age",
-      "repo": "TheBozos/TLOTR_TTA_Recomp",
-      "consola": "ps2",
-      "consola_nombre": "PlayStation 2",
-      "desarrollador": "TheBozos",
+      "entry": "gh:griby-man/bardown",
+      "nombre": "NHL 14",
+      "repo": "griby-man/bardown",
+      "consola": "x360",
+      "consola_nombre": "Xbox 360",
+      "desarrollador": "griby-man",
       "estado": "playable",
       "desc": {
-        "en": "Native Windows port of The Lord of the Rings: The Third Age (PS2, NTSC-U, SLUS-21027), statically recompiled on BozoEngine: no PS2 emulation, built from your own disc (no game data)"
+        "en": "NHL 14 (Xbox 360) statically recompiled to run natively on Linux and Windows, with its own Vulkan renderer. Bring your own disc."
       },
-      "version": "v0.1.8",
-      "fecha": "2026-12-03",
+      "version": "v0.3.8",
+      "fecha": "2026-11-12",
       "estrellas": 9
     },
     {
       "entry": "gh:wwesun2000/pn03-winport",
-      "nombre": "Native Windows x64 static",
+      "nombre": "P.N.03 (GPNE08): Vulkan 1.3 & D3D11",
       "repo": "wwesun2000/PN03-WinPort",
       "consola": "xbox",
       "consola_nombre": "Xbox",
@@ -903,18 +798,18 @@
       "estrellas": 9
     },
     {
-      "entry": "gh:griby-man/bardown",
-      "nombre": "NHL 14",
-      "repo": "griby-man/bardown",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "griby-man",
+      "entry": "gh:thebozos/tlotr_tta_recomp",
+      "nombre": "The Lord of the Rings: The Third Age",
+      "repo": "TheBozos/TLOTR_TTA_Recomp",
+      "consola": "ps2",
+      "consola_nombre": "PlayStation 2",
+      "desarrollador": "TheBozos",
       "estado": "playable",
       "desc": {
-        "en": "NHL 14 (Xbox 360) statically recompiled to run natively on Linux and Windows, with its own Vulkan renderer. Bring your own disc."
+        "en": "Native Windows port of The Lord of the Rings: The Third Age (PS2, NTSC-U, SLUS-21027), statically recompiled on BozoEngine: no PS2 emulation, built from your own disc (no game data)"
       },
-      "version": "v0.3.8",
-      "fecha": "2026-11-12",
+      "version": "v0.1.8",
+      "fecha": "2026-12-03",
       "estrellas": 9
     },
     {
@@ -949,7 +844,7 @@
     },
     {
       "entry": "gh:sp00nznet/epicpinball",
-      "nombre": "Epic Pinball",
+      "nombre": "Epic Pinball (DOS, 1993) with pcrecomp",
       "repo": "sp00nznet/epicpinball",
       "consola": "pc",
       "consola_nombre": "PC",
@@ -960,21 +855,6 @@
       },
       "version": "v0.2.0-alpha.2",
       "fecha": "2026-10-22",
-      "estrellas": 7
-    },
-    {
-      "entry": "gh:mrnecromancer247/ghostbusters-reconnected",
-      "nombre": "Ghostbusters: The Video Game multiplayer",
-      "repo": "mrnecromancer247/ghostbusters-reconnected",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "mrnecromancer247",
-      "estado": "playable",
-      "desc": {
-        "en": "Ghostbusters: The Video Game multiplayer on PC — static recompilation of the Xbox 360 multiplayer (ReXGlue), original netcode, no server needed."
-      },
-      "version": "v1.0.7",
-      "fecha": "2026-12-04",
       "estrellas": 7
     },
     {
@@ -1004,6 +884,21 @@
         "en": "Unofficial native Windows port of Skylanders: Swap Force (Xbox 360). Works with your real Portal of Power and figures, or without them. Recompiled with ReXGlue."
       },
       "version": "v0.8.0-beta.6",
+      "fecha": "2026-12-04",
+      "estrellas": 7
+    },
+    {
+      "entry": "gh:mrnecromancer247/ghostbusters-reconnected",
+      "nombre": "the Xbox 360 multiplayer (ReXGlue), original netcode, no server needed",
+      "repo": "mrnecromancer247/ghostbusters-reconnected",
+      "consola": "x360",
+      "consola_nombre": "Xbox 360",
+      "desarrollador": "mrnecromancer247",
+      "estado": "playable",
+      "desc": {
+        "en": "Ghostbusters: The Video Game multiplayer on PC — static recompilation of the Xbox 360 multiplayer (ReXGlue), original netcode, no server needed."
+      },
+      "version": "v1.0.7",
       "fecha": "2026-12-04",
       "estrellas": 7
     },
@@ -1159,7 +1054,7 @@
     },
     {
       "entry": "gh:rams95blue/rawdanger-recomp",
-      "nombre": "Rawdanger",
+      "nombre": "Raw Danger!",
       "repo": "rams95blue/rawdanger-recomp",
       "consola": "ps2",
       "consola_nombre": "PlayStation 2",
@@ -1183,7 +1078,7 @@
       "desc": {
         "en": "Unofficial native Windows port of Skylanders: Trap Team (Xbox 360). Works with your real Portal of Power and figures, or without them. Recompiled with ReXGlue."
       },
-      "version": "v0.8.0-beta.7",
+      "version": "v0.8.0-beta.8",
       "fecha": "2026-12-04",
       "estrellas": 5
     },
@@ -1323,23 +1218,8 @@
       "estrellas": 2
     },
     {
-      "entry": "gh:matymeatboy/dynabrocollection",
-      "nombre": "DynaBroCollection - Dyna Brothers 1 + 2: native Windows x64",
-      "repo": "MatyMeatBoy/DynaBroCollection",
-      "consola": "megadrive",
-      "consola_nombre": "Mega Drive",
-      "desarrollador": "MatyMeatBoy",
-      "estado": "experimental",
-      "desc": {
-        "en": "DynaBroCollection - Dyna Brothers 1 + 2: native Windows x64 recompilation and English fan translation (alpha)"
-      },
-      "version": "v0.5.5-beta",
-      "fecha": "2026-11-21",
-      "estrellas": 2
-    },
-    {
       "entry": "gh:asukaneo/exonerated",
-      "nombre": "Exonerated",
+      "nombre": "Deathrow",
       "repo": "AsukaNeo/Exonerated",
       "consola": "xbox",
       "consola_nombre": "Xbox",
@@ -1383,38 +1263,8 @@
       "estrellas": 2
     },
     {
-      "entry": "gh:nickplexus/ratchet-gladiator-native",
-      "nombre": "Ratchet: Gladiator / Deadlocked",
-      "repo": "NickPlexus/ratchet-gladiator-native",
-      "consola": "ps2",
-      "consola_nombre": "PlayStation 2",
-      "desarrollador": "NickPlexus",
-      "estado": "playable",
-      "desc": {
-        "en": "Native PC port of Ratchet: Gladiator / Deadlocked (PAL): static recompilation + own GPU renderer. 60 FPS, saves, Russian translation. Bring your own disc."
-      },
-      "version": "v2026.12.02",
-      "fecha": "2026-12-02",
-      "estrellas": 2
-    },
-    {
-      "entry": "gh:qilin1066/ridgeracer7--qilinrecomp",
-      "nombre": "Ridge Racer 7",
-      "repo": "Qilin1066/RidgeRacer7--QilinRecomp",
-      "consola": "ps3",
-      "consola_nombre": "PlayStation 3",
-      "desarrollador": "Qilin1066",
-      "estado": "playable",
-      "desc": {
-        "en": "Static recompilation of Ridge Racer 7 (PlayStation 3, 2006) to portable C++23 with Vulkan 1.3, for Windows, Linux and macOS. No game data included."
-      },
-      "version": "v0.15.0",
-      "fecha": "2026-12-04",
-      "estrellas": 2
-    },
-    {
       "entry": "gh:qilin1066/punchoutwii--qilinrecomp",
-      "nombre": "Static",
+      "nombre": "Punch-Out!!",
       "repo": "Qilin1066/PunchOutWii--QilinRecomp",
       "consola": "wii",
       "consola_nombre": "Wii",
@@ -1424,6 +1274,21 @@
         "en": "Static recompilation of Punch-Out!! (Wii, 2009) to portable C++23 with Vulkan 1.3, for Windows, Linux and macOS. No game data included."
       },
       "version": "v0.24.0",
+      "fecha": "2026-12-04",
+      "estrellas": 2
+    },
+    {
+      "entry": "gh:qilin1066/ridgeracer7--qilinrecomp",
+      "nombre": "Ridge Racer 7 (PlayStation 3, 2006) to portable C++23 with Vulkan 1.3",
+      "repo": "Qilin1066/RidgeRacer7--QilinRecomp",
+      "consola": "ps3",
+      "consola_nombre": "PlayStation 3",
+      "desarrollador": "Qilin1066",
+      "estado": "playable",
+      "desc": {
+        "en": "Static recompilation of Ridge Racer 7 (PlayStation 3, 2006) to portable C++23 with Vulkan 1.3, for Windows, Linux and macOS. No game data included."
+      },
+      "version": "v0.15.0",
       "fecha": "2026-12-04",
       "estrellas": 2
     },
@@ -1444,7 +1309,7 @@
     },
     {
       "entry": "gh:sp00nznet/wackywheels-recomp",
-      "nombre": "Wacky Wheels",
+      "nombre": "Wackywheels",
       "repo": "sp00nznet/wackywheels-recomp",
       "consola": "pc",
       "consola_nombre": "PC",
@@ -1474,7 +1339,7 @@
     },
     {
       "entry": "gh:sp00nznet/corridor7",
-      "nombre": "Corridor 7: Alien Invasion",
+      "nombre": "Corridor 7: Alien Invasion (DOS CD, 1994) to native C",
       "repo": "sp00nznet/corridor7",
       "consola": "pc",
       "consola_nombre": "PC",
@@ -1489,7 +1354,7 @@
     },
     {
       "entry": "gh:qilin1066/gbtghoulies--qilinrecomp",
-      "nombre": "Grabbed by the Ghoulies",
+      "nombre": "Grabbed by the Ghoulies (original Xbox, 2003) to portable C++23 with Vulkan 1.3",
       "repo": "Qilin1066/GBTGhoulies--QilinRecomp",
       "consola": "xbox",
       "consola_nombre": "Xbox",
@@ -1500,21 +1365,6 @@
       },
       "version": "v0.50.0",
       "fecha": "2026-12-04",
-      "estrellas": 1
-    },
-    {
-      "entry": "gh:reset-hightide/heros-shield-artwork-hd",
-      "nombre": "Heros Shield Artwork Hd",
-      "repo": "reset-hightide/heros-shield-artwork-hd",
-      "consola": "n64",
-      "consola_nombre": "Nintendo 64",
-      "desarrollador": "reset-hightide",
-      "estado": "playable",
-      "desc": {
-        "en": "🛡️ The Hero's Shield, straight from the official artwork. HD relief shield, Hyrule Warriors Young Link and mirror-steel gear for Zelda 64: Recompiled."
-      },
-      "version": "v1.2.0",
-      "fecha": "2026-10-22",
       "estrellas": 1
     },
     {
@@ -1563,21 +1413,6 @@
       "estrellas": 1
     },
     {
-      "entry": "gh:tsubami8/mhgu-hunter-effect-timers",
-      "nombre": "MHGU Hunter Effect Timers",
-      "repo": "tsubami8/MHGU-Hunter-Effect-Timers",
-      "consola": "switch",
-      "consola_nombre": "Nintendo Switch",
-      "desarrollador": "tsubami8",
-      "estado": "playable",
-      "desc": {
-        "en": "MHGU Recomp 插件：猎人增益与异常状态计时器 HUD，26 种道具的秒数倒计时"
-      },
-      "version": "v0.6.1",
-      "fecha": "2026-12-02",
-      "estrellas": 1
-    },
-    {
       "entry": "gh:wndwsqrrl/mlbbobble-recomp",
       "nombre": "MLB Bobblehead Pros",
       "repo": "Wndwsqrrl/MLBBobble-recomp",
@@ -1590,21 +1425,6 @@
       },
       "version": "v0.1.2",
       "fecha": "2026-12-03",
-      "estrellas": 1
-    },
-    {
-      "entry": "gh:bolidbake/gihren-axis-v-pc-port",
-      "nombre": "Mobile Suit Gundam Gihren's Greed: The Fear of Axis V",
-      "repo": "bolidbake/gihren-axis-v-pc-port",
-      "consola": "ps2",
-      "consola_nombre": "PlayStation 2",
-      "desarrollador": "bolidbake",
-      "estado": "playable",
-      "desc": {
-        "en": "Native Windows & Linux PC port launcher and modular translation pipeline for Kidou Senshi Gundam: Gihren's Greed — Menace of Axis V (PS2, SLPS_259.14)."
-      },
-      "version": "v1.1.3",
-      "fecha": "2026-12-04",
       "estrellas": 1
     },
     {
@@ -1669,7 +1489,7 @@
     },
     {
       "entry": "gh:qilin1066/barbiewildhorserescue--qilinrecomp",
-      "nombre": "Barbie Horse Adventures: Wild Horse Rescue",
+      "nombre": "BarbieWildHorseRescue Qilin",
       "repo": "Qilin1066/BarbieWildHorseRescue--QilinRecomp",
       "consola": "xbox",
       "consola_nombre": "Xbox",
@@ -1710,51 +1530,6 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-12-03",
-      "estrellas": 0
-    },
-    {
-      "entry": "gh:jajdp/marioparty2-xbox",
-      "nombre": "How to take Mario Party 2: Recompiled",
-      "repo": "jajdp/marioparty2-xbox",
-      "consola": "n64",
-      "consola_nombre": "Nintendo 64",
-      "desarrollador": "jajdp",
-      "estado": "playable",
-      "desc": {
-        "en": "How to take Mario Party 2: Recompiled (N64Recomp + RT64) to an Xbox Series X in Developer Mode. The recipe, not the product: no ROM, no recompiled code, no package."
-      },
-      "version": "v1.0.4",
-      "fecha": "2026-11-03",
-      "estrellas": 0
-    },
-    {
-      "entry": "gh:jajdp/marioparty3-xbox",
-      "nombre": "How to take Mario Party 3: Recompiled",
-      "repo": "jajdp/marioparty3-xbox",
-      "consola": "n64",
-      "consola_nombre": "Nintendo 64",
-      "desarrollador": "jajdp",
-      "estado": "playable",
-      "desc": {
-        "en": "How to take Mario Party 3: Recompiled (N64Recomp + RT64) to an Xbox Series X in Developer Mode. The recipe, not the product: no ROM, no recompiled code, no package."
-      },
-      "version": "v1.0.6",
-      "fecha": "2026-11-03",
-      "estrellas": 0
-    },
-    {
-      "entry": "gh:jajdp/marioparty-xbox",
-      "nombre": "How to take Mario Party: Recompiled",
-      "repo": "jajdp/marioparty-xbox",
-      "consola": "n64",
-      "consola_nombre": "Nintendo 64",
-      "desarrollador": "jajdp",
-      "estado": "playable",
-      "desc": {
-        "en": "How to take Mario Party: Recompiled (N64Recomp + RT64) to an Xbox Series X in Developer Mode. The recipe, not the product: no ROM, no recompiled code, no package."
-      },
-      "version": "v1.0.3",
-      "fecha": "2026-11-03",
       "estrellas": 0
     },
     {
@@ -1803,21 +1578,6 @@
       "estrellas": 0
     },
     {
-      "entry": "gh:jakehasemeyer/joy-ride-turbo-recompiled",
-      "nombre": "Joy Ride Turbo",
-      "repo": "jakehasemeyer/joy-ride-turbo-recompiled",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "jakehasemeyer",
-      "estado": "experimental",
-      "desc": {
-        "en": "Native Windows x64 static recompilation toolkit & PC Builder for Joy Ride Turbo (Xbox 360 XBLA), powered by ReXGlue SDK and 360sona. No ROMs or copyrighted game files included."
-      },
-      "version": "v0.1.0",
-      "fecha": "2026-11-27",
-      "estrellas": 0
-    },
-    {
       "entry": "gh:samuelmadureira23/lbp-port",
       "nombre": "LittleBigPlanet",
       "repo": "samuelMadureira23/lbp-port",
@@ -1833,78 +1593,63 @@
       "estrellas": 0
     },
     {
-      "entry": "gh:dhverso/lost-odyssey-ptbr",
-      "nombre": "Lost Odyssey Ptbr",
-      "repo": "dhverso/lost-odyssey-ptbr",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "dhverso",
+      "entry": "gh:sp00nznet/marioismissing-dos",
+      "nombre": "Marioismissing Dos",
+      "repo": "sp00nznet/marioismissing-dos",
+      "consola": "pc",
+      "consola_nombre": "PC",
+      "desarrollador": "sp00nznet",
       "estado": "playable",
       "desc": {
-        "en": "Tradução PT-BR de fã do Lost Odyssey (LostOdysseyRecomp no PC e Xbox 360 EUA/Europa). Pacote de idioma do Recomp e patch xdelta para os discos."
-      },
-      "version": "v1.4.1",
-      "fecha": "2026-12-02",
-      "estrellas": 0
-    },
-    {
-      "entry": "gh:tsubami8/mhgu-type5",
-      "nombre": "MHGU Type5",
-      "repo": "tsubami8/MHGU-Type5",
-      "consola": "switch",
-      "consola_nombre": "Nintendo Switch",
-      "desarrollador": "tsubami8",
-      "estado": "playable",
-      "desc": {
-        "en": "MHGU Recomp 插件：操作类型 5，世界风格手柄操作，覆盖全部 14 种武器"
-      },
-      "version": "v1.3.2",
-      "fecha": "2026-11-29",
-      "estrellas": 0
-    },
-    {
-      "entry": "gh:nicoswd/psyq-sdk",
-      "nombre": "Psyq Sdk",
-      "repo": "nicoSWD/psyq-sdk",
-      "consola": "ps1",
-      "consola_nombre": "PlayStation",
-      "desarrollador": "nicoSWD",
-      "estado": "playable",
-      "desc": {
-        "en": "PsyQ PlayStation (PS1) SDK recomp"
+        "en": "Static recompilation of Mario Is Missing! CD-ROM Deluxe (Software Toolworks, 1993, DOS) to native C: MARIO.BIN and its VROOMM overlays lifted with pcrecomp. Boots to Bowser's castle and the first city."
       },
       "version": "v0.1.0",
-      "fecha": "2026-11-13",
+      "fecha": "2026-11-21",
       "estrellas": 0
     },
     {
-      "entry": "gh:streamitallgit/recart",
-      "nombre": "ReCart",
-      "repo": "StreamItAllGit/reCart",
-      "consola": "nes",
-      "consola_nombre": "NES",
-      "desarrollador": "StreamItAllGit",
-      "estado": "experimental",
-      "desc": {
-        "en": "Clean-room .NET 8.0 ahead-of-time 6502 static recompilation engine, lifter, and RP2A03/RP2C02 runtime for reEngine"
-      },
-      "version": "v0.1.4",
-      "fecha": "2026-11-27",
-      "estrellas": 0
-    },
-    {
-      "entry": "gh:duarttbr/rgarage-hub-releases",
-      "nombre": "RGARAGE HUB Releases",
-      "repo": "DuarttBR/RGARAGE-HUB-Releases",
+      "entry": "gh:jajdp/marioparty-xbox",
+      "nombre": "Marioparty Xbox",
+      "repo": "jajdp/marioparty-xbox",
       "consola": "n64",
       "consola_nombre": "Nintendo 64",
-      "desarrollador": "DuarttBR",
+      "desarrollador": "jajdp",
       "estado": "playable",
       "desc": {
-        "en": "RGARAGE HUB — todos os ports e recompilações de jogos num hub só, com cara de console · every game port and recompilation in one console-style hub (downloads)"
+        "en": "How to take Mario Party: Recompiled (N64Recomp + RT64) to an Xbox Series X in Developer Mode. The recipe, not the product: no ROM, no recompiled code, no package."
       },
-      "version": "v1.4.2",
-      "fecha": "2026-10-25",
+      "version": "v1.0.3",
+      "fecha": "2026-11-03",
+      "estrellas": 0
+    },
+    {
+      "entry": "gh:jajdp/marioparty2-xbox",
+      "nombre": "Marioparty2 Xbox",
+      "repo": "jajdp/marioparty2-xbox",
+      "consola": "n64",
+      "consola_nombre": "Nintendo 64",
+      "desarrollador": "jajdp",
+      "estado": "playable",
+      "desc": {
+        "en": "How to take Mario Party 2: Recompiled (N64Recomp + RT64) to an Xbox Series X in Developer Mode. The recipe, not the product: no ROM, no recompiled code, no package."
+      },
+      "version": "v1.0.4",
+      "fecha": "2026-11-03",
+      "estrellas": 0
+    },
+    {
+      "entry": "gh:jajdp/marioparty3-xbox",
+      "nombre": "Marioparty3 Xbox",
+      "repo": "jajdp/marioparty3-xbox",
+      "consola": "n64",
+      "consola_nombre": "Nintendo 64",
+      "desarrollador": "jajdp",
+      "estado": "playable",
+      "desc": {
+        "en": "How to take Mario Party 3: Recompiled (N64Recomp + RT64) to an Xbox Series X in Developer Mode. The recipe, not the product: no ROM, no recompiled code, no package."
+      },
+      "version": "v1.0.6",
+      "fecha": "2026-11-03",
       "estrellas": 0
     },
     {
@@ -1923,38 +1668,8 @@
       "estrellas": 0
     },
     {
-      "entry": "gh:jajdp/rush2049-xbox",
-      "nombre": "Rush2049 Xbox",
-      "repo": "jajdp/rush2049-xbox",
-      "consola": "n64",
-      "consola_nombre": "Nintendo 64",
-      "desarrollador": "jajdp",
-      "estado": "playable",
-      "desc": {
-        "en": "The recipe for taking San Francisco Rush 2049: Recompiled (N64Recomp + RT64) to an Xbox Series X in Developer Mode. A recipe, not a product: no ROM, no binaries."
-      },
-      "version": "v1.0.2",
-      "fecha": "2026-11-05",
-      "estrellas": 0
-    },
-    {
-      "entry": "gh:sp00nznet/marioismissing-dos",
-      "nombre": "Static",
-      "repo": "sp00nznet/marioismissing-dos",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "sp00nznet",
-      "estado": "playable",
-      "desc": {
-        "en": "Static recompilation of Mario Is Missing! CD-ROM Deluxe (Software Toolworks, 1993, DOS) to native C: MARIO.BIN and its VROOMM overlays lifted with pcrecomp. Boots to Bowser's castle and the first city."
-      },
-      "version": "v0.1.0",
-      "fecha": "2026-11-21",
-      "estrellas": 0
-    },
-    {
       "entry": "gh:scandro1d/shootmanyrobots-pc-recomp",
-      "nombre": "Unofficial",
+      "nombre": "Shoot Many Robots",
       "repo": "scandro1d/ShootManyRobots-PC-recomp",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
@@ -1965,6 +1680,21 @@
       },
       "version": "v0.1",
       "fecha": "2026-11-27",
+      "estrellas": 0
+    },
+    {
+      "entry": "gh:jajdp/rush2049-xbox",
+      "nombre": "The recipe for taking San Francisco Rush 2049: Recompiled",
+      "repo": "jajdp/rush2049-xbox",
+      "consola": "n64",
+      "consola_nombre": "Nintendo 64",
+      "desarrollador": "jajdp",
+      "estado": "playable",
+      "desc": {
+        "en": "The recipe for taking San Francisco Rush 2049: Recompiled (N64Recomp + RT64) to an Xbox Series X in Developer Mode. A recipe, not a product: no ROM, no binaries."
+      },
+      "version": "v1.0.2",
+      "fecha": "2026-11-05",
       "estrellas": 0
     }
   ]
