@@ -33,6 +33,8 @@ jobs:
       - name: Gerar catálogo complementar do GitHub
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
         run: node --no-warnings --experimental-transform-types --import ./scripts/ts.mjs scripts/catalogo-extra.ts "$RUNNER_TEMP/catalogo-extra.json"
       - name: Buscar notas no Wikidata e no IGDB
         env:

@@ -3,6 +3,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONSOLE_NAME, toConsoleId } from '../src/shared/consoles';
 import { type Asset, githubToken, guessAsset } from '../src/main/ports/github';
+import { artPlatform } from '../src/main/artwork/service';
+import { type IgdbGame, matchIgdb } from '../src/main/artwork/info';
 
 const outFile = process.argv[2] || 'catalogo-extra.json';
 const CATALOG_URL = process.env.CARTUCHO_CATALOG_URL || 'https://recompendium.com/unricopie/catalogo.json';
@@ -99,13 +101,71 @@ export function inferConsole(repo: Pick<GhRepo, 'name' | 'description' | 'topics
   return null;
 }
 
-function cleanTitle(name: string): string {
-  return name
-    .replace(/[-_]*(static[-_]?)?(recomp(iled|ilation)?|native[-_]?pc|pc[-_]?port|pc[-_]?native|port|launcher)[-_]*/gi, ' ')
-    .replace(/[-_]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .replace(/\b\w/g, c => c.toUpperCase()) || name;
+const TWITCH_ID = process.env.TWITCH_CLIENT_ID ?? '', TWITCH_SECRET = process.env.TWITCH_CLIENT_SECRET ?? '';
+const IGDB = process.env.IGDB_API || 'https://api.igdb.com/v4', TWITCH_TOKEN = process.env.TWITCH_TOKEN_URL || 'https://id.twitch.tv/oauth2/token';
+let igdbTok: string | null = null, igdbAt = 0;
+
+async function getIgdbToken() {
+  if (!TWITCH_ID || !TWITCH_SECRET) return null;
+  const r = await fetch(`${TWITCH_TOKEN}?client_id=${encodeURIComponent(TWITCH_ID)}&client_secret=${encodeURIComponent(TWITCH_SECRET)}&grant_type=client_credentials`, { method: 'POST', signal: AbortSignal.timeout(20_000) });
+  if (!r.ok) return null;
+  return ((await r.json()) as { access_token?: string }).access_token ?? null;
+}
+
+async function resolveIgdbTitle(title: string, platform: string | null): Promise<string | null> {
+  if (!igdbTok) return null;
+  const wait = igdbAt + 300 - Date.now();
+  if (wait > 0) await sleep(wait);
+  igdbAt = Date.now();
+  const q = title.replace(/["\\]/g, ' ').trim();
+  if (!q) return null;
+  try {
+    const r = await fetch(`${IGDB}/games`, {
+      method: 'POST',
+      body: `search "${q}"; fields id,name,aggregated_rating_count,platforms.name; limit 10;`,
+      headers: { 'Client-ID': TWITCH_ID, Authorization: `Bearer ${igdbTok}`, Accept: 'application/json', 'User-Agent': UA },
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!r.ok) return null;
+    const games = (await r.json()) as IgdbGame[];
+    return matchIgdb(title, platform, games)?.name ?? null;
+  } catch { return null; }
+}
+
+const cleanTitle = (name: string) => name
+  .replace(/[-_]*(static[-_]?)?(recomp(iled|ilation)?|native[-_]?pc|pc[-_]?port|pc[-_]?native|port|launcher|xbla|xex|nintendods|steamdeck|windows|linux|win64|repo)[-_]*/gi, ' ')
+  .replace(/[-_]+/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim()
+  .replace(/\b\w/g, c => c.toUpperCase()) || name;
+
+function stripExtracted(raw: string): string {
+  return raw
+    .replace(/\s*\([^)]*\)\s*$/g, '')
+    .replace(/\s+(?:for|on|to)\s+(?:windows|linux|pc|macos|steam\s*deck|nintendo\s*64|n64|xbox\s*360|x360|ps2|ps3|wii|switch).*$/i, '')
+    .replace(/\s+(?:via|using|with|built\s+with)\s+.*$/i, '')
+    .replace(/\s+(?:native\s+)?pc\s+port.*$/i, '')
+    .replace(/\s+\d+(?:\.\d+){1,3}$/, '')
+    .replace(/^[\s:–—-]+|[\s:–—.,-]+$/g, '')
+    .trim();
+}
+
+export function extractTitleFromDesc(desc: string | null | undefined): string | null {
+  if (!desc) return null;
+  const s = desc.replace(/\s+/g, ' ').trim();
+  const patterns = [
+    /(?:static\s+)?recompilation\s+of\s+(?:the\s+(?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube|original\s+xbox)\s+version\s+of\s+)?([^.!?;]+?)(?:\s+(?:for|on|to|with|via|in)\b|\s*\(|$)/i,
+    /(?:unofficial\s+|native\s+)?(?:pc\s+|windows(?:\s+x64)?\s+)?(?:and\s+linux\s+)?port\s+of\s+([^.!?;]+?)(?:\s+(?:for|on|to|with|via|built)\b|\s*\(|$)/i,
+    /^play\s+([^.!?;]+?)\s+natively\b/i,
+    /^([^.!?;]{3,80}?)\s*(?:\((?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube|psp|xbox|dreamcast|dos)[^)]*\)|(?:statically|natively)\s+recompiled\b|native\s+pc\s+port\b)/i,
+  ];
+  for (const re of patterns) {
+    const m = s.match(re);
+    if (!m?.[1]) continue;
+    const t = stripExtracted(m[1]);
+    if (t.length >= 2 && t.length <= 80 && !/^(a|an|the)\s+/i.test(t)) return t;
+  }
+  return null;
 }
 
 function hasPcBinary(assets: Asset[]): boolean {
@@ -114,6 +174,8 @@ function hasPcBinary(assets: Asset[]): boolean {
 }
 
 async function main() {
+  igdbTok = await getIgdbToken().catch(() => null);
+  console.log(igdbTok ? 'IGDB ligado para títulos' : 'IGDB desligado (sem TWITCH_CLIENT_ID/TWITCH_CLIENT_SECRET)');
   const cat = await fetchJson<{ entradas?: { repo?: string | null }[] }>(CATALOG_URL);
   const existing = new Set((cat.entradas ?? []).map(e => normRepo(e.repo)).filter(Boolean));
   console.log(`Recompendium: ${existing.size} repos`);
@@ -155,9 +217,18 @@ async function main() {
 
     const cid = toConsoleId(consola);
     const wip = rel.prerelease || /^v?0\.0\./.test(rel.tag_name) || /\b(wip|alpha|experimental)\b/i.test(repo.description ?? '');
+    const fromDesc = extractTitleFromDesc(repo.description);
+    const fallbackTitle = cleanTitle(repo.name);
+    let nombre = aj?.nombre ?? fromDesc ?? fallbackTitle;
+    if (!aj?.nombre) {
+      const plat = artPlatform(cid, CONSOLE_NAME[cid] ?? consola);
+      nombre = (await resolveIgdbTitle(nombre, plat))
+        ?? (fromDesc && fromDesc !== fallbackTitle ? await resolveIgdbTitle(fallbackTitle, plat) : null)
+        ?? nombre;
+    }
     entradas.push({
       entry: `gh:${key}`,
-      nombre: aj?.nombre ?? cleanTitle(repo.name),
+      nombre,
       repo: repo.full_name,
       consola: cid,
       consola_nombre: CONSOLE_NAME[cid] ?? consola,
