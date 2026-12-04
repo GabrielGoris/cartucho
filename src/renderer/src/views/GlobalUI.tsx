@@ -8,6 +8,7 @@ import { getSettings, setSettings, useSettings } from '../lib/settings';
 import { sfx } from '../lib/sfx';
 import { askConfirm, setMenuOpen, useConfirmReq, useGitHubReq } from '../lib/dialogs';
 import { useProgress } from '../lib/progress';
+import releaseNotesRaw from '../../../../build/release-notes.md?raw';
 import { CONSOLES } from '../stage/consoles';
 import { SearchBox } from '../components/SearchBox';
 import { tt } from '@shared/i18n';
@@ -335,6 +336,50 @@ export function PickerHost() {
             <span><Glyph a="ok" />{tt('Abrir')}</span>{req.kind === 'dir' && <span><Glyph a="y" />{tt('Usar esta pasta')}</span>}
             <span><Glyph a="x" />{tt('Pasta acima')}</span><span><Glyph a="ud" />{tt('Endereço no topo')}</span><span><Glyph a="lb" />{tt('Locais')}</span><span><Glyph a="back" />{tt('Cancelar')}</span>
           </>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function parseReleaseNotes(md: string) {
+  const sections: { title?: string; items: string[] }[] = [];
+  let cur: { title?: string; items: string[] } = { items: [] };
+  for (const raw of md.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('## ')) continue;
+    if (line.startsWith('### ')) {
+      if (cur.items.length) sections.push(cur);
+      cur = { title: line.slice(4).trim(), items: [] };
+    } else if (line.startsWith('- ')) {
+      cur.items.push(line.slice(2).trim().replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1'));
+    }
+  }
+  if (cur.items.length) sections.push(cur);
+  return sections;
+}
+
+const RELEASE_SECTIONS = parseReleaseNotes(releaseNotesRaw);
+
+export function WhatsNewHost({ version, onClose }: { version: string; onClose: () => void }) {
+  const root = useRef<HTMLDivElement>(null);
+  useSpatialNav(root, { active: true, initial: '[data-main]', onKey: k => { if (k === 'Escape') { sfx.play('back'); onClose(); return true; } } });
+  return (
+    <div className="ov gl-ov" onClick={e => { if (e.target === e.currentTarget) { sfx.play('back'); onClose(); } }}>
+      <div className="gl-box gl-wn" ref={root}>
+        <h3>{tt('O que há de novo no Cartucho {0}', { 0: version })}</h3>
+        <div style={{ maxHeight: '55vh', overflowY: 'auto', margin: '10px 0' }}>
+          {RELEASE_SECTIONS.map((sec, i) => (
+            <div key={i} style={{ marginBottom: 14 }}>
+              {sec.title && <p style={{ color: 'var(--acc)', fontWeight: 600, marginBottom: 6 }}>{sec.title}</p>}
+              <ul className="gl-dl" style={{ marginBottom: 0 }}>
+                {sec.items.map((item, j) => <li key={j} style={{ marginBottom: 6 }}>{item}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="gl-btns">
+          <button className="btn acc" data-hf data-main onClick={() => { sfx.play('ok'); onClose(); }}>{tt('Entendi')}</button>
         </div>
       </div>
     </div>

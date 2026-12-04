@@ -11,7 +11,7 @@ import { Glyph, setGlobalKeys, setShortcutHandler } from './lib/input';
 import { getLang, tt } from '@shared/i18n';
 import { fmtPct, isRare } from '@shared/rarity';
 import { useConfirmReq, askConfirm, askGitHubInstall } from './lib/dialogs';
-import { BindRecHost, CartuchoMenu, ConfirmHost, GitHubInstallHost, PickerHost, PlatformHost, DownloadAskHost } from './views/GlobalUI';
+import { BindRecHost, CartuchoMenu, ConfirmHost, GitHubInstallHost, PickerHost, PlatformHost, DownloadAskHost, WhatsNewHost } from './views/GlobalUI';
 import { AllGamesPart, ConsoleViewPart, MePart, PickerPart, RadarPart, SettingsPart, StagePart, SupportPart, preloadAll } from './lazy';
 import { CONSOLES } from './stage/consoles';
 import { sfx } from './lib/sfx';
@@ -80,6 +80,22 @@ export function App() {
       if (u.status === 'ready' && u.version) setUpdReady(u.version);
     },
   }));
+  const updState = useQuery(trpc.updates.state.queryOptions());
+  const currentVer = updState.data?.current ?? null;
+  const [whatsNewVer, setWhatsNewVer] = useState<string | null>(null);
+  useEffect(() => {
+    if (!currentVer || booting) return;
+    try {
+      const seen = localStorage.getItem('cartucho.seenVersion');
+      if (seen === currentVer) return;
+      if (!seen && !s.picked) { localStorage.setItem('cartucho.seenVersion', currentVer); return; }
+      setWhatsNewVer(currentVer);
+    } catch { }
+  }, [currentVer, booting, s.picked]);
+  const closeWhatsNew = () => {
+    if (whatsNewVer) try { localStorage.setItem('cartucho.seenVersion', whatsNewVer); } catch { }
+    setWhatsNewVer(null);
+  };
   useEffect(() => { overlay.mutate({ color: palette.bg0, symbol: palette.acc }); }, [palette.id]);
   const summary = useQuery(trpc.library.summary.queryOptions());
 
@@ -104,7 +120,7 @@ export function App() {
   gk.current = { booting, picker, confirmReq, inside, leaveConsole, all, closeAll, gameOpen: Object.keys(playing).length > 0 || away != null, back };
   useEffect(() => setGlobalKeys(k => {
     const g = gk.current;
-    if (g.booting || g.picker || g.confirmReq || document.querySelector('.osk-ov, .gl-pick, .gl-plat, .gl-padset, .gl-gh, .web-ov')) return false;
+    if (g.booting || g.picker || g.confirmReq || document.querySelector('.osk-ov, .gl-pick, .gl-plat, .gl-padset, .gl-gh, .gl-wn, .web-ov')) return false;
     if (k === 'Start') { sfx.play(menu ? 'back' : 'ok'); setMenu(m => !m); return true; }
     if (k === 'Home' && g.gameOpen) { g.back(); return true; }
     if (k === 'Home') { setMenu(false); setGov(null); setSettingsOpen(false); if (g.inside) g.leaveConsole(); else if (g.all) g.closeAll(); else setPage('stage'); sfx.play('back'); return true; }
@@ -189,6 +205,7 @@ export function App() {
       <Suspense fallback={null}>{gov === 'support' && <SupportPart.C onClose={() => setGov(null)} />}</Suspense>
       <ConfirmHost />
       <GitHubInstallHost />
+      {whatsNewVer && !booting && !askPicker && <WhatsNewHost version={whatsNewVer} onClose={closeWhatsNew} />}
       <PickerHost />
       <PlatformHost />
       <DownloadAskHost />
