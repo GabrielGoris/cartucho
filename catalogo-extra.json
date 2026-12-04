@@ -1,6 +1,6 @@
 {
   "formato": 1,
-  "generado": "2026-12-04T18:24:29.808Z",
+  "generado": "2026-12-04T18:41:40.363Z",
   "entradas": [
     {
       "entry": "gh:vnnc1/mk8-online",
@@ -30,7 +30,7 @@
       },
       "version": "v2.8.7",
       "fecha": "2026-12-04",
-      "estrellas": 119
+      "estrellas": 120
     },
     {
       "entry": "gh:bonllavier/corruption_3-pc",
@@ -46,6 +46,21 @@
       "version": "v0.1.8",
       "fecha": "2026-11-27",
       "estrellas": 114
+    },
+    {
+      "entry": "gh:mormonftp-hub/gt5-recomp",
+      "nombre": "Gran Turismo 5",
+      "repo": "MormonFTP-hub/gt5-recomp",
+      "consola": "ps3",
+      "consola_nombre": "PlayStation 3",
+      "desarrollador": "MormonFTP-hub",
+      "estado": "playable",
+      "desc": {
+        "en": "Unofficial PC port of Gran Turismo 5 on ps3recomp. Needs your own GT5 disc, EBOOT v1.00, no update: Europe BCES00569 (tested) or US BCUS98114 (untested). Code and tools only: no game files, keys or firmware."
+      },
+      "version": "v0.1.181",
+      "fecha": "2026-12-04",
+      "estrellas": 107
     },
     {
       "entry": "gh:batinium/gta-stories-recompiled",
@@ -123,6 +138,21 @@
       "estrellas": 73
     },
     {
+      "entry": "gh:theokyr/project8native",
+      "nombre": "Tony Hawk's Project 8",
+      "repo": "theokyr/Project8Native",
+      "consola": "x360",
+      "consola_nombre": "Xbox 360",
+      "desarrollador": "theokyr",
+      "estado": "playable",
+      "desc": {
+        "en": "Native PC port of Tony Hawk's Project 8 (Xbox 360) by static recompilation."
+      },
+      "version": "v0.3.0",
+      "fecha": "2026-08-24",
+      "estrellas": 66
+    },
+    {
       "entry": "gh:mikesemicolond/roguesquadron64recomp",
       "nombre": "Star Wars: Rogue Squadron",
       "repo": "MikeSemicolonD/RogueSquadron64Recomp",
@@ -198,6 +228,21 @@
       "estrellas": 53
     },
     {
+      "entry": "gh:neguchads/cdos-nintendods-recomp",
+      "nombre": "Castlevania: Dawn of Sorrow",
+      "repo": "Neguchads/cdos-nintendods-recomp",
+      "consola": "nds",
+      "consola_nombre": "Nintendo DS",
+      "desarrollador": "Neguchads",
+      "estado": "playable",
+      "desc": {
+        "en": "Static AOT recompilation of Castlevania: Dawn of Sorrow (Nintendo DS / ACVE) with Direct3D 12 & Vulkan GPU shaders, Dear ImGui menu, in-memory PT-BR patch, and RecompLauncher support."
+      },
+      "version": "v1.4.1",
+      "fecha": "2026-12-02",
+      "estrellas": 46
+    },
+    {
       "entry": "gh:saulob/el-chavo-kart-recompiled",
       "nombre": "El Chavo Kart",
       "repo": "saulob/el-chavo-kart-recompiled",
@@ -211,6 +256,21 @@
       "version": "v0.1.0",
       "fecha": "2026-11-07",
       "estrellas": 46
+    },
+    {
+      "entry": "gh:guuzzeji/otogi-xunchain",
+      "nombre": "Otogi: Myth of Demons",
+      "repo": "Guuzzeji/otogi-xunchain",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "Guuzzeji",
+      "estado": "playable",
+      "desc": {
+        "en": "Otogi: Myth of Demons natively recompiled for Windows PC. Static recompilation of the original Xbox game (no emulator) with widescreen, high frame rates and up to 4x resolution. Bring your own disc."
+      },
+      "version": "v0.13.0",
+      "fecha": "2026-11-23",
+      "estrellas": 43
     },
     {
       "entry": "gh:samuelmadureira23/allstars-port",
@@ -363,6 +423,21 @@
       "estrellas": 20
     },
     {
+      "entry": "gh:dalves408/halo2-recomp",
+      "nombre": "Halo 2",
+      "repo": "dalves408/halo2-recomp",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "dalves408",
+      "estado": "playable",
+      "desc": {
+        "en": "Original Xbox Halo 2 (title update 1.5) statically recompiled to native Windows x64. D3D11 with smooth 60 fps motion and SMAA, true widescreen (4:3 in Xbox Live), mouse and keyboard, Xbox Live through Insignia with your own console's identity, System Link, in-game DLC downloader, hi-res texture pack. Bring your own disc."
+      },
+      "version": "v1.1.9",
+      "fecha": "2026-12-03",
+      "estrellas": 18
+    },
+    {
       "entry": "gh:mauryln/bakugan-battle-brawlers-ps3-recomp",
       "nombre": "Bakugan Battle Brawlers",
       "repo": "Mauryln/Bakugan-Battle-Brawlers-PS3-recomp",
@@ -394,7 +469,7 @@
     },
     {
       "entry": "gh:rash-pro/lionheart",
-      "nombre": "Lionheart",
+      "nombre": "Final Fantasy VIII",
       "repo": "rash-pro/lionheart",
       "consola": "ps1",
       "consola_nombre": "PlayStation",
@@ -543,6 +618,21 @@
       "estrellas": 12
     },
     {
+      "entry": "gh:coasterpop/project-geofortress",
+      "nombre": "Shining Force EXA",
+      "repo": "coasterpop/Project-GeoFortress",
+      "consola": "ps2",
+      "consola_nombre": "PlayStation 2",
+      "desarrollador": "coasterpop",
+      "estado": "playable",
+      "desc": {
+        "en": "Static recompilation & native PC port of Shining Force EXA (USA SLUS-21567 & Japan SLPM-66646) with Vulkan 1.2+ Geo renderer and native 60 FPS."
+      },
+      "version": "v0.8.1-beta",
+      "fecha": "2026-12-03",
+      "estrellas": 12
+    },
+    {
       "entry": "gh:armducks/digimonworld3-recomp",
       "nombre": "Digimon World 3",
       "repo": "ArmDucks/DigimonWorld3-Recomp",
@@ -618,6 +708,21 @@
       "estrellas": 9
     },
     {
+      "entry": "gh:wwesun2000/pn03-winport",
+      "nombre": "P.N.03",
+      "repo": "wwesun2000/PN03-WinPort",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "wwesun2000",
+      "estado": "playable",
+      "desc": {
+        "en": "Native Windows x64 static recompilation port of P.N.03 (GPNE08): Vulkan 1.3 & D3D11, true 16:9 widescreen, HD multi-language/zh_CN overlay, 59.94Hz lock & Xbox XInput (No ISO/BIOS). | 《P.N.03》Windows 原生静态重编译移植版：Vulkan/D3D11、真16:9宽屏、高清简中、锁帧与手柄适配（无版权素材）"
+      },
+      "version": "v2.5.0",
+      "fecha": "2026-12-04",
+      "estrellas": 9
+    },
+    {
       "entry": "gh:thebozos/tlotr_tta_recomp",
       "nombre": "The Lord of the Rings: The Third Age",
       "repo": "TheBozos/TLOTR_TTA_Recomp",
@@ -646,6 +751,21 @@
       "version": "v1.1.2",
       "fecha": "2026-12-04",
       "estrellas": 8
+    },
+    {
+      "entry": "gh:sp00nznet/epicpinball",
+      "nombre": "Epic Pinball",
+      "repo": "sp00nznet/epicpinball",
+      "consola": "pc",
+      "consola_nombre": "PC",
+      "desarrollador": "sp00nznet",
+      "estado": "experimental",
+      "desc": {
+        "en": "Static recompilation of Epic Pinball (DOS, 1993) with pcrecomp"
+      },
+      "version": "v0.2.0-alpha.2",
+      "fecha": "2026-10-22",
+      "estrellas": 7
     },
     {
       "entry": "gh:lagando/mksm",
@@ -691,6 +811,21 @@
       "version": "v1.1",
       "fecha": "2026-11-16",
       "estrellas": 7
+    },
+    {
+      "entry": "gh:finalpantasy/hot-shots-golf-ps3-recomp",
+      "nombre": "Hot Shots Golf: World Invitational",
+      "repo": "finalpantasy/hot-shots-golf-ps3-recomp",
+      "consola": "ps3",
+      "consola_nombre": "PlayStation 3",
+      "desarrollador": "finalpantasy",
+      "estado": "playable",
+      "desc": {
+        "en": "Hot Shots Golf: World Invitational (Everybody's Golf 6 / Minna no Golf 6) PC port for Windows. Native PS3 static recompilation, no emulator. 4K, ultrawide, up to 240 FPS, HD textures, Ultimate Edition with English text and capsule machine unlocks. Bring your own game files."
+      },
+      "version": "v0.4.6",
+      "fecha": "2026-12-03",
+      "estrellas": 6
     },
     {
       "entry": "gh:buguinha0202/superstarsrecomp",
@@ -783,6 +918,21 @@
       "estrellas": 6
     },
     {
+      "entry": "gh:caiuscodes/mechassault-xbox-pc-recomp",
+      "nombre": "MechAssault",
+      "repo": "CaiusCodes/MechAssault-Xbox-PC-Recomp",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "CaiusCodes",
+      "estado": "playable",
+      "desc": {
+        "en": "Native Windows PC recompilation of MechAssault (original Xbox, 2002) using XboxXBE-Recomp. Requires your own copy."
+      },
+      "version": "v0.6.3",
+      "fecha": "2026-11-26",
+      "estrellas": 5
+    },
+    {
       "entry": "gh:caiuscodes/outrun-online-arcade-xbla-pc-recomp",
       "nombre": "Outrun Online Arcade",
       "repo": "CaiusCodes/Outrun-Online-Arcade-XBLA-PC-Recomp",
@@ -828,18 +978,18 @@
       "estrellas": 5
     },
     {
-      "entry": "gh:caiuscodes/mechassault-xbox-pc-recomp",
-      "nombre": "MechAssault",
-      "repo": "CaiusCodes/MechAssault-Xbox-PC-Recomp",
-      "consola": "xbox",
-      "consola_nombre": "Xbox",
-      "desarrollador": "CaiusCodes",
+      "entry": "gh:sp00nznet/blakestone",
+      "nombre": "Blake Stone: Aliens of Gold",
+      "repo": "sp00nznet/blakestone",
+      "consola": "pc",
+      "consola_nombre": "PC",
+      "desarrollador": "sp00nznet",
       "estado": "playable",
       "desc": {
-        "en": "Native Windows PC recompilation of MechAssault (original Xbox, 2002) using XboxXBE-Recomp. Requires your own copy."
+        "en": "Blake Stone: Aliens of Gold + Planet Strike, statically recompiled from the DOS executables to native Windows (pcrecomp). Bring your own game files."
       },
-      "version": "v0.6.3",
-      "fecha": "2026-11-26",
+      "version": "v0.2.0",
+      "fecha": "2026-10-22",
       "estrellas": 4
     },
     {
@@ -903,18 +1053,18 @@
       "estrellas": 3
     },
     {
-      "entry": "gh:javiromero115/timesplitters-4-recomp",
-      "nombre": "TimeSplitters 4",
-      "repo": "JaviRomero115/TimeSplitters-4-Recomp",
+      "entry": "gh:qilin1066/ridgeracer7--qilinrecomp",
+      "nombre": "Ridge Racer 7",
+      "repo": "Qilin1066/RidgeRacer7--QilinRecomp",
       "consola": "ps3",
       "consola_nombre": "PlayStation 3",
-      "desarrollador": "JaviRomero115",
+      "desarrollador": "Qilin1066",
       "estado": "playable",
       "desc": {
-        "en": "A static recompilation of the TimeSplitters 4 prototype (PS3Recomp)"
+        "en": "Static recompilation of Ridge Racer 7 (PlayStation 3, 2006) to portable C++23 with Vulkan 1.3, for Windows, Linux and macOS. No game data included."
       },
-      "version": "test-2026.12.03.125810-d3db4bfc-25b7ec3a",
-      "fecha": "2026-12-03",
+      "version": "v0.15.0",
+      "fecha": "2026-12-04",
       "estrellas": 3
     },
     {
@@ -993,6 +1143,21 @@
       "estrellas": 2
     },
     {
+      "entry": "gh:sp00nznet/wackywheels-recomp",
+      "nombre": "Wacky Wheels",
+      "repo": "sp00nznet/wackywheels-recomp",
+      "consola": "pc",
+      "consola_nombre": "PC",
+      "desarrollador": "sp00nznet",
+      "estado": "playable",
+      "desc": {
+        "en": "Static recompilation of Wacky Wheels (Beavis Soft / Apogee, DOS, 1994) to native code: the DOS/4G kart racer lifted to C with pcrecomp. It races."
+      },
+      "version": "v0.1.0",
+      "fecha": "2026-11-21",
+      "estrellas": 2
+    },
+    {
       "entry": "gh:theplayer14/project-eleven-recomp",
       "nombre": "11 Eyes: CrossOver",
       "repo": "ThePlayer14/project-eleven-recomp",
@@ -1005,6 +1170,36 @@
       },
       "version": "linux-rex-0.12",
       "fecha": "2026-12-01",
+      "estrellas": 1
+    },
+    {
+      "entry": "gh:sp00nznet/corridor7",
+      "nombre": "Corridor 7: Alien Invasion",
+      "repo": "sp00nznet/corridor7",
+      "consola": "pc",
+      "consola_nombre": "PC",
+      "desarrollador": "sp00nznet",
+      "estado": "playable",
+      "desc": {
+        "en": "Static recompilation of Corridor 7: Alien Invasion (DOS CD, 1994) to native C for Windows: no DOSBox, no emulator. Built on pcrecomp."
+      },
+      "version": "v0.1.0",
+      "fecha": "2026-11-21",
+      "estrellas": 1
+    },
+    {
+      "entry": "gh:qilin1066/gbtghoulies--qilinrecomp",
+      "nombre": "Grabbed by the Ghoulies",
+      "repo": "Qilin1066/GBTGhoulies--QilinRecomp",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "Qilin1066",
+      "estado": "playable",
+      "desc": {
+        "en": "Static recompilation of Grabbed by the Ghoulies (original Xbox, 2003) to portable C++23 with Vulkan 1.3, for Windows, Linux and macOS. No game data included."
+      },
+      "version": "v0.50.0",
+      "fecha": "2026-12-04",
       "estrellas": 1
     },
     {
@@ -1035,21 +1230,6 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-11-21",
-      "estrellas": 1
-    },
-    {
-      "entry": "gh:itskimo/lodestar-recomp",
-      "nombre": "Lodestar",
-      "repo": "itskimo/LodeStar-Recomp",
-      "consola": "switch",
-      "consola_nombre": "Nintendo Switch",
-      "desarrollador": "itskimo",
-      "estado": "playable",
-      "desc": {
-        "en": "Pokémon Legends: Arceus (1.0.0) as a native Windows program, built from your own dump. No game files included."
-      },
-      "version": "v0.1.4",
-      "fecha": "2026-12-04",
       "estrellas": 1
     },
     {
@@ -1098,6 +1278,21 @@
       "estrellas": 0
     },
     {
+      "entry": "gh:qilin1066/barbiewildhorserescue--qilinrecomp",
+      "nombre": "Barbie Horse Adventures: Wild Horse Rescue",
+      "repo": "Qilin1066/BarbieWildHorseRescue--QilinRecomp",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "Qilin1066",
+      "estado": "playable",
+      "desc": {
+        "en": "Static recompilation of Barbie Horse Adventures: Wild Horse Rescue (original Xbox, 2003) to portable C++23 with Vulkan 1.3, for Windows, Linux and macOS. No game data included."
+      },
+      "version": "v0.18.0",
+      "fecha": "2026-12-04",
+      "estrellas": 0
+    },
+    {
       "entry": "gh:thebozos/eyetoy_recomp",
       "nombre": "EyeToy: Play",
       "repo": "TheBozos/EyeToy_Recomp",
@@ -1125,6 +1320,96 @@
       },
       "version": "v0.1.2",
       "fecha": "2026-12-03",
+      "estrellas": 0
+    },
+    {
+      "entry": "gh:jajdp/marioparty-xbox",
+      "nombre": "Mario Party",
+      "repo": "jajdp/marioparty-xbox",
+      "consola": "n64",
+      "consola_nombre": "Nintendo 64",
+      "desarrollador": "jajdp",
+      "estado": "playable",
+      "desc": {
+        "en": "How to take Mario Party: Recompiled (N64Recomp + RT64) to an Xbox Series X in Developer Mode. The recipe, not the product: no ROM, no recompiled code, no package."
+      },
+      "version": "v1.0.3",
+      "fecha": "2026-11-03",
+      "estrellas": 0
+    },
+    {
+      "entry": "gh:jajdp/marioparty2-xbox",
+      "nombre": "Mario Party 2",
+      "repo": "jajdp/marioparty2-xbox",
+      "consola": "n64",
+      "consola_nombre": "Nintendo 64",
+      "desarrollador": "jajdp",
+      "estado": "playable",
+      "desc": {
+        "en": "How to take Mario Party 2: Recompiled (N64Recomp + RT64) to an Xbox Series X in Developer Mode. The recipe, not the product: no ROM, no recompiled code, no package."
+      },
+      "version": "v1.0.4",
+      "fecha": "2026-11-03",
+      "estrellas": 0
+    },
+    {
+      "entry": "gh:jajdp/marioparty3-xbox",
+      "nombre": "Mario Party 3",
+      "repo": "jajdp/marioparty3-xbox",
+      "consola": "n64",
+      "consola_nombre": "Nintendo 64",
+      "desarrollador": "jajdp",
+      "estado": "playable",
+      "desc": {
+        "en": "How to take Mario Party 3: Recompiled (N64Recomp + RT64) to an Xbox Series X in Developer Mode. The recipe, not the product: no ROM, no recompiled code, no package."
+      },
+      "version": "v1.0.6",
+      "fecha": "2026-11-03",
+      "estrellas": 0
+    },
+    {
+      "entry": "gh:qilin1066/rhythmheavenfever--qilinrecomp",
+      "nombre": "Rhythm Heaven Fever",
+      "repo": "Qilin1066/RhythmHeavenFever--QilinRecomp",
+      "consola": "wii",
+      "consola_nombre": "Wii",
+      "desarrollador": "Qilin1066",
+      "estado": "playable",
+      "desc": {
+        "en": "Static recompilation of Beat the Beat: Rhythm Paradise (Wii, 2012, PAL) to portable C++23 with Vulkan 1.3, for Windows, Linux and macOS. No game data included."
+      },
+      "version": "v0.19.0",
+      "fecha": "2026-12-04",
+      "estrellas": 0
+    },
+    {
+      "entry": "gh:jajdp/rush2-xbox",
+      "nombre": "Rush 2: Extreme Racing USA",
+      "repo": "jajdp/rush2-xbox",
+      "consola": "n64",
+      "consola_nombre": "Nintendo 64",
+      "desarrollador": "jajdp",
+      "estado": "playable",
+      "desc": {
+        "en": "How to take a game from the N64Recomp + RT64 family to an Xbox Series in Developer Mode, using Rush 2 as the real case. The port is unfinished and the README says so; the recipe transfers to any game in that family."
+      },
+      "version": "v1.2.4",
+      "fecha": "2026-11-03",
+      "estrellas": 0
+    },
+    {
+      "entry": "gh:jajdp/rush2049-xbox",
+      "nombre": "San Francisco Rush 2049",
+      "repo": "jajdp/rush2049-xbox",
+      "consola": "n64",
+      "consola_nombre": "Nintendo 64",
+      "desarrollador": "jajdp",
+      "estado": "playable",
+      "desc": {
+        "en": "The recipe for taking San Francisco Rush 2049: Recompiled (N64Recomp + RT64) to an Xbox Series X in Developer Mode. A recipe, not a product: no ROM, no binaries."
+      },
+      "version": "v1.0.2",
+      "fecha": "2026-11-05",
       "estrellas": 0
     },
     {
