@@ -1,10 +1,10 @@
 {
   "formato": 1,
-  "generado": "2026-12-04T17:09:47.974Z",
+  "generado": "2026-12-04T17:27:21.032Z",
   "entradas": [
     {
       "entry": "gh:vnnc1/mk8-online",
-      "nombre": "MK8 Online",
+      "nombre": "Experimental static",
       "repo": "Vnnc1/MK8-online",
       "consola": "switch",
       "consola_nombre": "Nintendo Switch",
@@ -15,7 +15,7 @@
       },
       "version": "v0.6.5",
       "fecha": "2026-12-02",
-      "estrellas": 344
+      "estrellas": 345
     },
     {
       "entry": "gh:lakshya16157/midtown-madness-3-pc-native",
@@ -58,7 +58,7 @@
       "desc": {
         "en": "Unofficial PC port of Gran Turismo 5 on ps3recomp. Needs your own GT5 disc, EBOOT v1.00, no update: Europe BCES00569 (tested) or US BCUS98114 (untested). Code and tools only: no game files, keys or firmware."
       },
-      "version": "v0.1.175",
+      "version": "v0.1.177",
       "fecha": "2026-12-04",
       "estrellas": 107
     },
@@ -499,7 +499,7 @@
     },
     {
       "entry": "gh:thebozos/dc_recomp",
-      "nombre": "DC",
+      "nombre": "Dark Cloud (NTSC-U, SCUS-97111) static",
       "repo": "TheBozos/DC_Recomp",
       "consola": "ps2",
       "consola_nombre": "PlayStation 2",
@@ -664,7 +664,7 @@
     },
     {
       "entry": "gh:sergey004/fnaf1-recomp-proj",
-      "nombre": "FNAF 1,2,3,4 and SL",
+      "nombre": "FNAF 1,2,3,4",
       "repo": "Sergey004/FNAF1-Recomp-proj",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
@@ -888,6 +888,21 @@
       "estrellas": 9
     },
     {
+      "entry": "gh:wwesun2000/pn03-winport",
+      "nombre": "Native Windows x64 static",
+      "repo": "wwesun2000/PN03-WinPort",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "wwesun2000",
+      "estado": "playable",
+      "desc": {
+        "en": "Native Windows x64 static recompilation port of P.N.03 (GPNE08): Vulkan 1.3 & D3D11, true 16:9 widescreen, HD multi-language/zh_CN overlay, 59.94Hz lock & Xbox XInput (No ISO/BIOS). | 《P.N.03》Windows 原生静态重编译移植版：Vulkan/D3D11、真16:9宽屏、高清简中、锁帧与手柄适配（无版权素材）"
+      },
+      "version": "v2.5.0",
+      "fecha": "2026-12-04",
+      "estrellas": 9
+    },
+    {
       "entry": "gh:griby-man/bardown",
       "nombre": "NHL 14",
       "repo": "griby-man/bardown",
@@ -900,21 +915,6 @@
       },
       "version": "v0.3.8",
       "fecha": "2026-11-12",
-      "estrellas": 9
-    },
-    {
-      "entry": "gh:wwesun2000/pn03-winport",
-      "nombre": "PN03 Win",
-      "repo": "wwesun2000/PN03-WinPort",
-      "consola": "xbox",
-      "consola_nombre": "Xbox",
-      "desarrollador": "wwesun2000",
-      "estado": "playable",
-      "desc": {
-        "en": "Native Windows x64 static recompilation port of P.N.03 (GPNE08): Vulkan 1.3 & D3D11, true 16:9 widescreen, HD multi-language/zh_CN overlay, 59.94Hz lock & Xbox XInput (No ISO/BIOS). | 《P.N.03》Windows 原生静态重编译移植版：Vulkan/D3D11、真16:9宽屏、高清简中、锁帧与手柄适配（无版权素材）"
-      },
-      "version": "v2.5.0",
-      "fecha": "2026-12-04",
       "estrellas": 9
     },
     {
@@ -964,7 +964,7 @@
     },
     {
       "entry": "gh:mrnecromancer247/ghostbusters-reconnected",
-      "nombre": "Ghostbusters Reconnected",
+      "nombre": "Ghostbusters: The Video Game multiplayer",
       "repo": "mrnecromancer247/ghostbusters-reconnected",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
@@ -1308,21 +1308,6 @@
       "estrellas": 3
     },
     {
-      "entry": "gh:wndwsqrrl/blitz360-recomp",
-      "nombre": "Blitz360",
-      "repo": "Wndwsqrrl/blitz360-recomp",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "Wndwsqrrl",
-      "estado": "playable",
-      "desc": {
-        "en": "A native PC port of the game NFL Blitz (Xbox Live Arcade, 2012), made by static recompilation."
-      },
-      "version": "v0.1.0",
-      "fecha": "2026-11-30",
-      "estrellas": 2
-    },
-    {
       "entry": "gh:agrofubris/conker-3d-stereo",
       "nombre": "Conker's Bad Fur Day",
       "repo": "agrofubris/conker-3d-stereo",
@@ -1339,7 +1324,7 @@
     },
     {
       "entry": "gh:matymeatboy/dynabrocollection",
-      "nombre": "DynaBroCollection",
+      "nombre": "DynaBroCollection - Dyna Brothers 1 + 2: native Windows x64",
       "repo": "MatyMeatBoy/DynaBroCollection",
       "consola": "megadrive",
       "consola_nombre": "Mega Drive",
@@ -1383,18 +1368,18 @@
       "estrellas": 2
     },
     {
-      "entry": "gh:qilin1066/punchoutwii--qilinrecomp",
-      "nombre": "PunchOutWii Qilin",
-      "repo": "Qilin1066/PunchOutWii--QilinRecomp",
-      "consola": "wii",
-      "consola_nombre": "Wii",
-      "desarrollador": "Qilin1066",
+      "entry": "gh:wndwsqrrl/blitz360-recomp",
+      "nombre": "NFL Blitz",
+      "repo": "Wndwsqrrl/blitz360-recomp",
+      "consola": "x360",
+      "consola_nombre": "Xbox 360",
+      "desarrollador": "Wndwsqrrl",
       "estado": "playable",
       "desc": {
-        "en": "Static recompilation of Punch-Out!! (Wii, 2009) to portable C++23 with Vulkan 1.3, for Windows, Linux and macOS. No game data included."
+        "en": "A native PC port of the game NFL Blitz (Xbox Live Arcade, 2012), made by static recompilation."
       },
-      "version": "v0.24.0",
-      "fecha": "2026-12-04",
+      "version": "v0.1.0",
+      "fecha": "2026-11-30",
       "estrellas": 2
     },
     {
@@ -1428,6 +1413,21 @@
       "estrellas": 2
     },
     {
+      "entry": "gh:qilin1066/punchoutwii--qilinrecomp",
+      "nombre": "Static",
+      "repo": "Qilin1066/PunchOutWii--QilinRecomp",
+      "consola": "wii",
+      "consola_nombre": "Wii",
+      "desarrollador": "Qilin1066",
+      "estado": "playable",
+      "desc": {
+        "en": "Static recompilation of Punch-Out!! (Wii, 2009) to portable C++23 with Vulkan 1.3, for Windows, Linux and macOS. No game data included."
+      },
+      "version": "v0.24.0",
+      "fecha": "2026-12-04",
+      "estrellas": 2
+    },
+    {
       "entry": "gh:devall96/templefrog",
       "nombre": "TempleFrog",
       "repo": "devall96/TempleFrog",
@@ -1456,6 +1456,21 @@
       "version": "v0.1.0",
       "fecha": "2026-11-21",
       "estrellas": 2
+    },
+    {
+      "entry": "gh:theplayer14/project-eleven-recomp",
+      "nombre": "11 Eyes: CrossOver",
+      "repo": "ThePlayer14/project-eleven-recomp",
+      "consola": "x360",
+      "consola_nombre": "Xbox 360",
+      "desarrollador": "ThePlayer14",
+      "estado": "playable",
+      "desc": {
+        "en": "11eyes CrossOver PC recompilation using ReXGlue"
+      },
+      "version": "linux-rex-0.12",
+      "fecha": "2026-12-01",
+      "estrellas": 1
     },
     {
       "entry": "gh:sp00nznet/corridor7",
@@ -1564,7 +1579,7 @@
     },
     {
       "entry": "gh:wndwsqrrl/mlbbobble-recomp",
-      "nombre": "MLBBobble",
+      "nombre": "MLB Bobblehead Pros",
       "repo": "Wndwsqrrl/MLBBobble-recomp",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
@@ -1605,21 +1620,6 @@
       },
       "version": "v1.0.0",
       "fecha": "2026-12-04",
-      "estrellas": 1
-    },
-    {
-      "entry": "gh:theplayer14/project-eleven-recomp",
-      "nombre": "Project Eleven",
-      "repo": "ThePlayer14/project-eleven-recomp",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "ThePlayer14",
-      "estado": "playable",
-      "desc": {
-        "en": "11eyes CrossOver PC recompilation using ReXGlue"
-      },
-      "version": "linux-rex-0.12",
-      "fecha": "2026-12-01",
       "estrellas": 1
     },
     {
@@ -1848,21 +1848,6 @@
       "estrellas": 0
     },
     {
-      "entry": "gh:sp00nznet/marioismissing-dos",
-      "nombre": "Marioismissing Dos",
-      "repo": "sp00nznet/marioismissing-dos",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "sp00nznet",
-      "estado": "playable",
-      "desc": {
-        "en": "Static recompilation of Mario Is Missing! CD-ROM Deluxe (Software Toolworks, 1993, DOS) to native C: MARIO.BIN and its VROOMM overlays lifted with pcrecomp. Boots to Bowser's castle and the first city."
-      },
-      "version": "v0.1.0",
-      "fecha": "2026-11-21",
-      "estrellas": 0
-    },
-    {
       "entry": "gh:tsubami8/mhgu-type5",
       "nombre": "MHGU Type5",
       "repo": "tsubami8/MHGU-Type5",
@@ -1953,8 +1938,23 @@
       "estrellas": 0
     },
     {
+      "entry": "gh:sp00nznet/marioismissing-dos",
+      "nombre": "Static",
+      "repo": "sp00nznet/marioismissing-dos",
+      "consola": "pc",
+      "consola_nombre": "PC",
+      "desarrollador": "sp00nznet",
+      "estado": "playable",
+      "desc": {
+        "en": "Static recompilation of Mario Is Missing! CD-ROM Deluxe (Software Toolworks, 1993, DOS) to native C: MARIO.BIN and its VROOMM overlays lifted with pcrecomp. Boots to Bowser's castle and the first city."
+      },
+      "version": "v0.1.0",
+      "fecha": "2026-11-21",
+      "estrellas": 0
+    },
+    {
       "entry": "gh:scandro1d/shootmanyrobots-pc-recomp",
-      "nombre": "ShootManyRobots PC",
+      "nombre": "Unofficial",
       "repo": "scandro1d/ShootManyRobots-PC-recomp",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
