@@ -133,7 +133,8 @@ async function resolveIgdbGame(title: string, platform: string | null): Promise<
 }
 
 const cleanTitle = (name: string) => name
-  .replace(/[-_]*(static[-_]?)?(recomp(iled|ilation)?|native[-_]?pc|pc[-_]?port|pc[-_]?native|port|launcher|xbla|xex|nintendods|steamdeck|windows|linux|win64|repo)[-_]*/gi, ' ')
+  .replace(/[-_]*(static[-_]?)?(recomp(iled|ilation)?|native[-_]?pc|pc[-_]?port|pc[-_]?native|port|launcher|xbla|xex|nintendods|steamdeck|windows|linux|win64|repo|qilin)[-_]*/gi, ' ')
+  .replace(/([a-z])([A-Z0-9])/g, '$1 $2')
   .replace(/[-_]+/g, ' ')
   .replace(/\s+/g, ' ')
   .trim()
@@ -141,20 +142,36 @@ const cleanTitle = (name: string) => name
 
 const GENERIC_TITLE = /^(static|experimental(?:\s+static)?|unofficial|native|early|wip|pc|recomp|recompiled|port|custom|how to take.*|(?:the\s+)?original\s+game(?:\s+program)?)$/i;
 
-const PLAT_TAIL = String.raw`(?:for|on|to)\s+(?:the\s+)?(?:windows|linux|pc|macos|steam\s*deck|nintendo|n64|xbox|x360|ps2|ps3|wii|switch|gamecube|psp|dreamcast|64-bit)\b`;
+const PLAT_TAIL = String.raw`(?:for|on|to)\s+(?:the\s+)?(?:windows|linux|pc|macos|steam\s*deck|nintendo|n64|xbox|x360|ps2|ps3|ps3recomp|wii|switch|gamecube|psp|dreamcast|64-bit|portable\s+c\+\+|native\s+c)\b`;
 const VIA_TAIL = String.raw`(?:via|using|built\s+with|made\s+(?:by|with))\b`;
 
 function stripExtracted(raw: string): string {
   return raw
     .replace(/^(?:(?:unofficial|native|experimental|static)\s+)*(?:(?:pc|windows(?:\s+x64)?|linux)\s+)*ports?\s+of\s+/i, '')
     .replace(/^(?:the\s+)?(?:(?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube|original\s+xbox)\s+)?(?:\([^)]*\)\s*)?games?\s+/i, '')
-    .replace(/\s*\([^)]*\)\s*(?:static\s*)?$/gi, '')
+    .replace(/\s*\([^)]*\).*$/g, '')
     .replace(new RegExp(String.raw`\s+${PLAT_TAIL}.*$`, 'i'), '')
     .replace(new RegExp(String.raw`\s+${VIA_TAIL}.*$`, 'i'), '')
     .replace(/\s+(?:native\s+)?pc\s+port.*$/i, '')
+    .replace(/\s+\+\s+.*$/, '')
     .replace(/\s+\d+(?:\.\d+){1,3}$/, '')
     .replace(/^[\s:–—-]+|[\s:–—.,-]+$/g, '')
     .trim();
+}
+
+async function readmeTitle(fullName: string): Promise<string | null> {
+  try {
+    const r = await fetch(`https://raw.githubusercontent.com/${fullName}/HEAD/README.md`, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(10_000) });
+    if (!r.ok) return null;
+    const text = (await r.text()).slice(0, 4000);
+    for (const line of text.split(/\r?\n/)) {
+      const m = line.match(/^#\s+(.+?)\s*$/);
+      if (!m?.[1]) continue;
+      const clean = stripExtracted(m[1].replace(/<[^>]+>/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'));
+      if (clean.length >= 2 && clean.length <= 80 && !GENERIC_TITLE.test(clean)) return clean;
+    }
+    return null;
+  } catch { return null; }
 }
 
 export function extractTitleFromDesc(desc: string | null | undefined): string | null {
