@@ -26,7 +26,7 @@ type Kind = 'game' | 'search' | 'disc' | 'empty' | 'ach' | 'sum' | 'time' | 'the
 type Tag = 'new' | 'upd' | 'up';
 interface It { key: string; kind: Kind; g?: HubGame; ic?: IconName; t: string; s: string; tag?: Tag; f?: RadarEvent }
 type Zone = 'gacts' | 'gshots' | 'gtext';
-interface St { ci: number; ii: number[]; opt: boolean; oi: number; list: boolean; li: number; dir: 'up' | 'down'; game: string | null; zone: Zone; ai: number; gs: number }
+interface St { ci: number; ii: number[]; catFocus: boolean; opt: boolean; oi: number; list: boolean; li: number; dir: 'up' | 'down'; game: string | null; zone: Zone; ai: number; gs: number }
 type Opt = { k: string; l: string; ic: IconName };
 type Hint = [Parameters<typeof Glyph>[0]['a'], string];
 
@@ -125,7 +125,7 @@ export function PS3Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
   const trpc = useTRPC(), qc = useQueryClient();
   const s = useSettings();
   const [toast, show] = useHubToast();
-  const [st, set] = useState<St>(() => ({ ci: tab === 'cat' ? 1 : 0, ii: CATS.map(() => 0), opt: false, oi: 0, list: false, li: 0, dir: 'down', game: null, zone: 'gacts', ai: 0, gs: 0 }));
+  const [st, set] = useState<St>(() => ({ ci: tab === 'cat' ? 1 : 0, ii: CATS.map(() => 0), catFocus: false, opt: false, oi: 0, list: false, li: 0, dir: 'down', game: null, zone: 'gacts', ai: 0, gs: 0 }));
   const up = (p: Partial<St>) => set(x => ({ ...x, ...p }));
   const [query, setQuery] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
@@ -254,10 +254,11 @@ export function PS3Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
   };
   const primaryOf = (x: HubGame) => options(x)[0]!;
   const gameOpts = game ? options(game) : [];
-  const goCat = (ci: number, ii?: number) => {
-    if (ci === st.ci && ii == null) return;
+  const goCat = (ci: number, ii?: number, keepCatFocus = false) => {
+    const n = (ci + CATS.length) % CATS.length;
+    if (n === st.ci && ii == null && keepCatFocus === st.catFocus) return;
     sfx.play('move');
-    set(x => ({ ...x, dir: ci > x.ci ? 'down' : 'up', ci, opt: false, list: false, li: 0, ii: ii == null ? x.ii : x.ii.map((v, j) => (j === ci ? ii : v)) }));
+    set(x => ({ ...x, dir: n >= x.ci ? 'down' : 'up', ci: n, catFocus: keepCatFocus, opt: false, list: false, li: 0, ii: ii == null ? x.ii : x.ii.map((v, j) => (j === n ? ii : v)) }));
   };
   const openGame = (x: HubGame) => { up({ game: x.key, opt: false, zone: 'gacts', ai: 0, gs: 0 }); };
   const openPage = (x: HubGame) => { sfx.play('ok'); up({ opt: false }); openGame(x); };
@@ -314,9 +315,17 @@ export function PS3Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
   };
 
   useKeys((k: Key) => {
-    if (k === 'Escape') return back();
-    const R = k === 'ArrowRight', L = k === 'ArrowLeft', U = k === 'ArrowUp', D = k === 'ArrowDown';
     const mv = (p: Partial<St>) => { sfx.play('move'); up(p); };
+    if (k === 'Escape') return st.catFocus ? mv({ catFocus: false }) : back();
+    const R = k === 'ArrowRight', L = k === 'ArrowLeft', U = k === 'ArrowUp', D = k === 'ArrowDown';
+    if (st.catFocus) {
+      if (R) return goCat(st.ci + 1, undefined, true);
+      if (L) return goCat(st.ci - 1, undefined, true);
+      if (D || k === 'Enter') return mv({ catFocus: false });
+      if (k === 'RB' || k === 'Tab') return goCat(st.ci + 1, undefined, true);
+      if (k === 'LB') return goCat(st.ci - 1, undefined, true);
+      return;
+    }
     if (k === 'Enter') return enter();
     if (st.opt && g) {
       const n = options(g).length;
@@ -331,8 +340,12 @@ export function PS3Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
     if (k === 'X' || k === 'Y') { if (g && it.kind !== 'ach') { sfx.play('ok'); up({ opt: true, oi: 0 }); } return; }
     if (R && sel < items.length - 1) return mv({ ii: st.ii.map((v, j) => (j === st.ci ? sel + 1 : v)) });
     if (L && sel > 0) return mv({ ii: st.ii.map((v, j) => (j === st.ci ? sel - 1 : v)) });
-    if ((D || k === 'RB' || k === 'Tab') && st.ci < CATS.length - 1) return goCat(st.ci + 1);
-    if ((U || k === 'LB') && st.ci > 0) return goCat(st.ci - 1);
+    if (R && items.length <= 1 && st.ci < CATS.length - 1) return goCat(st.ci + 1);
+    if (L && items.length <= 1 && st.ci > 0) return goCat(st.ci - 1);
+    if (U) return mv({ catFocus: true });
+    if (k === 'RB' || k === 'Tab') return goCat(st.ci + 1);
+    if (k === 'LB') return goCat(st.ci - 1);
+    if (D && st.ci < CATS.length - 1) return goCat(st.ci + 1);
   }, !(disc || game));
 
   const hints: Hint[] = st.opt || st.list ? [['ud', tt('Escolher')], ['ok', st.list ? tt('Fechar lista') : tt('Confirmar')], ['back', tt('Fechar')]]
@@ -355,7 +368,7 @@ export function PS3Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
             opts={gameOpts.map(o => ({ k: o.k, l: o.l, icon: <Ic n={o.ic} /> }))} />
         ) : (
           <>
-            <nav className="p3-cats">{CATS.map(([k, l, ic], i) => (
+            <nav className={`p3-cats ${st.catFocus ? 'focus' : ''}`}>{CATS.map(([k, l, ic], i) => (
               <button key={k} className={i === st.ci ? 'on' : ''} onClick={() => goCat(i)}>
                 <Ic n={ic} />{l}{k === 'news' && data.feed.length > 0 && <span className="n">{data.feed.length}</span>}
               </button>
