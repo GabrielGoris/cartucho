@@ -1,6 +1,6 @@
 {
   "formato": 1,
-  "generado": "2026-12-04T17:50:57.767Z",
+  "generado": "2026-12-04T18:01:09.396Z",
   "entradas": [
     {
       "entry": "gh:vnnc1/mk8-online",
@@ -79,7 +79,7 @@
     },
     {
       "entry": "gh:destinity13/timesplitters-2-native-recomp-windows-linux-steamdeck",
-      "nombre": "TimeSplitters 2",
+      "nombre": "Crystal Cut: a",
       "repo": "Destinity13/TimeSplitters-2-Native-Recomp-Windows-Linux-SteamDeck",
       "consola": "ps2",
       "consola_nombre": "PlayStation 2",
@@ -109,7 +109,7 @@
     },
     {
       "entry": "gh:speedbreakerproject/speedbreaker-carbon",
-      "nombre": "Need for Speed: Carbon",
+      "nombre": "Unofficial static",
       "repo": "SpeedBreakerProject/speedbreaker-carbon",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
@@ -169,7 +169,7 @@
     },
     {
       "entry": "gh:buyukcaglar/nfsse",
-      "nombre": "the original game program",
+      "nombre": "The Need for Speed: Special Edition",
       "repo": "Buyukcaglar/NFSSE",
       "consola": "ps3",
       "consola_nombre": "PlayStation 3",
@@ -199,7 +199,7 @@
     },
     {
       "entry": "gh:elkiro1311/smrpg-recompiled",
-      "nombre": "Super Mario RPG",
+      "nombre": "SMRPG Recomp: an unofficial static",
       "repo": "ElKiro1311/smrpg-recompiled",
       "consola": "switch",
       "consola_nombre": "Nintendo Switch",
@@ -259,7 +259,7 @@
     },
     {
       "entry": "gh:guuzzeji/otogi-xunchain",
-      "nombre": "(no emulator) with widescreen, high frame rates and up to 4x resolution",
+      "nombre": "Otogi: Myth of Demons",
       "repo": "Guuzzeji/otogi-xunchain",
       "consola": "xbox",
       "consola_nombre": "Xbox",
@@ -274,7 +274,7 @@
     },
     {
       "entry": "gh:samuelmadureira23/allstars-port",
-      "nombre": "PlayStation All-Stars Battle Royale",
+      "nombre": "Native PC Windows x64 port of PlayStation All-Stars Battle Royale",
       "repo": "samuelMadureira23/allstars-port",
       "consola": "ps3",
       "consola_nombre": "PlayStation 3",
@@ -378,21 +378,6 @@
       "estrellas": 28
     },
     {
-      "entry": "gh:christiansmmc/batmanbeginsrecomp",
-      "nombre": "Batman Begins",
-      "repo": "christiansmmc/BatmanBeginsRecomp",
-      "consola": "xbox",
-      "consola_nombre": "Xbox",
-      "desarrollador": "christiansmmc",
-      "estado": "playable",
-      "desc": {
-        "en": "Unofficial native Windows port of Batman Begins (original Xbox) via static recompilation"
-      },
-      "version": "v1.1.0",
-      "fecha": "2026-11-25",
-      "estrellas": 26
-    },
-    {
       "entry": "gh:elguslml/gh5recomp",
       "nombre": "Guitar Hero 5",
       "repo": "ElGuslml/GH5Recomp",
@@ -404,6 +389,21 @@
         "en": "Guitar Hero 5 (Xbox 360) recompiled to run natively on PC. Xbox 360 guitars, up to 240 FPS, ultrawide, achievements, DLC, and a launcher that installs the game from your own ISO."
       },
       "version": "v0.2.1",
+      "fecha": "2026-11-25",
+      "estrellas": 26
+    },
+    {
+      "entry": "gh:christiansmmc/batmanbeginsrecomp",
+      "nombre": "Unofficial native Windows port of Batman Begins (original Xbox)",
+      "repo": "christiansmmc/BatmanBeginsRecomp",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "christiansmmc",
+      "estado": "playable",
+      "desc": {
+        "en": "Unofficial native Windows port of Batman Begins (original Xbox) via static recompilation"
+      },
+      "version": "v1.1.0",
       "fecha": "2026-11-25",
       "estrellas": 26
     },
@@ -439,7 +439,7 @@
     },
     {
       "entry": "gh:lomoxsoft/afrosamurairecomp",
-      "nombre": "Afro Samurai",
+      "nombre": "Unofficial static",
       "repo": "LomoXSoft/AfroSamuraiRecomp",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
@@ -498,21 +498,6 @@
       "estrellas": 18
     },
     {
-      "entry": "gh:mauryln/bakugan-battle-brawlers-ps3-recomp",
-      "nombre": "Bakugan Battle Brawlers",
-      "repo": "Mauryln/Bakugan-Battle-Brawlers-PS3-recomp",
-      "consola": "ps3",
-      "consola_nombre": "PlayStation 3",
-      "desarrollador": "Mauryln",
-      "estado": "playable",
-      "desc": {
-        "en": "Native Windows x64 & Linux (AppImage / Proton) port of Bakugan: Battle Brawlers (PS3, BLES00758) built by static PPU+SPU recompilation — no emulator. Fully playable campaign, 3D arenas, audio, FSR 3.1, SMAA, keyboard/mouse & Sixaxis."
-      },
-      "version": "v1.5.1",
-      "fecha": "2026-12-03",
-      "estrellas": 17
-    },
-    {
       "entry": "gh:elguslml/bandhrecomp",
       "nombre": "Band Hero",
       "repo": "ElGuslml/BandHRecomp",
@@ -540,6 +525,21 @@
       },
       "version": "v0.3.0",
       "fecha": "2026-11-27",
+      "estrellas": 17
+    },
+    {
+      "entry": "gh:mauryln/bakugan-battle-brawlers-ps3-recomp",
+      "nombre": "Native Windows x64 & Linux (AppImage / Proton) port of Bakugan: Battle Brawlers",
+      "repo": "Mauryln/Bakugan-Battle-Brawlers-PS3-recomp",
+      "consola": "ps3",
+      "consola_nombre": "PlayStation 3",
+      "desarrollador": "Mauryln",
+      "estado": "playable",
+      "desc": {
+        "en": "Native Windows x64 & Linux (AppImage / Proton) port of Bakugan: Battle Brawlers (PS3, BLES00758) built by static PPU+SPU recompilation — no emulator. Fully playable campaign, 3D arenas, audio, FSR 3.1, SMAA, keyboard/mouse & Sixaxis."
+      },
+      "version": "v1.5.1",
+      "fecha": "2026-12-03",
       "estrellas": 17
     },
     {
@@ -664,7 +664,7 @@
     },
     {
       "entry": "gh:mikeflare007/wwe2k14-recomp",
-      "nombre": "WWE 2K14",
+      "nombre": "WWE 2K14 Recomp: unofficial",
       "repo": "mikeflare007/wwe2k14-recomp",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
@@ -739,7 +739,7 @@
     },
     {
       "entry": "gh:tsapz/ssarecomp",
-      "nombre": "Skylanders: Spyro's Adventure",
+      "nombre": "Unofficial native Windows port of Skylanders: Spyro's Adventure",
       "repo": "tsapZ/SSARecomp",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
@@ -768,6 +768,21 @@
       "estrellas": 9
     },
     {
+      "entry": "gh:wwesun2000/pn03-winport",
+      "nombre": "Native Windows x64 static",
+      "repo": "wwesun2000/PN03-WinPort",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "wwesun2000",
+      "estado": "playable",
+      "desc": {
+        "en": "Native Windows x64 static recompilation port of P.N.03 (GPNE08): Vulkan 1.3 & D3D11, true 16:9 widescreen, HD multi-language/zh_CN overlay, 59.94Hz lock & Xbox XInput (No ISO/BIOS). | 《P.N.03》Windows 原生静态重编译移植版：Vulkan/D3D11、真16:9宽屏、高清简中、锁帧与手柄适配（无版权素材）"
+      },
+      "version": "v2.5.0",
+      "fecha": "2026-12-04",
+      "estrellas": 9
+    },
+    {
       "entry": "gh:griby-man/bardown",
       "nombre": "NHL 14",
       "repo": "griby-man/bardown",
@@ -780,21 +795,6 @@
       },
       "version": "v0.3.8",
       "fecha": "2026-11-12",
-      "estrellas": 9
-    },
-    {
-      "entry": "gh:wwesun2000/pn03-winport",
-      "nombre": "P.N.03 (GPNE08): Vulkan 1.3 & D3D11",
-      "repo": "wwesun2000/PN03-WinPort",
-      "consola": "xbox",
-      "consola_nombre": "Xbox",
-      "desarrollador": "wwesun2000",
-      "estado": "playable",
-      "desc": {
-        "en": "Native Windows x64 static recompilation port of P.N.03 (GPNE08): Vulkan 1.3 & D3D11, true 16:9 widescreen, HD multi-language/zh_CN overlay, 59.94Hz lock & Xbox XInput (No ISO/BIOS). | 《P.N.03》Windows 原生静态重编译移植版：Vulkan/D3D11、真16:9宽屏、高清简中、锁帧与手柄适配（无版权素材）"
-      },
-      "version": "v2.5.0",
-      "fecha": "2026-12-04",
       "estrellas": 9
     },
     {
@@ -858,6 +858,21 @@
       "estrellas": 7
     },
     {
+      "entry": "gh:mrnecromancer247/ghostbusters-reconnected",
+      "nombre": "Ghostbusters: The Video Game multiplayer",
+      "repo": "mrnecromancer247/ghostbusters-reconnected",
+      "consola": "x360",
+      "consola_nombre": "Xbox 360",
+      "desarrollador": "mrnecromancer247",
+      "estado": "playable",
+      "desc": {
+        "en": "Ghostbusters: The Video Game multiplayer on PC — static recompilation of the Xbox 360 multiplayer (ReXGlue), original netcode, no server needed."
+      },
+      "version": "v1.0.7",
+      "fecha": "2026-12-04",
+      "estrellas": 7
+    },
+    {
       "entry": "gh:lagando/mksm",
       "nombre": "Mortal Kombat: Shaolin Monks",
       "repo": "lagando/MKSM",
@@ -873,36 +888,6 @@
       "estrellas": 7
     },
     {
-      "entry": "gh:tsapz/swapforcerecomp",
-      "nombre": "Skylanders: Swap Force",
-      "repo": "tsapZ/SwapForceRecomp",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "tsapZ",
-      "estado": "experimental",
-      "desc": {
-        "en": "Unofficial native Windows port of Skylanders: Swap Force (Xbox 360). Works with your real Portal of Power and figures, or without them. Recompiled with ReXGlue."
-      },
-      "version": "v0.8.0-beta.6",
-      "fecha": "2026-12-04",
-      "estrellas": 7
-    },
-    {
-      "entry": "gh:mrnecromancer247/ghostbusters-reconnected",
-      "nombre": "the Xbox 360 multiplayer (ReXGlue), original netcode, no server needed",
-      "repo": "mrnecromancer247/ghostbusters-reconnected",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "mrnecromancer247",
-      "estado": "playable",
-      "desc": {
-        "en": "Ghostbusters: The Video Game multiplayer on PC — static recompilation of the Xbox 360 multiplayer (ReXGlue), original netcode, no server needed."
-      },
-      "version": "v1.0.7",
-      "fecha": "2026-12-04",
-      "estrellas": 7
-    },
-    {
       "entry": "gh:navasemanuel-lab/timesplitters-2-xberecomp",
       "nombre": "TimeSplitters 2",
       "repo": "navasemanuel-lab/TimeSplitters-2-XBERecomp",
@@ -915,6 +900,21 @@
       },
       "version": "v1.1",
       "fecha": "2026-11-16",
+      "estrellas": 7
+    },
+    {
+      "entry": "gh:tsapz/swapforcerecomp",
+      "nombre": "Unofficial native Windows port of Skylanders: Swap Force",
+      "repo": "tsapZ/SwapForceRecomp",
+      "consola": "x360",
+      "consola_nombre": "Xbox 360",
+      "desarrollador": "tsapZ",
+      "estado": "experimental",
+      "desc": {
+        "en": "Unofficial native Windows port of Skylanders: Swap Force (Xbox 360). Works with your real Portal of Power and figures, or without them. Recompiled with ReXGlue."
+      },
+      "version": "v0.8.0-beta.6",
+      "fecha": "2026-12-04",
       "estrellas": 7
     },
     {
@@ -934,7 +934,7 @@
     },
     {
       "entry": "gh:buguinha0202/superstarsrecomp",
-      "nombre": "Mario Party Superstars",
+      "nombre": "Native Windows x86-64 static",
       "repo": "Buguinha0202/SuperstarsRecomp",
       "consola": "switch",
       "consola_nombre": "Nintendo Switch",
@@ -1024,7 +1024,7 @@
     },
     {
       "entry": "gh:caiuscodes/outrun-online-arcade-xbla-pc-recomp",
-      "nombre": "Outrun Online Arcade",
+      "nombre": "Native Windows",
       "repo": "CaiusCodes/Outrun-Online-Arcade-XBLA-PC-Recomp",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
@@ -1069,7 +1069,7 @@
     },
     {
       "entry": "gh:tsapz/trapteamrecomp",
-      "nombre": "Skylanders: Trap Team",
+      "nombre": "Unofficial native Windows port of Skylanders: Trap Team",
       "repo": "tsapZ/TrapTeamRecomp",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
@@ -1098,8 +1098,23 @@
       "estrellas": 4
     },
     {
+      "entry": "gh:tsapz/giantsrecomp",
+      "nombre": "Giants",
+      "repo": "tsapZ/GiantsRecomp",
+      "consola": "x360",
+      "consola_nombre": "Xbox 360",
+      "desarrollador": "tsapZ",
+      "estado": "experimental",
+      "desc": {
+        "en": "Unofficial native Windows port of Skylanders: Giants (Xbox 360). Works with your real Portal of Power and figures, or without them. Recompiled with ReXGlue."
+      },
+      "version": "v0.8.0-beta.7",
+      "fecha": "2026-12-04",
+      "estrellas": 4
+    },
+    {
       "entry": "gh:caiuscodes/mechassault-xbox-pc-recomp",
-      "nombre": "MechAssault",
+      "nombre": "Native Windows",
       "repo": "CaiusCodes/MechAssault-Xbox-PC-Recomp",
       "consola": "xbox",
       "consola_nombre": "Xbox",
@@ -1125,21 +1140,6 @@
       },
       "version": "v0.2.2",
       "fecha": "2026-11-17",
-      "estrellas": 4
-    },
-    {
-      "entry": "gh:tsapz/giantsrecomp",
-      "nombre": "Skylanders: Giants",
-      "repo": "tsapZ/GiantsRecomp",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "tsapZ",
-      "estado": "experimental",
-      "desc": {
-        "en": "Unofficial native Windows port of Skylanders: Giants (Xbox 360). Works with your real Portal of Power and figures, or without them. Recompiled with ReXGlue."
-      },
-      "version": "v0.8.0-beta.7",
-      "fecha": "2026-12-04",
       "estrellas": 4
     },
     {
@@ -1174,7 +1174,7 @@
     },
     {
       "entry": "gh:caiuscodes/hexic-hd-xbla-pc-recomp",
-      "nombre": "Hexic HD",
+      "nombre": "Native Windows",
       "repo": "CaiusCodes/Hexic-HD-XBLA-PC-Recomp",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
@@ -1578,21 +1578,6 @@
       "estrellas": 0
     },
     {
-      "entry": "gh:samuelmadureira23/lbp-port",
-      "nombre": "LittleBigPlanet",
-      "repo": "samuelMadureira23/lbp-port",
-      "consola": "ps3",
-      "consola_nombre": "PlayStation 3",
-      "desarrollador": "samuelMadureira23",
-      "estado": "playable",
-      "desc": {
-        "en": "Unofficial native Windows x64 port of LittleBigPlanet (PS3, NPUA80472) via static recompilation and Direct3D 12. In development, playable; builds from your own copy of the game."
-      },
-      "version": "v0.1.2",
-      "fecha": "2026-12-03",
-      "estrellas": 0
-    },
-    {
       "entry": "gh:sp00nznet/marioismissing-dos",
       "nombre": "Marioismissing Dos",
       "repo": "sp00nznet/marioismissing-dos",
@@ -1695,6 +1680,21 @@
       },
       "version": "v1.0.2",
       "fecha": "2026-11-05",
+      "estrellas": 0
+    },
+    {
+      "entry": "gh:samuelmadureira23/lbp-port",
+      "nombre": "Unofficial native Windows x64 port of LittleBigPlanet",
+      "repo": "samuelMadureira23/lbp-port",
+      "consola": "ps3",
+      "consola_nombre": "PlayStation 3",
+      "desarrollador": "samuelMadureira23",
+      "estado": "playable",
+      "desc": {
+        "en": "Unofficial native Windows x64 port of LittleBigPlanet (PS3, NPUA80472) via static recompilation and Direct3D 12. In development, playable; builds from your own copy of the game."
+      },
+      "version": "v0.1.2",
+      "fecha": "2026-12-03",
       "estrellas": 0
     }
   ]
