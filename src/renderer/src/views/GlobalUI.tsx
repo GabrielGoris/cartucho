@@ -6,7 +6,8 @@ import { cancelBindRec, cancelKeyRec, Glyph, IdxChips, PAD_NAMES, useBindRec, us
 import { useSpatialNav } from '../lib/spatial';
 import { getSettings, setSettings, useSettings } from '../lib/settings';
 import { sfx } from '../lib/sfx';
-import { askConfirm, setMenuOpen, useConfirmReq } from '../lib/dialogs';
+import { askConfirm, setMenuOpen, useConfirmReq, useGitHubReq } from '../lib/dialogs';
+import { useProgress } from '../lib/progress';
 import { CONSOLES } from '../stage/consoles';
 import { SearchBox } from '../components/SearchBox';
 import { tt } from '@shared/i18n';
@@ -25,6 +26,77 @@ export function ConfirmHost() {
           <button className="btn" data-hf data-main onClick={() => { sfx.play('back'); req.resolve(false); }}>{req.cancel ?? tt('Cancelar')}</button>
           {req.alt && <button className="btn" data-hf onClick={() => { sfx.play('ok'); req.resolve('alt'); }}>{req.alt}</button>}
           <button className={`btn ${req.danger ? 'danger' : 'acc'}`} data-hf onClick={() => { sfx.play('ok'); req.resolve(true); }}>{req.ok ?? tt('Confirmar')}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const repoKey = (s: string) => {
+  const m = s.trim().replace(/\.git$/i, '').replace(/\/+$/, '').match(/^(?:https?:\/\/(?:www\.)?github\.com\/)?([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))\/([A-Za-z0-9._-]{1,100})(?:\/.*)?$/);
+  return m && m[2] !== '.' && m[2] !== '..' ? `${m[1]}/${m[2]}` : null;
+};
+
+export function GitHubInstallHost() {
+  const req = useGitHubReq();
+  const trpc = useTRPC(), qc = useQueryClient();
+  const [text, setText] = useState('');
+  const [err, setErr] = useState<string | null>(null);
+  const [key, setKey] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const clip = useMutation(trpc.system.clipboard.mutationOptions());
+  const install = useMutation(trpc.ports.installRepo.mutationOptions({
+    onSuccess: g => { void qc.invalidateQueries(); sfx.play('ok'); req?.resolve(g); },
+    onError: e => { sfx.play('back'); setErr(e.message); },
+  }));
+  const prog = useProgress(key);
+
+  useEffect(() => {
+    if (!req) return;
+    setText(''); setErr(null); setKey(null); install.reset();
+    setTimeout(() => inputRef.current?.focus(), 0);
+  }, [req]);
+
+  const close = () => { if (install.isPending) return; sfx.play('back'); req?.resolve(null); };
+  useSpatialNav(root, { active: !!req, initial: '[data-main]', onKey: k => { if (k === 'Escape') { close(); return true; } } });
+
+  const submit = (raw = text) => {
+    const k = repoKey(raw);
+    if (!k) { sfx.play('back'); setErr(tt('Use o formato dono/projeto ou um link do GitHub, por exemplo kelvynzucco/majistic-recomp.')); return; }
+    setErr(null); setKey(k);
+    install.mutate({ repo: k, console: req?.console });
+  };
+  const paste = () => void clip.mutateAsync().then(t => {
+    const s = (t ?? '').split(/\r?\n/)[0]!.trim();
+    if (!s) { setErr(tt('A área de transferência está vazia.')); return; }
+    setText(s); setErr(null);
+  });
+
+  if (!req) return null;
+  const pct = prog ? Math.round(prog.pct * 100) : 0;
+  return (
+    <div className="ov gl-ov" onClick={e => { if (e.target === e.currentTarget) close(); }}>
+      <div className="gl-box gl-gh" ref={root}>
+        <h3>{tt('Adicionar pelo GitHub')}</h3>
+        <p>{tt('Cole o link ou dono/projeto do repositório. O Cartucho baixa a versão mais nova, instala e passa a avisar quando sair atualização.')}</p>
+        <div className="gl-addr">
+          <SearchBox ref={inputRef} className="gl-path" nav={false} placeholder={tt('ex: kelvynzucco/majistic-recomp')} value={text}
+            onChange={v => { setText(v); setErr(null); }} onDone={() => submit()} />
+          <button className="btn" data-hf disabled={install.isPending} onClick={paste} title={tt('Colar endereço (Ctrl+V)')}>{tt('Colar')}</button>
+        </div>
+        {err && <div className="gl-err" style={{ marginTop: 10 }}>{err}</div>}
+        {install.isPending && (
+          <div className="gl-padstep" style={{ marginTop: 14 }}>
+            <span>{prog?.stage ?? tt('Procurando a versão mais nova…')}{prog && prog.pct > 0 && prog.pct < 1 ? ` (${pct}%)` : ''}</span>
+            <div className="gl-padprog">
+              {[0.2, 0.4, 0.6, 0.8, 1].map(t => <i key={t} className={prog && prog.pct >= t ? 'done' : prog && prog.pct >= t - 0.2 ? 'cur' : ''} />)}
+            </div>
+          </div>
+        )}
+        <div className="gl-btns">
+          <button className="btn" data-hf disabled={install.isPending} onClick={close}>{tt('Cancelar')}</button>
+          <button className="btn acc" data-hf data-main disabled={install.isPending || !text.trim()} onClick={() => submit()}>{install.isPending ? tt('Instalando…') : tt('Baixar e instalar')}</button>
         </div>
       </div>
     </div>
@@ -269,8 +341,8 @@ export function PickerHost() {
   );
 }
 
-export function CartuchoMenu({ inside, onSettings, onRadar, onProfile, onPickConsoles, onLeave, onClose, onAll, onSupport }: {
-  inside: string | null; onSettings: () => void; onRadar: () => void; onProfile: () => void; onPickConsoles: () => void; onLeave: () => void; onClose: () => void; onAll: () => void; onSupport: () => void;
+export function CartuchoMenu({ inside, onSettings, onRadar, onProfile, onPickConsoles, onAddGitHub, onLeave, onClose, onAll, onSupport }: {
+  inside: string | null; onSettings: () => void; onRadar: () => void; onProfile: () => void; onPickConsoles: () => void; onAddGitHub: () => void; onLeave: () => void; onClose: () => void; onAll: () => void; onSupport: () => void;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const s = useSettings();
@@ -292,6 +364,7 @@ export function CartuchoMenu({ inside, onSettings, onRadar, onProfile, onPickCon
         <button data-hf onClick={go(onRadar)}>{tt('● Novidades do radar')}</button>
         <button data-hf onClick={go(onProfile)}>{tt('◉ Perfil e conta')}</button>
         <button data-hf onClick={go(onPickConsoles)}>{tt('▦ Consoles no palco')}</button>
+        <button data-hf onClick={go(onAddGitHub)}>{tt('+ Adicionar pelo GitHub')}</button>
         <button data-hf onClick={() => { sfx.play('move'); cyclePad(); }}>{tt('🎮 Botões: {0}', { 0: s.pad === 'auto' ? tt('Auto ({0})', { 0: PAD_NAMES[pad] }) : PAD_NAMES[s.pad] })}</button>
         <button data-hf onClick={() => { setSettings({ snd: !s.snd }); sfx.play('move'); }}>{tt('♪ Sons: {0}', { 0: s.snd ? 'ligados' : 'desligados' })}</button>
         <button data-hf className="quit" onClick={() => { sfx.play('ok'); void askConfirm({ title: tt('Sair do Cartucho?'), text: tt('O Cartucho fecha de vez, sem ficar na bandeja. Jogos abertos continuam rodando, mas o tempo deles para de contar.'), ok: tt('Sair'), cancel: tt('Ficar') }).then(y => { if (y) quit.mutate(); }); }}>{tt('⏻ Sair do Cartucho')}</button>

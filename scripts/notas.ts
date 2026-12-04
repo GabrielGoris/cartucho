@@ -66,12 +66,19 @@ token = await igdbToken().catch(e => { console.log(`::warning::${(e as Error).me
 if (token && process.env.GITHUB_ACTIONS) console.log(`::add-mask::${token}`);
 console.log(token ? 'IGDB ligado' : 'IGDB desligado (sem TWITCH_CLIENT_ID/TWITCH_CLIENT_SECRET)');
 const cat = await json<{ entradas?: Entry[] }>(CATALOG);
+let extraEntradas: Entry[] = [];
+try {
+  if (process.env.CARTUCHO_EXTRA_CATALOG_FILE) {
+    extraEntradas = (JSON.parse(readFileSync(process.env.CARTUCHO_EXTRA_CATALOG_FILE, 'utf8')) as { entradas?: Entry[] }).entradas ?? [];
+  }
+} catch { extraEntradas = []; }
+const allEntradas = [...(cat.entradas ?? []), ...extraEntradas];
 const now = Date.now(), out: Required<Notas> = { gerado: new Date(now).toISOString(), jogos: {} };
 let asked = 0, found = 0, kept = 0, failed = 0, fromIgdb = 0, ttbAsked = 0;
 const KEEP_TTB = 30 * DAY, ZV = 3, MIN_TTB_VOTES = 3;
 const waitingTtb: [string, number][] = [];
 
-for (const e of cat.entradas ?? []) {
+for (const e of allEntradas) {
   if (!e.entry || !e.nombre || e.retirado) continue;
   const old = prev.jogos?.[e.entry];
   const retryIgdb = !!token && old && (!old.i || (old.zv !== ZV && !old.n)) && (!old.n || old.n.by === 'OpenCritic');

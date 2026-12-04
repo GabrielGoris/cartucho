@@ -1,0 +1,178 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { CONSOLE_NAME, toConsoleId } from '../src/shared/consoles';
+import { type Asset, githubToken, guessAsset } from '../src/main/ports/github';
+
+const outFile = process.argv[2] || 'catalogo-extra.json';
+const CATALOG_URL = process.env.CARTUCHO_CATALOG_URL || 'https://recompendium.com/unricopie/catalogo.json';
+const UA = 'Cartucho/1.0 (https://github.com/GabrielGoris/cartucho)';
+
+const SEARCHES = [
+  { topic: 'recomp', pages: 4 },
+  { topic: 'static-recompilation', pages: 3 },
+  { topic: 'n64recomp', pages: 2 },
+  { topic: 'xenonrecomp', pages: 2 },
+];
+
+interface Ajuste { nombre?: string; consola?: string; estado?: string }
+interface Regras { ignorar?: string[]; ajustes?: Record<string, Ajuste> }
+interface GhRepo {
+  full_name: string;
+  name: string;
+  description: string | null;
+  topics?: string[];
+  stargazers_count: number;
+  fork: boolean;
+  archived: boolean;
+  owner?: { login?: string };
+}
+interface GhRelease {
+  tag_name: string;
+  draft?: boolean;
+  prerelease?: boolean;
+  published_at?: string;
+  assets: Asset[];
+}
+
+const here = dirname(fileURLToPath(import.meta.url));
+let regras: Regras = {};
+try { regras = JSON.parse(readFileSync(join(here, 'catalogo-extra-regras.json'), 'utf8')) as Regras; } catch { regras = {}; }
+const ignorar = new Set((regras.ignorar ?? []).map(r => r.toLowerCase()));
+const ajustes = new Map(Object.entries(regras.ajustes ?? {}).map(([k, v]) => [k.toLowerCase(), v]));
+
+const token = githubToken();
+const ghHeaders: Record<string, string> = {
+  'User-Agent': UA,
+  Accept: 'application/vnd.github+json',
+  ...(token ? { Authorization: `Bearer ${token}` } : {}),
+};
+
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+
+async function fetchJson<T>(url: string, headers: Record<string, string> = { 'User-Agent': UA }): Promise<T> {
+  for (let tries = 1; ; tries++) {
+    const r = await fetch(url, { headers, signal: AbortSignal.timeout(25_000) }).catch(e => e as Error);
+    if (!(r instanceof Error) && r.ok) return r.json() as Promise<T>;
+    const busy = r instanceof Error || r.status === 403 || r.status === 429 || r.status >= 500;
+    if (!busy || tries >= 3) throw new Error(r instanceof Error ? r.message : `HTTP ${r.status} em ${url}`);
+    const wait = Number(!(r instanceof Error) && r.headers.get('retry-after')) || 4 * tries;
+    await sleep(wait * 1000);
+  }
+}
+
+const normRepo = (r: string | null | undefined) =>
+  (r ?? '').trim().toLowerCase().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/+$/, '');
+
+function isNoiseRepo(repo: GhRepo): boolean {
+  const name = repo.name.toLowerCase();
+  const desc = (repo.description ?? '').toLowerCase();
+  const topics = new Set((repo.topics ?? []).map(t => t.toLowerCase()));
+  if (topics.has('recompiler') || topics.has('decompiler') || topics.has('emulator')) return true;
+  if (/\b(static recompiler|recompiler for|recompiler|decompiler|toolchain|compatibility layer|app store|launcher for|converts .* into native|turns a .* into a native|daily tracking)\b/.test(desc)) return true;
+  if (/\b(nintendo switch|for switch|switch \(homebrew\)|jailbroken ps5|ps5 homebrew)\b/.test(desc) || /-nx$/i.test(name)) return true;
+  if (/\b(on iphone|ipad|apple silicon macs|macos only|ios)\b/.test(desc) && !/\b(windows|linux|pc)\b/.test(desc)) return true;
+  return false;
+}
+
+export function inferConsole(repo: Pick<GhRepo, 'name' | 'description' | 'topics'>): string | null {
+  const text = `${repo.name} ${repo.description ?? ''} ${(repo.topics ?? []).join(' ')}`.toLowerCase();
+  const rules: [string, RegExp][] = [
+    ['n64', /\b(n64|nintendo\s*64|n64recomp)\b/],
+    ['x360', /\b(x360|xbox[\s-]*360|xenonrecomp|rexglue)\b/],
+    ['xbox', /\b(og\s*xbox|xbox(?!\s*360))\b/],
+    ['ps3', /\b(ps3|playstation\s*3|ps3recomp)\b/],
+    ['ps2', /\b(ps2|playstation\s*2|ps2recomp)\b/],
+    ['ps1', /\b(ps1|psx|playstation\s*1)\b/],
+    ['psp', /\b(psp|playstation\s*portable)\b/],
+    ['gc', /\b(gamecube|ngc)\b/],
+    ['wii', /\b(wii(?!\s*u))\b/],
+    ['snes', /\b(snes|super\s*nintendo|super\s*famicom)\b/],
+    ['nes', /\b(nes|famicom)\b/],
+    ['gb', /\b(gba|game\s*boy\s*advance|game\s*boy|gbc)\b/],
+    ['nds', /\b(nds|nintendo\s*ds)\b/],
+    ['megadrive', /\b(mega\s*drive|genesis)\b/],
+    ['switch', /\b(switch|nsw)\b/],
+    ['pc', /\b(dos|win32)\b/],
+  ];
+  for (const [id, re] of rules) if (re.test(text)) return id;
+  return null;
+}
+
+function cleanTitle(name: string): string {
+  return name
+    .replace(/[-_]*(static[-_]?)?(recomp(iled|ilation)?|native[-_]?pc|pc[-_]?port|pc[-_]?native|port|launcher)[-_]*/gi, ' ')
+    .replace(/[-_]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\b\w/g, c => c.toUpperCase()) || name;
+}
+
+function hasPcBinary(assets: Asset[]): boolean {
+  const filtered = assets.filter(a => !/(android|nopc|ios|iphone|ipad|shaders?|pgo-profile|host-deps)/i.test(a.name));
+  return !!(guessAsset(filtered, 'win32') || guessAsset(filtered, 'linux'));
+}
+
+async function main() {
+  const cat = await fetchJson<{ entradas?: { repo?: string | null }[] }>(CATALOG_URL);
+  const existing = new Set((cat.entradas ?? []).map(e => normRepo(e.repo)).filter(Boolean));
+  console.log(`Recompendium: ${existing.size} repos`);
+
+  const candidates = new Map<string, GhRepo>();
+  for (const { topic, pages } of SEARCHES) {
+    for (let page = 1; page <= pages; page++) {
+      const q = encodeURIComponent(`topic:${topic} archived:false fork:false`);
+      const data = await fetchJson<{ items?: GhRepo[] }>(
+        `https://api.github.com/search/repositories?q=${q}&sort=updated&order=desc&per_page=100&page=${page}`,
+        ghHeaders,
+      );
+      const items = data.items ?? [];
+      for (const item of items) {
+        const key = item.full_name.toLowerCase();
+        if (item.fork || item.archived || existing.has(key) || ignorar.has(key)) continue;
+        if (!candidates.has(key)) candidates.set(key, item);
+      }
+      if (items.length < 100) break;
+      await sleep(800);
+    }
+  }
+  console.log(`Candidatos únicos fora do Recompendium: ${candidates.size}`);
+
+  const entradas = [];
+  for (const [key, repo] of candidates) {
+    const aj = ajustes.get(key);
+    if (!aj && isNoiseRepo(repo)) continue;
+    const consola = aj?.consola ?? inferConsole(repo);
+    if (!consola) continue;
+
+    let rels: GhRelease[];
+    try {
+      rels = await fetchJson<GhRelease[]>(`https://api.github.com/repos/${repo.full_name}/releases?per_page=5`, ghHeaders);
+    } catch { continue; }
+
+    const rel = rels.find(r => !r.draft && hasPcBinary(r.assets ?? []));
+    if (!rel) continue;
+
+    const cid = toConsoleId(consola);
+    const wip = rel.prerelease || /^v?0\.0\./.test(rel.tag_name) || /\b(wip|alpha|experimental)\b/i.test(repo.description ?? '');
+    entradas.push({
+      entry: `gh:${key}`,
+      nombre: aj?.nombre ?? cleanTitle(repo.name),
+      repo: repo.full_name,
+      consola: cid,
+      consola_nombre: CONSOLE_NAME[cid] ?? consola,
+      desarrollador: repo.owner?.login ?? null,
+      estado: aj?.estado ?? (wip ? 'experimental' : 'playable'),
+      desc: repo.description ? { en: repo.description } : undefined,
+      version: rel.tag_name,
+      fecha: rel.published_at?.slice(0, 10) ?? null,
+      estrellas: repo.stargazers_count,
+    });
+  }
+
+  entradas.sort((a, b) => b.estrellas - a.estrellas || a.nombre.localeCompare(b.nombre));
+  writeFileSync(outFile, JSON.stringify({ formato: 1, generado: new Date().toISOString(), entradas }, null, 2), 'utf8');
+  console.log(`Catálogo extra: ${entradas.length} entradas salvas em ${outFile}`);
+}
+
+main().catch(e => { console.error(e); process.exit(1); });

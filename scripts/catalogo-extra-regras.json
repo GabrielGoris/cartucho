@@ -1,0 +1,30 @@
+{
+  "ignorar": [
+    "scarletnx/ScarletNX",
+    "TanookiStudios/decomp-buddy",
+    "intermission88/SedotDeck",
+    "jessetbh/AkiLauncher",
+    "rimidalv333/longshot-oberon",
+    "elripalda/RecompStore",
+    "TheBozos/BozoEngine",
+    "Viper-Bit/retrocast",
+    "luisbraganca/ps2n",
+    "Jstar269/Nakagawa-Recomp",
+    "PabloVSouza/typex2-recomp",
+    "Cor3Duo/kirikae",
+    "ArthurReboulSalze/RetroRecomp",
+    "SailmakerSave/portwatch-vi-toolkit",
+    "blizzardmitemode56/VIctory-Plus",
+    "XiONDiGiTaL/EmblemWeave"
+  ],
+  "ajustes": {
+    "kelvynzucco/majistic-recomp": {
+      "nombre": "Majin and the Forsaken Kingdom",
+      "consola": "x360"
+    },
+    "griby-man/bardown": {
+      "nombre": "NHL 14",
+      "consola": "x360"
+    }
+  }
+}

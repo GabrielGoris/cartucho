@@ -13,6 +13,7 @@ interface Props {
   playError: string | null;
   onStage: () => void;
   onAddGame: () => void;
+  onAddGitHub: () => void;
   adding: boolean;
   starting: string | null;
 }
@@ -20,7 +21,7 @@ interface Props {
 export const showCap = (e: { currentTarget: HTMLElement }) => setCaption(e.currentTarget);
 export function setCaption(el: HTMLElement | null) { const c = document.getElementById('hmCap'); if (c) c.textContent = el?.dataset.cap ?? ''; }
 
-export function Home({ games, summary, onOpenGame, onPlay, playError, onStage, onAddGame, adding, starting }: Props) {
+export function Home({ games, summary, onOpenGame, onPlay, playError, onStage, onAddGame, onAddGitHub, adding, starting }: Props) {
   if (!games) return null;
   const sorted = [...games].sort((a, b) => (b.lastPlayed ?? b.addedAt) - (a.lastPlayed ?? a.addedAt));
   const top = sorted[0], rec = sorted.slice(1, 7);
@@ -36,6 +37,7 @@ export function Home({ games, summary, onOpenGame, onPlay, playError, onStage, o
           <div className="hm-btns">
             <button className="hm-go" data-hf data-main onClick={onStage}>{tt('ESCOLHER UM CONSOLE')}</button>
             <button className="hm-go ghost" data-hf onClick={onAddGame} disabled={adding}>{adding ? tt('LENDO A PASTA…') : tt('+ ADICIONAR JOGO')}</button>
+            <button className="hm-go ghost" data-hf onClick={onAddGitHub}>{tt('+ ADICIONAR PELO GITHUB')}</button>
           </div>
         </div>
       </div>
@@ -71,6 +73,7 @@ export function Home({ games, summary, onOpenGame, onPlay, playError, onStage, o
             </button>
           ))}
           <button className="more" data-hf data-cap={tt('Adicionar jogo')} aria-label={tt('Adicionar jogo')} onClick={onAddGame} onMouseEnter={showCap}>+</button>
+          <button className="more" data-hf data-cap={tt('Adicionar pelo GitHub')} aria-label={tt('Adicionar pelo GitHub')} onClick={onAddGitHub} onMouseEnter={showCap}>⤓</button>
           <button className="more" data-hf data-cap={tt('Todos os consoles')} aria-label={tt('Todos os consoles')} onClick={onStage} onMouseEnter={showCap}>▶</button>
         </div>
         <div className="hm2-cap" id="hmCap" />

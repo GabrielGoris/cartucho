@@ -319,7 +319,7 @@ export function createRouter(deps: RouterDeps) {
 
     ports: t.router({
       install: t.procedure.input(z.object({ catalogId: z.string() })).mutation(({ input }) => ports.installFromCatalog(input.catalogId)),
-      installRepo: t.procedure.input(z.object({ repo: z.string() })).mutation(({ input }) => ports.install(parseRepo(input.repo))),
+      installRepo: t.procedure.input(z.object({ repo: z.string(), console: z.string().optional() })).mutation(({ input }) => ports.install(parseRepo(input.repo), { console: input.console })),
       checkUpdate: t.procedure.input(z.object({ id: z.string(), force: z.boolean().optional() })).query(({ input }) => ports.checkUpdate(input.id, input.force)),
       update: t.procedure.input(z.object({ id: z.string() })).mutation(({ input }) => ports.update(input.id)),
       uninstall: t.procedure.input(z.object({ id: z.string(), deletePrefix: z.boolean().optional() })).mutation(async ({ input }) => { const r = await ports.uninstall(input.id); if (input.deletePrefix) deletePrefix(input.id); return r; }),

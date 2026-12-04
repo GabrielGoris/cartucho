@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import type { ConsoleId, InstalledGame } from '@shared/types';
 
 export interface ConfirmReq { title: string; text?: string; ok?: string; cancel?: string; danger?: boolean; alt?: string; resolve: (v: boolean | 'alt') => void }
 let cur: ConfirmReq | null = null;
@@ -13,6 +14,16 @@ export function askChoice(o: Omit<ConfirmReq, 'resolve'> & { alt: string }): Pro
   return new Promise(resolve => { cur = { ...o, resolve: v => { cur = null; emit(); resolve(v === true ? 'ok' : v === 'alt' ? 'alt' : null); } }; emit(); });
 }
 export const useConfirmReq = () => useSyncExternalStore(f => { subs.add(f); return () => subs.delete(f); }, () => cur);
+
+export interface GitHubReq { console?: ConsoleId; resolve: (g: InstalledGame | null) => void }
+let ghCur: GitHubReq | null = null;
+const ghSubs = new Set<() => void>();
+const emitGh = () => ghSubs.forEach(f => f());
+
+export function askGitHubInstall(o: { console?: ConsoleId } = {}): Promise<InstalledGame | null> {
+  return new Promise(resolve => { ghCur = { ...o, resolve: g => { ghCur = null; emitGh(); resolve(g); } }; emitGh(); });
+}
+export const useGitHubReq = () => useSyncExternalStore(f => { ghSubs.add(f); return () => ghSubs.delete(f); }, () => ghCur);
 
 let menuOpen = false;
 const menuSubs = new Set<() => void>();

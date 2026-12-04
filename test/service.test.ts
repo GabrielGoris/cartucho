@@ -45,7 +45,7 @@ describe('banco, catálogo e conquistas', async () => {
     const r = await refreshCatalog(db);
     expect([r.added, r.statusChanged, r.updated]).toEqual([1, 1, 1]);
     expect(listRadar(db).map(e => e.kind).sort()).toEqual(['new', 'up', 'upd']);
-    expect(fetch.mock.calls[1]![1].headers['If-None-Match']).toBe('"abc"');
+    expect(fetch.mock.calls.filter(c => String(c[0]).includes('recompendium'))[1]![1].headers['If-None-Match']).toBe('"abc"');
 
     fetch.mockResolvedValueOnce(new Response(null, { status: 304 }));
     expect((await refreshCatalog(db)).changed).toBe(false);

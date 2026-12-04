@@ -10,10 +10,9 @@ import { applyPalette, paletteById, PALETTES } from './lib/palettes';
 import { Glyph, setGlobalKeys, setShortcutHandler } from './lib/input';
 import { getLang, tt } from '@shared/i18n';
 import { fmtPct, isRare } from '@shared/rarity';
-import { useConfirmReq } from './lib/dialogs';
-import { BindRecHost, CartuchoMenu, ConfirmHost, PickerHost, PlatformHost, DownloadAskHost } from './views/GlobalUI';
+import { useConfirmReq, askConfirm, askGitHubInstall } from './lib/dialogs';
+import { BindRecHost, CartuchoMenu, ConfirmHost, GitHubInstallHost, PickerHost, PlatformHost, DownloadAskHost } from './views/GlobalUI';
 import { AllGamesPart, ConsoleViewPart, MePart, PickerPart, RadarPart, SettingsPart, StagePart, SupportPart, preloadAll } from './lazy';
-import { askConfirm } from './lib/dialogs';
 import { CONSOLES } from './stage/consoles';
 import { sfx } from './lib/sfx';
 import { focusSearch } from './lib/search';
@@ -105,7 +104,7 @@ export function App() {
   gk.current = { booting, picker, confirmReq, inside, leaveConsole, all, closeAll, gameOpen: Object.keys(playing).length > 0 || away != null, back };
   useEffect(() => setGlobalKeys(k => {
     const g = gk.current;
-    if (g.booting || g.picker || g.confirmReq || document.querySelector('.osk-ov, .gl-pick, .gl-plat, .gl-padset, .web-ov')) return false;
+    if (g.booting || g.picker || g.confirmReq || document.querySelector('.osk-ov, .gl-pick, .gl-plat, .gl-padset, .gl-gh, .web-ov')) return false;
     if (k === 'Start') { sfx.play(menu ? 'back' : 'ok'); setMenu(m => !m); return true; }
     if (k === 'Home' && g.gameOpen) { g.back(); return true; }
     if (k === 'Home') { setMenu(false); setGov(null); setSettingsOpen(false); if (g.inside) g.leaveConsole(); else if (g.all) g.closeAll(); else setPage('stage'); sfx.play('back'); return true; }
@@ -182,11 +181,14 @@ export function App() {
         return <Suspense fallback={null}><ConsoleViewPart.C key={inside.key} id={inside.id} game={inside.game} tab={inside.tab} active={!settingsOpen} onBack={leaveConsole} /></Suspense>;
       })()}
       {menu && <CartuchoMenu inside={inside ? CONSOLES.find(c => c.id === inside.id)?.name ?? null : all ? tt('Todos os jogos') : null} onClose={() => setMenu(false)}
-        onSettings={() => setSettingsOpen(true)} onRadar={() => setGov('radar')} onProfile={() => setGov('me')} onPickConsoles={() => setPicker(true)} onLeave={all ? closeAll : leaveConsole} onAll={openAll} onSupport={() => setGov('support')} />}
+        onSettings={() => setSettingsOpen(true)} onRadar={() => setGov('radar')} onProfile={() => setGov('me')} onPickConsoles={() => setPicker(true)}
+        onAddGitHub={() => void askGitHubInstall({ console: inside?.id }).then(g => { if (g) enterConsole(g.console, { game: g.id }); })}
+        onLeave={all ? closeAll : leaveConsole} onAll={openAll} onSupport={() => setGov('support')} />}
       <Suspense fallback={null}>{gov === 'radar' && <RadarPart.C onClose={() => setGov(null)} onOpenConsole={id => { setGov(null); enterConsole(id, { tab: 'cat' }); }} />}</Suspense>
       <Suspense fallback={null}>{gov === 'me' && <MePart.C onClose={() => setGov(null)} />}</Suspense>
       <Suspense fallback={null}>{gov === 'support' && <SupportPart.C onClose={() => setGov(null)} />}</Suspense>
       <ConfirmHost />
+      <GitHubInstallHost />
       <PickerHost />
       <PlatformHost />
       <DownloadAskHost />

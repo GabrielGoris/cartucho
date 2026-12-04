@@ -10,6 +10,7 @@ import { clockStr, fmtPlay, plural } from '../lib/format';
 import { initAudio, sfx } from '../lib/sfx';
 import { MAKERS, MAKER_LABEL, otherConsoles, type StageConsole } from '../stage/consoles';
 import { Home, setCaption } from './Home';
+import { askGitHubInstall } from '../lib/dialogs';
 import { MePart, RadarPart } from '../lazy';
 import { tt } from '@shared/i18n';
 
@@ -106,7 +107,7 @@ export function Select({ active, list, page, setPage, sel, setSel, onEnterConsol
         </div>
       </header>
 
-      {page === 'act' && <Home games={games.data?.filter(g => !g.missing)} summary={summary.data} onOpenGame={openGame} onPlay={g => { initAudio(); if (g.missing) return openGame(g); sfx.play('ok'); play.mutate({ id: g.id }); }} playError={play.error?.message ?? null} onStage={() => go('stage')} onAddGame={() => add.mutate()} adding={add.isPending} starting={play.isPending ? play.variables?.id ?? null : null} />}
+      {page === 'act' && <Home games={games.data?.filter(g => !g.missing)} summary={summary.data} onOpenGame={openGame} onPlay={g => { initAudio(); if (g.missing) return openGame(g); sfx.play('ok'); play.mutate({ id: g.id }); }} playError={play.error?.message ?? null} onStage={() => go('stage')} onAddGame={() => add.mutate()} onAddGitHub={() => void askGitHubInstall().then(g => { if (g) onEnterConsole(g.console, { game: g.id }); })} adding={add.isPending} starting={play.isPending ? play.variables?.id ?? null : null} />}
 
       {page === 'stage' && (
         <div className="stage-ui">

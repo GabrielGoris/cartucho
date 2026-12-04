@@ -5,7 +5,7 @@ import { CONSOLE_NAME, isSelfInstall, STATUS_LABEL } from '@shared/consoles';
 import { useTRPC } from '../trpc';
 import { Hints } from '../lib/input';
 import { useSpatialNav } from '../lib/spatial';
-import { askConfirm } from '../lib/dialogs';
+import { askConfirm, askGitHubInstall } from '../lib/dialogs';
 import { ago, fmtDate, fmtPlay, plural } from '../lib/format';
 import { sfx } from '../lib/sfx';
 import { useAskDeletePrefix } from '../lib/wine';
@@ -80,6 +80,7 @@ export function ConsoleView({ id, game, tab: tab0, active, onBack }: Props) {
             <SearchBox value={q} onChange={setQ} className="search chub-search" placeholder={tab === 'lib' ? tt('Buscar nos seus jogos…  ( / )') : tt('Buscar entre {0}…  ( / )', { 0: plural(cat.data?.length ?? 0, tt('recomp'), tt('recomps')) })}
               onDone={() => { const first = root.current?.querySelector<HTMLElement>('.grid [data-hf], .rows [data-hf]'); if (first) nav.focusEl(first); }} />
             <span className="grow" />
+            <button className="btn" data-hf onClick={() => void askGitHubInstall({ console: id }).then(g => { if (g) setOpen({ kind: 'game', id: g.id }); })}>{tt('+ GitHub')}</button>
             <button className="btn acc" data-hf disabled={add.isPending} onClick={() => add.mutate()}>{add.isPending ? tt('Lendo a pasta…') : tt('+ Adicionar jogo')}</button>
           </header>
           {!isOther && <p className="chub-note">{tt('Versão provisória do hub. A interface no estilo do {0} chega numa próxima etapa.', { 0: c.name })}</p>}

@@ -5,8 +5,10 @@ import { type DB, kvGet, kvSet, tx } from './db';
 import { tt } from '@shared/i18n';
 
 export const CATALOG_URL = process.env.CARTUCHO_CATALOG_URL || 'https://recompendium.com/unricopie/catalogo.json';
+export const EXTRA_CATALOG_URL = process.env.CARTUCHO_EXTRA_CATALOG_URL || 'https://raw.githubusercontent.com/GabrielGoris/cartucho/dados/catalogo-extra.json';
 export const absUrl = (u: string | null) => { if (!u) return null; try { return new URL(u, 'https://recompendium.com/unricopie/catalogo.json').href; } catch { return null; } };
 const UA = { 'User-Agent': 'Cartucho/0.1 (+https://github.com/)' };
+const normRepo = (r: string | null | undefined) => (r ?? '').trim().toLowerCase().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/+$/, '');
 
 const lang = z.object({ es: z.string().nullish(), en: z.string().nullish() }).partial().nullish();
 const Entry = z.object({
@@ -32,22 +34,41 @@ const Catalog = z.object({ formato: z.number(), generado: z.string().nullish(), 
 export interface RefreshResult { changed: boolean; total: number; added: number; statusChanged: number; updated: number; generatedAt: string | null; error?: string }
 
 export async function refreshCatalog(db: DB, opts: { force?: boolean } = {}): Promise<RefreshResult> {
-  const headers: Record<string, string> = { ...UA };
-  const etag = kvGet(db, 'catalog.etag'), modified = kvGet(db, 'catalog.lastModified');
-  if (!opts.force) { if (etag) headers['If-None-Match'] = etag; if (modified) headers['If-Modified-Since'] = modified; }
+  const fetchFeed = async (url: string, prefix: string, optional: boolean) => {
+    const headers: Record<string, string> = { ...UA };
+    const etag = kvGet(db, `${prefix}.etag`), modified = kvGet(db, `${prefix}.lastModified`);
+    if (!opts.force) { if (etag) headers['If-None-Match'] = etag; if (modified) headers['If-Modified-Since'] = modified; }
+    try {
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) });
+      if (res.status === 304) return { status: 304 as const, entries: null, generated: null, res };
+      if (!res.ok) {
+        if (optional) return null;
+        throw new Error(tt('o Recompendium respondeu {0}', { 0: res.status }));
+      }
+      const parsed = Catalog.parse(await res.json());
+      if (parsed.formato !== 1) {
+        if (optional) return null;
+        throw new Error(tt('formato de catálogo {0} ainda não suportado', { 0: parsed.formato }));
+      }
+      const entries = parsed.entradas.flatMap(e => { const r = Entry.safeParse(e); return r.success ? [r.data] : []; });
+      return { status: 200 as const, entries, generated: parsed.generado ?? null, res };
+    } catch (e) {
+      if (optional) return null;
+      throw e;
+    }
+  };
 
-  const res = await fetch(CATALOG_URL, { headers, signal: AbortSignal.timeout(30_000) });
+  const main = await fetchFeed(CATALOG_URL, 'catalog', false);
   kvSet(db, 'catalog.checkedAt', String(Date.now()));
-  const total = (db.prepare('SELECT COUNT(*) n FROM catalog_game WHERE retired = 0').get() as { n: number }).n;
-  if (res.status === 304) return { changed: false, total, added: 0, statusChanged: 0, updated: 0, generatedAt: kvGet(db, 'catalog.generatedAt') };
-  if (!res.ok) throw new Error(tt('o Recompendium respondeu {0}', { 0: res.status }));
+  const extra = await fetchFeed(EXTRA_CATALOG_URL, 'extraCatalog', true);
+  const prevTotal = (db.prepare('SELECT COUNT(*) n FROM catalog_game WHERE retired = 0').get() as { n: number }).n;
 
-  const parsed = Catalog.parse(await res.json());
-  if (parsed.formato !== 1) throw new Error(tt('formato de catálogo {0} ainda não suportado', { 0: parsed.formato }));
-  const entries = parsed.entradas.flatMap(e => { const r = Entry.safeParse(e); return r.success ? [r.data] : []; });
+  if (main?.status === 304 && (!extra || extra.status === 304)) {
+    return { changed: false, total: prevTotal, added: 0, statusChanged: 0, updated: 0, generatedAt: kvGet(db, 'catalog.generatedAt') };
+  }
 
   const now = Date.now();
-  const firstSync = total === 0;
+  const firstSync = prevTotal === 0;
   const prev = new Map((db.prepare('SELECT id, status, version, retired FROM catalog_game').all() as { id: string; status: string; version: string | null; retired: number }[]).map(r => [r.id, r]));
   const upsert = db.prepare(`
     INSERT INTO catalog_game (id, title, repo, console, platform_name, status, version, date, stars, year, developer, needs, description, cover_url, retired, no_link, first_seen_at, updated_at)
@@ -59,8 +80,8 @@ export async function refreshCatalog(db: DB, opts: { force?: boolean } = {}): Pr
   const installed = new Set((db.prepare('SELECT catalog_id FROM installed_game WHERE catalog_id IS NOT NULL').all() as { catalog_id: string }[]).map(r => r.catalog_id));
 
   let added = 0, statusChanged = 0, updated = 0;
-  tx(db, () => {
-    for (const e of entries) {
+  const applyEntries = (list: z.infer<typeof Entry>[], migrated = new Set<string>()) => {
+    for (const e of list) {
       const retired = e.retirado ? 1 : 0, noLink = e.sin_enlace ? 1 : 0;
       const row = {
         id: e.entry, title: e.nombre, repo: e.repo ?? null, console: toConsoleId(e.consola), platformName: e.consola_nombre ?? e.consola ?? 'Outros',
@@ -70,18 +91,57 @@ export async function refreshCatalog(db: DB, opts: { force?: boolean } = {}): Pr
       };
       upsert.run(row);
       const p = prev.get(e.entry);
-      if (firstSync || retired) continue;
+      if (firstSync || retired || migrated.has(e.entry)) continue;
       if (!p || p.retired) { event.run(e.entry, 'new', e.repo ?? '', now); added++; }
       else if (p.status !== row.status) { event.run(e.entry, 'up', `${p.status}→${row.status}`, now); statusChanged++; }
       else if (row.version && p.version !== row.version && installed.has(e.entry)) { event.run(e.entry, 'upd', `${p.version ?? '?'}→${row.version}`, now); updated++; }
     }
+  };
+
+  tx(db, () => {
+    const migrated = new Set<string>();
+    if (main?.status === 200 && main.entries) {
+      const byRepo = new Map<string, string>();
+      for (const e of main.entries) { const r = normRepo(e.repo); if (r && !e.retirado) byRepo.set(r, e.entry); }
+      for (const g of db.prepare("SELECT id, repo FROM catalog_game WHERE id LIKE 'gh:%'").all() as { id: string; repo: string | null }[]) {
+        const officialId = byRepo.get(normRepo(g.repo));
+        if (!officialId) continue;
+        db.prepare('UPDATE installed_game SET catalog_id = ? WHERE catalog_id = ?').run(officialId, g.id);
+        db.prepare('UPDATE radar_event SET game_id = ? WHERE game_id = ?').run(officialId, g.id);
+        db.prepare('DELETE FROM catalog_game WHERE id = ?').run(g.id);
+        if (installed.delete(g.id)) installed.add(officialId);
+        migrated.add(officialId);
+      }
+      applyEntries(main.entries, migrated);
+    }
+
+    if (extra?.status === 200 && extra.entries) {
+      const officialRepos = new Set(
+        (db.prepare("SELECT repo FROM catalog_game WHERE id NOT LIKE 'gh:%' AND retired = 0 AND repo IS NOT NULL").all() as { repo: string }[])
+          .map(r => normRepo(r.repo)),
+      );
+      const filtered = extra.entries.filter(e => !officialRepos.has(normRepo(e.repo)));
+      const keepIds = new Set(filtered.map(e => e.entry));
+      for (const g of db.prepare("SELECT id FROM catalog_game WHERE id LIKE 'gh:%' AND retired = 0").all() as { id: string }[]) {
+        if (!keepIds.has(g.id)) db.prepare('UPDATE catalog_game SET retired = 1, updated_at = ? WHERE id = ?').run(now, g.id);
+      }
+      applyEntries(filtered);
+    }
+
     db.exec('UPDATE installed_game SET console = (SELECT c.console FROM catalog_game c WHERE c.id = installed_game.catalog_id) WHERE catalog_id IN (SELECT id FROM catalog_game)');
   });
 
-  if (res.headers.get('etag')) kvSet(db, 'catalog.etag', res.headers.get('etag')!);
-  if (res.headers.get('last-modified')) kvSet(db, 'catalog.lastModified', res.headers.get('last-modified')!);
-  if (parsed.generado) kvSet(db, 'catalog.generatedAt', parsed.generado);
-  return { changed: true, total: entries.filter(e => !e.retirado).length, added, statusChanged, updated, generatedAt: parsed.generado ?? null };
+  if (main?.status === 200) {
+    if (main.res.headers.get('etag')) kvSet(db, 'catalog.etag', main.res.headers.get('etag')!);
+    if (main.res.headers.get('last-modified')) kvSet(db, 'catalog.lastModified', main.res.headers.get('last-modified')!);
+    if (main.generated) kvSet(db, 'catalog.generatedAt', main.generated);
+  }
+  if (extra?.status === 200) {
+    if (extra.res.headers.get('etag')) kvSet(db, 'extraCatalog.etag', extra.res.headers.get('etag')!);
+    if (extra.res.headers.get('last-modified')) kvSet(db, 'extraCatalog.lastModified', extra.res.headers.get('last-modified')!);
+  }
+  const total = (db.prepare('SELECT COUNT(*) n FROM catalog_game WHERE retired = 0').get() as { n: number }).n;
+  return { changed: true, total, added, statusChanged, updated, generatedAt: main?.generated ?? kvGet(db, 'catalog.generatedAt') };
 }
 
 type Row = { id: string; title: string; repo: string | null; console: string; platform_name: string; status: string; version: string | null; date: string | null; stars: number; year: number | null; developer: string | null; needs: string | null; description: string | null; cover_url: string | null; no_link: number; first_seen_at: number };
