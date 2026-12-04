@@ -236,8 +236,12 @@ async function main() {
     let nombre = aj?.nombre ?? fromDesc ?? fallbackTitle;
     if (!aj?.nombre && igdbTok) {
       const plat = artPlatform(cid, CONSOLE_NAME[cid] ?? consola);
-      const matched = (await resolveIgdbGame(nombre, plat))
+      let matched = (await resolveIgdbGame(nombre, plat))
         ?? (fromDesc && fromDesc !== fallbackTitle ? await resolveIgdbGame(fallbackTitle, plat) : null);
+      if (!matched?.name) {
+        const fromReadme = await readmeTitle(repo.full_name);
+        if (fromReadme && fromReadme !== nombre && fromReadme !== fallbackTitle) matched = await resolveIgdbGame(fromReadme, plat);
+      }
       if (!matched?.name) continue;
       nombre = matched.name;
     }
