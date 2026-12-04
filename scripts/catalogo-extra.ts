@@ -141,6 +141,7 @@ const cleanTitle = (name: string) => name
 
 function stripExtracted(raw: string): string {
   return raw
+    .replace(/^(?:the\s+)?(?:(?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube)\s+)?games?\s+/i, '')
     .replace(/\s*\([^)]*\)\s*$/g, '')
     .replace(/\s+(?:for|on|to)\s+(?:windows|linux|pc|macos|steam\s*deck|nintendo\s*64|n64|xbox\s*360|x360|ps2|ps3|wii|switch).*$/i, '')
     .replace(/\s+(?:via|using|with|built\s+with)\s+.*$/i, '')
@@ -155,14 +156,15 @@ export function extractTitleFromDesc(desc: string | null | undefined): string | 
   const s = desc.replace(/\s+/g, ' ').trim();
   const patterns = [
     /(?:static\s+)?recompilation\s+of\s+(?:the\s+(?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube|original\s+xbox)\s+version\s+of\s+)?([^.!?;]+?)(?:\s+(?:for|on|to|with|via|in)\b|\s*\(|$)/i,
-    /(?:unofficial\s+|native\s+)?(?:pc\s+|windows(?:\s+x64)?\s+)?(?:and\s+linux\s+)?port\s+of\s+([^.!?;]+?)(?:\s+(?:for|on|to|with|via|built)\b|\s*\(|$)/i,
+    /(?:unofficial\s+|native\s+)?(?:pc\s+|windows(?:\s+x64)?\s+)?(?:and\s+linux\s+)?ports?\s+of\s+([^.!?;]+?)(?:\s+(?:for|on|to|with|via|built|made)\b|\s*,|\s*\(|$)/i,
     /^play\s+([^.!?;]+?)\s+natively\b/i,
-    /^([^.!?;]{3,80}?)\s*(?:\((?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube|psp|xbox|dreamcast|dos)[^)]*\)|(?:statically|natively)\s+recompiled\b|native\s+pc\s+port\b)/i,
+    /^([^.!?;]{3,80}?)\s*(?:\((?:xbox\s*360|ps2|ps3|n64|wii|switch|gamecube|psp|xbox|dreamcast|dos)[^)]*\)|(?:statically|natively)\s+recompiled\b|native\s+pc\s+port\b|(?:pc\s+)?recompilation\b)/i,
   ];
   for (const re of patterns) {
     const m = s.match(re);
     if (!m?.[1]) continue;
-    const t = stripExtracted(m[1]);
+    const first = m[1].split(/\s+and\s+(?=[A-Z0-9])/)[0]!;
+    const t = stripExtracted(first);
     if (t.length >= 2 && t.length <= 80 && !/^(a|an|the)\s+/i.test(t)) return t;
   }
   return null;
