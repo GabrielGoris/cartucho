@@ -38,8 +38,9 @@ export async function refreshCatalog(db: DB, opts: { force?: boolean } = {}): Pr
     const headers: Record<string, string> = { ...UA };
     const etag = kvGet(db, `${prefix}.etag`), modified = kvGet(db, `${prefix}.lastModified`);
     if (!opts.force) { if (etag) headers['If-None-Match'] = etag; if (modified) headers['If-Modified-Since'] = modified; }
+    const target = opts.force && optional ? `${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}` : url;
     try {
-      const res = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) });
+      const res = await fetch(target, { headers, ...(opts.force ? { cache: 'no-store' as const } : {}), signal: AbortSignal.timeout(30_000) });
       if (res.status === 304) return { status: 304 as const, entries: null, generated: null, res };
       if (!res.ok) {
         if (optional) return null;

@@ -54,7 +54,7 @@ export function RadarOverlay({ onClose, onOpenConsole }: { onClose: () => void; 
       <div className="scan">
         <span>{refresh.error ? tt('Sem conexão com o Recompendium ({0})', { 0: refresh.error.message }) : info.data?.checkedAt ? tt('Verificado {0}', { 0: ago(info.data.checkedAt) }) : tt('Ainda não verificado')}</span>
         {!!radar.data?.length && <button data-hf onClick={() => void feed.clear(radar.data ?? [])}>{tt('Limpar tudo')}</button>}
-        <button data-hf disabled={refresh.isPending} onClick={() => refresh.mutate({})}>{refresh.isPending ? tt('Verificando…') : tt('Verificar agora')}</button>
+        <button data-hf disabled={refresh.isPending} onClick={() => refresh.mutate({ force: true })}>{refresh.isPending ? tt('Verificando…') : tt('Verificar agora')}</button>
       </div>
     </Shell>
   );

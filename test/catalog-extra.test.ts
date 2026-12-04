@@ -22,7 +22,7 @@ beforeAll(async () => {
       res.writeHead(mainCode, { 'content-type': 'application/json', etag: '"m1"' });
       return res.end(JSON.stringify(mainBody));
     }
-    if (req.url === '/extra.json') {
+    if (req.url?.startsWith('/extra.json')) {
       if (extraCode === 304) { res.writeHead(304); return res.end(); }
       if (extraCode !== 200) { res.writeHead(extraCode); return res.end(); }
       res.writeHead(200, { 'content-type': 'application/json', etag: '"e1"' });
