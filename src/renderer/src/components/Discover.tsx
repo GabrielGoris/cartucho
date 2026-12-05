@@ -82,7 +82,8 @@ export function Discover({ theme, cname, games: all, extra: allExtra = [], self,
       return { rows: out.length > 1 ? out : [], grid: out.length > 1 ? [] : [...games].sort(by), suggest: [] };
     }
     const f = st.filter;
-    const L = games.filter(g => f === 'all' || (f === 'new' && g.isNew) || (f === 'play' && (g.status === 'full' || g.status === 'play')) || (f === 'wip' && g.status === 'wip') || (f === 'inst' && !!g.installed));
+    const pool = f === 'inst' ? [...games, ...extra] : games;
+    const L = pool.filter(g => f === 'all' || (f === 'new' && g.isNew) || (f === 'play' && (g.status === 'full' || g.status === 'play')) || (f === 'wip' && g.status === 'wip') || (f === 'inst' && !!g.installed && !g.installed.missing));
     return { rows: [], grid: L.sort(sorter(st.sort)), suggest: [] };
   }, [games, extra, q, st.filter, st.sort]);
 
@@ -193,13 +194,16 @@ export function Discover({ theme, cname, games: all, extra: allExtra = [], self,
 
   const focusBody = st.zone === 'body' && !st.menu;
   const card = (x: HubGame, on: boolean, click: () => void) => (
-    <button key={x.key} className={`dsc-c ${on ? 'on' : ''} ${x.installed ? 'inst' : ''}`} onClick={click}>
+    <button key={x.key} className={`dsc-c ${on ? 'on' : ''} ${x.installed && !x.installed.missing ? 'inst' : ''}`} onClick={click}>
       <span className="cv-w"><GameArt title={x.title} console={x.console} platformName={x.platformName} fallback={x.coverUrl} variant="cover" />
         {x.isNew && <span className="b new">{tt('NOVO')}</span>}{x.installed && !x.installed.missing && <span className="b inst">{tt('INSTALADO')}</span>}</span>
       <span className="t">{x.title}</span>
     </button>
   );
-  const visRows = 2, rowTop = shelves ? Math.max(0, Math.min(st.row, rows.length - visRows)) : Math.max(0, st.row - 1);
+  const rowH = shelves ? ROW_H : GRID_ROW;
+  const totalRows = shelves ? rows.length : Math.ceil(list.length / COLS);
+  const viewH = (bodyRef.current?.clientHeight || (hasGroups ? 674 : 734)) - 26;
+  const scrollY = st.row <= 0 ? 0 : Math.max(0, Math.min(totalRows * rowH - viewH, (st.row + 1) * rowH - viewH));
 
   return (
     <div className={`dsc ${theme} ${shape} ${onTab ? 'in-tabs' : ''} ${hasGroups ? 'has-groups' : ''} ${active ? '' : 'idle'}`}>
@@ -232,7 +236,7 @@ export function Discover({ theme, cname, games: all, extra: allExtra = [], self,
       )}
       <div className="dsc-body" ref={bodyRef} onWheel={onWheel}>
         {shelves ? (
-          <div className="dsc-in" style={{ transform: `translateY(-${rowTop * ROW_H}px)` }}>
+          <div className="dsc-in" style={{ transform: `translateY(-${scrollY}px)` }}>
             {rows.map((r, ri) => {
               const cur = ri === Math.min(st.row, rows.length - 1);
               const off = cur ? Math.max(0, Math.min(st.col - 2, r.items.length - COLS)) : 0;
@@ -249,7 +253,7 @@ export function Discover({ theme, cname, games: all, extra: allExtra = [], self,
         ) : list.length ? (
           <>
             {!grid.length && suggest.length > 0 && <div className="dsc-msg">{tt('Nada encontrado para “{0}”. Você quis dizer:', { 0: q })}</div>}
-            <div className="dsc-grid" style={{ transform: `translateY(-${rowTop * GRID_ROW}px)` }}>
+            <div className="dsc-grid" style={{ transform: `translateY(-${scrollY}px)` }}>
               {list.map((x, i) => card(x, focusBody && i === idx, () => { if (focusBody && i === idx) onOpen(x); else mv({ zone: 'body', row: Math.floor(i / COLS), col: i % COLS }); }))}
             </div>
           </>
