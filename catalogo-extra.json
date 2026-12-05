@@ -1,6 +1,6 @@
 {
   "formato": 1,
-  "generado": "2026-12-05T14:33:00.101Z",
+  "generado": "2026-12-05T16:06:26.679Z",
   "entradas": [
     {
       "entry": "gh:vnnc1/mk8-online",
@@ -15,7 +15,10 @@
       },
       "version": "v0.7.0",
       "fecha": "2026-12-05",
-      "estrellas": 347
+      "estrellas": 347,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co213p.jpg"
+      }
     },
     {
       "entry": "gh:mormonftp-hub/gt5-recomp",
@@ -30,7 +33,10 @@
       },
       "version": "v0.1.189",
       "fecha": "2026-12-05",
-      "estrellas": 121
+      "estrellas": 123,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co20bm.jpg"
+      }
     },
     {
       "entry": "gh:lakshya16157/midtown-madness-3-pc-native",
@@ -45,7 +51,10 @@
       },
       "version": "v2.8.7",
       "fecha": "2026-12-04",
-      "estrellas": 120
+      "estrellas": 120,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4esw.jpg"
+      }
     },
     {
       "entry": "gh:bonllavier/corruption_3-pc",
@@ -60,7 +69,10 @@
       },
       "version": "v0.1.8",
       "fecha": "2026-11-27",
-      "estrellas": 114
+      "estrellas": 114,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobaun.jpg"
+      }
     },
     {
       "entry": "gh:batinium/gta-stories-recompiled",
@@ -75,7 +87,10 @@
       },
       "version": "v0.3.2",
       "fecha": "2026-11-22",
-      "estrellas": 110
+      "estrellas": 110,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2lc8.jpg"
+      }
     },
     {
       "entry": "gh:destinity13/timesplitters-2-native-recomp-windows-linux-steamdeck",
@@ -90,7 +105,10 @@
       },
       "version": "v1.5.1",
       "fecha": "2026-12-05",
-      "estrellas": 105
+      "estrellas": 105,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob1vn.jpg"
+      }
     },
     {
       "entry": "gh:tgp482/fcip-xexrecomp",
@@ -105,7 +123,10 @@
       },
       "version": "V2",
       "fecha": "2026-11-27",
-      "estrellas": 98
+      "estrellas": 98,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2nly.jpg"
+      }
     },
     {
       "entry": "gh:speedbreakerproject/speedbreaker-carbon",
@@ -120,7 +141,10 @@
       },
       "version": "v0.1.4-windows-beta.5",
       "fecha": "2026-12-05",
-      "estrellas": 82
+      "estrellas": 82,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co209k.jpg"
+      }
     },
     {
       "entry": "gh:russophone/tomodachi-ltd-recomp",
@@ -135,7 +159,10 @@
       },
       "version": "v1.7.8",
       "fecha": "2026-11-12",
-      "estrellas": 73
+      "estrellas": 73,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobdqd.jpg"
+      }
     },
     {
       "entry": "gh:theokyr/project8native",
@@ -150,22 +177,10 @@
       },
       "version": "v1.0.0-beta",
       "fecha": "2026-12-04",
-      "estrellas": 66
-    },
-    {
-      "entry": "gh:mikesemicolond/roguesquadron64recomp",
-      "nombre": "Star Wars: Rogue Squadron",
-      "repo": "MikeSemicolonD/RogueSquadron64Recomp",
-      "consola": "n64",
-      "consola_nombre": "Nintendo 64",
-      "desarrollador": "MikeSemicolonD",
-      "estado": "playable",
-      "desc": {
-        "en": "A fully playable (AI assisted) static recompilation of Star Wars: Rogue Squadron on N64 for Windows 10, Linux, MacOS & Android"
-      },
-      "version": "v1.0.1",
-      "fecha": "2026-11-29",
-      "estrellas": 63
+      "estrellas": 66,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coafrx.jpg"
+      }
     },
     {
       "entry": "gh:elkiro1311/smrpg-recompiled",
@@ -180,7 +195,28 @@
       },
       "version": "0.60.2-beta",
       "fecha": "2026-12-04",
-      "estrellas": 61
+      "estrellas": 64,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba9n.jpg"
+      }
+    },
+    {
+      "entry": "gh:mikesemicolond/roguesquadron64recomp",
+      "nombre": "Star Wars: Rogue Squadron",
+      "repo": "MikeSemicolonD/RogueSquadron64Recomp",
+      "consola": "n64",
+      "consola_nombre": "Nintendo 64",
+      "desarrollador": "MikeSemicolonD",
+      "estado": "playable",
+      "desc": {
+        "en": "A fully playable (AI assisted) static recompilation of Star Wars: Rogue Squadron on N64 for Windows 10, Linux, MacOS & Android"
+      },
+      "version": "v1.0.1",
+      "fecha": "2026-11-29",
+      "estrellas": 63,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7k18.jpg"
+      }
     },
     {
       "entry": "gh:saulob/tmnt-turtles-in-time-reshelled-recompiled",
@@ -195,7 +231,10 @@
       },
       "version": "v0.2.0",
       "fecha": "2026-11-11",
-      "estrellas": 60
+      "estrellas": 60,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2y22.jpg"
+      }
     },
     {
       "entry": "gh:buyukcaglar/nfsse",
@@ -210,7 +249,10 @@
       },
       "version": "v1.6.3",
       "fecha": "2026-12-05",
-      "estrellas": 56
+      "estrellas": 56,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaudf.jpg"
+      }
     },
     {
       "entry": "gh:nacholuver1/crimson-skies-high-road-to-revenge-repo",
@@ -225,7 +267,10 @@
       },
       "version": "v1.18.1",
       "fecha": "2026-11-27",
-      "estrellas": 55
+      "estrellas": 55,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2g8e.jpg"
+      }
     },
     {
       "entry": "gh:saulob/el-chavo-kart-recompiled",
@@ -240,7 +285,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-11-07",
-      "estrellas": 46
+      "estrellas": 46,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4ia8.jpg"
+      }
     },
     {
       "entry": "gh:guuzzeji/otogi-xunchain",
@@ -255,7 +303,10 @@
       },
       "version": "v0.13.0",
       "fecha": "2026-11-23",
-      "estrellas": 43
+      "estrellas": 43,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co48qb.jpg"
+      }
     },
     {
       "entry": "gh:samuelmadureira23/allstars-port",
@@ -270,7 +321,10 @@
       },
       "version": "v0.7.1",
       "fecha": "2026-12-04",
-      "estrellas": 40
+      "estrellas": 40,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2ssv.jpg"
+      }
     },
     {
       "entry": "gh:elguslml/ghworrecomp",
@@ -285,7 +339,10 @@
       },
       "version": "v1.2.0",
       "fecha": "2026-11-28",
-      "estrellas": 39
+      "estrellas": 39,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1qhs.jpg"
+      }
     },
     {
       "entry": "gh:recompteam/disruptorrecomp",
@@ -300,7 +357,10 @@
       },
       "version": "v0.20.0",
       "fecha": "2026-12-02",
-      "estrellas": 28
+      "estrellas": 28,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2hsh.jpg"
+      }
     },
     {
       "entry": "gh:christiansmmc/batmanbeginsrecomp",
@@ -315,7 +375,10 @@
       },
       "version": "v1.1.0",
       "fecha": "2026-11-25",
-      "estrellas": 26
+      "estrellas": 26,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2n98.jpg"
+      }
     },
     {
       "entry": "gh:elguslml/gh5recomp",
@@ -330,7 +393,10 @@
       },
       "version": "v0.2.1",
       "fecha": "2026-11-25",
-      "estrellas": 26
+      "estrellas": 26,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co53lb.jpg"
+      }
     },
     {
       "entry": "gh:sargon494/personarm",
@@ -345,7 +411,10 @@
       },
       "version": "v0.3.4",
       "fecha": "2026-12-05",
-      "estrellas": 25
+      "estrellas": 25,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6k6n.jpg"
+      }
     },
     {
       "entry": "gh:elguslml/ghvanhrecomp",
@@ -360,22 +429,10 @@
       },
       "version": "v1.0.0",
       "fecha": "2026-11-28",
-      "estrellas": 24
-    },
-    {
-      "entry": "gh:elroy1995/starfox-assault-recomp",
-      "nombre": "Star Fox: Assault",
-      "repo": "Elroy1995/starfox-assault-recomp",
-      "consola": "gc",
-      "consola_nombre": "GameCube",
-      "desarrollador": "Elroy1995",
-      "estado": "playable",
-      "desc": {
-        "en": "Static recompilation of Star Fox: Assault (GameCube, USA) to native Windows and Linux / Steam Deck. Bring your own disc image."
-      },
-      "version": "v0.2.21",
-      "fecha": "2026-12-02",
-      "estrellas": 22
+      "estrellas": 24,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1wqg.jpg"
+      }
     },
     {
       "entry": "gh:thebozos/dc_recomp",
@@ -390,7 +447,28 @@
       },
       "version": "v0.8.2",
       "fecha": "2026-12-04",
-      "estrellas": 21
+      "estrellas": 22,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod3ga.jpg"
+      }
+    },
+    {
+      "entry": "gh:elroy1995/starfox-assault-recomp",
+      "nombre": "Star Fox: Assault",
+      "repo": "Elroy1995/starfox-assault-recomp",
+      "consola": "gc",
+      "consola_nombre": "GameCube",
+      "desarrollador": "Elroy1995",
+      "estado": "playable",
+      "desc": {
+        "en": "Static recompilation of Star Fox: Assault (GameCube, USA) to native Windows and Linux / Steam Deck. Bring your own disc image."
+      },
+      "version": "v0.2.21",
+      "fecha": "2026-12-02",
+      "estrellas": 22,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1pem.jpg"
+      }
     },
     {
       "entry": "gh:bipinkrish/sf2recomp",
@@ -405,7 +483,10 @@
       },
       "version": "v0.2.0",
       "fecha": "2026-11-05",
-      "estrellas": 20
+      "estrellas": 20,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8732.jpg"
+      }
     },
     {
       "entry": "gh:mauryln/bakugan-battle-brawlers-ps3-recomp",
@@ -416,11 +497,14 @@
       "desarrollador": "Mauryln",
       "estado": "playable",
       "desc": {
-        "en": "Native Windows x64 & Linux (AppImage / Proton) port of Bakugan: Battle Brawlers (PS3, BLES00758) built by static PPU+SPU recompilation — no emulator. Fully playable campaign, 3D arenas, audio, FSR 3.1, SMAA, keyboard/mouse & Sixaxis."
+        "en": "Native Windows x64 & Linux (AppImage/Proton) port of Bakugan: Battle Brawlers (PS3, BLES00758 PAL + BLUS30356 NTSC-U) built by static PPU+SPU recompilation — no emulator. Fully playable campaign, local multiplayer, FSR 3.1, SMAA, optional HD texture pack, keyboard/mouse, Sixaxis and per-device controller profiles."
       },
       "version": "v1.5.2",
       "fecha": "2026-12-04",
-      "estrellas": 18
+      "estrellas": 18,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co48t0.jpg"
+      }
     },
     {
       "entry": "gh:dalves408/halo2-recomp",
@@ -435,7 +519,10 @@
       },
       "version": "v1.1.9",
       "fecha": "2026-12-03",
-      "estrellas": 18
+      "estrellas": 18,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1x77.jpg"
+      }
     },
     {
       "entry": "gh:elguslml/bandhrecomp",
@@ -450,7 +537,10 @@
       },
       "version": "v0.2.0",
       "fecha": "2026-11-25",
-      "estrellas": 17
+      "estrellas": 17,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8vv0.jpg"
+      }
     },
     {
       "entry": "gh:rash-pro/lionheart",
@@ -465,7 +555,10 @@
       },
       "version": "v0.3.0",
       "fecha": "2026-11-27",
-      "estrellas": 17
+      "estrellas": 17,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2z7d.jpg"
+      }
     },
     {
       "entry": "gh:bdragoncore/pommy-recomp",
@@ -480,7 +573,10 @@
       },
       "version": "v1.0.0",
       "fecha": "2026-10-26",
-      "estrellas": 16
+      "estrellas": 16,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ygs.jpg"
+      }
     },
     {
       "entry": "gh:navasemanuel-lab/tsfp-xbe",
@@ -495,7 +591,10 @@
       },
       "version": "0.1.19",
       "fecha": "2026-12-03",
-      "estrellas": 16
+      "estrellas": 16,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21s3.jpg"
+      }
     },
     {
       "entry": "gh:tekrantgaming/muppet-racemania-recompiled",
@@ -510,37 +609,10 @@
       },
       "version": "v1.0.0",
       "fecha": "2026-10-30",
-      "estrellas": 15
-    },
-    {
-      "entry": "gh:spitzdano/aidynrechronicled",
-      "nombre": "Aidyn Chronicles: The First Mage",
-      "repo": "spitzdano/AidynReChronicled",
-      "consola": "n64",
-      "consola_nombre": "Nintendo 64",
-      "desarrollador": "spitzdano",
-      "estado": "playable",
-      "desc": {
-        "en": "Aidyn Chronicles: The First Mage (N64) as a native Linux and Windows game: HD and widescreen, newly painted art, smooth frame rates, quicksaves and Aidyn Patch / Aidyn Plus support. Bring your own ROM."
-      },
-      "version": "v1.1.4",
-      "fecha": "2026-12-02",
-      "estrellas": 14
-    },
-    {
-      "entry": "gh:thebozos/shinobido_wotn_recomp",
-      "nombre": "Shinobido: Way of the Ninja",
-      "repo": "TheBozos/Shinobido_WOTN_Recomp",
-      "consola": "ps2",
-      "consola_nombre": "PlayStation 2",
-      "desarrollador": "TheBozos",
-      "estado": "playable",
-      "desc": {
-        "en": "Native PC port of Shinobido: Way of the Ninja (PS2, SCES-53931): static recompilation on BozoEngine"
-      },
-      "version": "v0.1.5",
-      "fecha": "2026-12-03",
-      "estrellas": 14
+      "estrellas": 15,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4kzx.jpg"
+      }
     },
     {
       "entry": "gh:ivanbarbosafilho/yakuza-dead-souls-recomp",
@@ -555,7 +627,46 @@
       },
       "version": "V0.1.1",
       "fecha": "2026-12-05",
-      "estrellas": 14
+      "estrellas": 15,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5xqj.jpg"
+      }
+    },
+    {
+      "entry": "gh:spitzdano/aidynrechronicled",
+      "nombre": "Aidyn Chronicles: The First Mage",
+      "repo": "spitzdano/AidynReChronicled",
+      "consola": "n64",
+      "consola_nombre": "Nintendo 64",
+      "desarrollador": "spitzdano",
+      "estado": "playable",
+      "desc": {
+        "en": "Aidyn Chronicles: The First Mage (N64) as a native Linux and Windows game: HD and widescreen, newly painted art, smooth frame rates, quicksaves and Aidyn Patch / Aidyn Plus support. Bring your own ROM."
+      },
+      "version": "v1.1.4",
+      "fecha": "2026-12-02",
+      "estrellas": 14,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9n75.jpg"
+      }
+    },
+    {
+      "entry": "gh:thebozos/shinobido_wotn_recomp",
+      "nombre": "Shinobido: Way of the Ninja",
+      "repo": "TheBozos/Shinobido_WOTN_Recomp",
+      "consola": "ps2",
+      "consola_nombre": "PlayStation 2",
+      "desarrollador": "TheBozos",
+      "estado": "playable",
+      "desc": {
+        "en": "Native PC port of Shinobido: Way of the Ninja (PS2, SCES-53931): static recompilation on BozoEngine"
+      },
+      "version": "v0.1.5",
+      "fecha": "2026-12-03",
+      "estrellas": 14,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co490q.jpg"
+      }
     },
     {
       "entry": "gh:kelvynzucco/majistic-recomp",
@@ -570,7 +681,10 @@
       },
       "version": "v0.1.6",
       "fecha": "2026-11-30",
-      "estrellas": 13
+      "estrellas": 13,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2chx.jpg"
+      }
     },
     {
       "entry": "gh:finalpantasy/new-pokemon-snap-recomp",
@@ -585,7 +699,10 @@
       },
       "version": "v1.4.0",
       "fecha": "2026-11-21",
-      "estrellas": 13
+      "estrellas": 13,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2oil.jpg"
+      }
     },
     {
       "entry": "gh:coasterpop/project-geofortress",
@@ -600,7 +717,10 @@
       },
       "version": "v0.8.1.1-beta",
       "fecha": "2026-12-04",
-      "estrellas": 13
+      "estrellas": 13,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2j2x.jpg"
+      }
     },
     {
       "entry": "gh:mikeflare007/wwe2k14-recomp",
@@ -615,7 +735,10 @@
       },
       "version": "v1.1",
       "fecha": "2026-10-15",
-      "estrellas": 13
+      "estrellas": 13,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2rwr.jpg"
+      }
     },
     {
       "entry": "gh:harold0777/eagle_five_recomp",
@@ -630,7 +753,10 @@
       },
       "version": "v0.4.0",
       "fecha": "2026-11-28",
-      "estrellas": 12
+      "estrellas": 12,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1osm.jpg"
+      }
     },
     {
       "entry": "gh:armducks/digimonworld3-recomp",
@@ -645,7 +771,10 @@
       },
       "version": "v0.0.2",
       "fecha": "2026-11-18",
-      "estrellas": 10
+      "estrellas": 10,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7znc.jpg"
+      }
     },
     {
       "entry": "gh:elguslml/kameorecomp",
@@ -660,7 +789,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-10-23",
-      "estrellas": 10
+      "estrellas": 10,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1v8t.jpg"
+      }
     },
     {
       "entry": "gh:tsapz/ssarecomp",
@@ -675,7 +807,10 @@
       },
       "version": "v0.9.0-beta.1",
       "fecha": "2026-12-05",
-      "estrellas": 10
+      "estrellas": 10,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1ysn.jpg"
+      }
     },
     {
       "entry": "gh:elguslml/ghsmashhrecomp",
@@ -690,7 +825,10 @@
       },
       "version": "v1.0.0",
       "fecha": "2026-11-28",
-      "estrellas": 9
+      "estrellas": 9,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5utx.jpg"
+      }
     },
     {
       "entry": "gh:griby-man/bardown",
@@ -705,7 +843,10 @@
       },
       "version": "v0.3.8",
       "fecha": "2026-11-12",
-      "estrellas": 9
+      "estrellas": 9,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2qu8.jpg"
+      }
     },
     {
       "entry": "gh:wwesun2000/pn03-winport",
@@ -720,7 +861,10 @@
       },
       "version": "v2.5.0",
       "fecha": "2026-12-04",
-      "estrellas": 9
+      "estrellas": 9,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc2s5.jpg"
+      }
     },
     {
       "entry": "gh:thebozos/tlotr_tta_recomp",
@@ -735,7 +879,10 @@
       },
       "version": "v0.1.10",
       "fecha": "2026-12-05",
-      "estrellas": 9
+      "estrellas": 9,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co20oe.jpg"
+      }
     },
     {
       "entry": "gh:buguinha0202/superstarsrecomp",
@@ -750,7 +897,10 @@
       },
       "version": "v0.4.3",
       "fecha": "2026-12-04",
-      "estrellas": 8
+      "estrellas": 8,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9yl.jpg"
+      }
     },
     {
       "entry": "gh:dalves408/nhlhitzpro-recomp",
@@ -765,7 +915,10 @@
       },
       "version": "v1.1.2",
       "fecha": "2026-12-04",
-      "estrellas": 8
+      "estrellas": 8,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ue4.jpg"
+      }
     },
     {
       "entry": "gh:navasemanuel-lab/timesplitters-2-xberecomp",
@@ -780,7 +933,10 @@
       },
       "version": "v1.1",
       "fecha": "2026-11-16",
-      "estrellas": 8
+      "estrellas": 8,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob1vn.jpg"
+      }
     },
     {
       "entry": "gh:sp00nznet/epicpinball",
@@ -795,7 +951,10 @@
       },
       "version": "v0.2.0-alpha.2",
       "fecha": "2026-10-22",
-      "estrellas": 7
+      "estrellas": 7,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6vkx.jpg"
+      }
     },
     {
       "entry": "gh:lagando/mksm",
@@ -810,7 +969,10 @@
       },
       "version": "v1.5",
       "fecha": "2026-12-04",
-      "estrellas": 7
+      "estrellas": 7,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co20ld.jpg"
+      }
     },
     {
       "entry": "gh:rams95blue/rawdanger-recomp",
@@ -825,7 +987,10 @@
       },
       "version": "v0.10.8",
       "fecha": "2026-11-27",
-      "estrellas": 7
+      "estrellas": 7,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3ri4.jpg"
+      }
     },
     {
       "entry": "gh:elguslml/rb2recomp",
@@ -840,7 +1005,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-11-29",
-      "estrellas": 7
+      "estrellas": 7,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1wp9.jpg"
+      }
     },
     {
       "entry": "gh:tsapz/swapforcerecomp",
@@ -855,7 +1023,10 @@
       },
       "version": "v0.8.0-beta.7",
       "fecha": "2026-12-05",
-      "estrellas": 7
+      "estrellas": 7,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1ysb.jpg"
+      }
     },
     {
       "entry": "gh:finalpantasy/hot-shots-golf-ps3-recomp",
@@ -870,7 +1041,10 @@
       },
       "version": "v0.4.6",
       "fecha": "2026-12-03",
-      "estrellas": 6
+      "estrellas": 6,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5p1f.jpg"
+      }
     },
     {
       "entry": "gh:caiuscodes/mechassault-xbox-pc-recomp",
@@ -885,7 +1059,10 @@
       },
       "version": "v0.7",
       "fecha": "2026-12-05",
-      "estrellas": 6
+      "estrellas": 6,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2ggh.jpg"
+      }
     },
     {
       "entry": "gh:thebozos/onimusha_recomp",
@@ -900,7 +1077,10 @@
       },
       "version": "v0.5.0",
       "fecha": "2026-12-03",
-      "estrellas": 6
+      "estrellas": 6,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4r26.jpg"
+      }
     },
     {
       "entry": "gh:mgzeroes/robotron64recompiled",
@@ -915,7 +1095,10 @@
       },
       "version": "v1.0-release",
       "fecha": "2026-11-03",
-      "estrellas": 6
+      "estrellas": 6,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co47yp.jpg"
+      }
     },
     {
       "entry": "gh:petarov/saboteur2",
@@ -930,7 +1113,10 @@
       },
       "version": "1.1",
       "fecha": "2026-10-18",
-      "estrellas": 6
+      "estrellas": 6,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3yse.jpg"
+      }
     },
     {
       "entry": "gh:tsapz/imaginatorsrecomp",
@@ -945,7 +1131,10 @@
       },
       "version": "v0.8.0-beta.9",
       "fecha": "2026-12-05",
-      "estrellas": 6
+      "estrellas": 6,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21a3.jpg"
+      }
     },
     {
       "entry": "gh:caiuscodes/outrun-online-arcade-xbla-pc-recomp",
@@ -960,7 +1149,10 @@
       },
       "version": "v0.9.1",
       "fecha": "2026-12-05",
-      "estrellas": 5
+      "estrellas": 5,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7jwa.jpg"
+      }
     },
     {
       "entry": "gh:qilin1066/ridgeracer7--qilinrecomp",
@@ -975,7 +1167,10 @@
       },
       "version": "v0.15.0",
       "fecha": "2026-12-04",
-      "estrellas": 5
+      "estrellas": 5,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2f7v.jpg"
+      }
     },
     {
       "entry": "gh:tsapz/trapteamrecomp",
@@ -990,7 +1185,10 @@
       },
       "version": "v0.8.0-beta.9",
       "fecha": "2026-12-05",
-      "estrellas": 5
+      "estrellas": 5,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1ysd.jpg"
+      }
     },
     {
       "entry": "gh:sp00nznet/blakestone",
@@ -1005,7 +1203,10 @@
       },
       "version": "v0.2.0",
       "fecha": "2026-10-22",
-      "estrellas": 4
+      "estrellas": 4,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2hlx.jpg"
+      }
     },
     {
       "entry": "gh:tsapz/giantsrecomp",
@@ -1020,7 +1221,10 @@
       },
       "version": "v0.8.0-beta.8",
       "fecha": "2026-12-05",
-      "estrellas": 4
+      "estrellas": 4,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1ysh.jpg"
+      }
     },
     {
       "entry": "gh:tsapz/superchargersrecomp",
@@ -1035,7 +1239,10 @@
       },
       "version": "v0.8.0-beta.7",
       "fecha": "2026-12-05",
-      "estrellas": 4
+      "estrellas": 4,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21a1.jpg"
+      }
     },
     {
       "entry": "gh:devoldschool/conkers-bfd-recomp",
@@ -1050,7 +1257,10 @@
       },
       "version": "v0.1.2-beta.1",
       "fecha": "2026-11-24",
-      "estrellas": 3
+      "estrellas": 3,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1uq6.jpg"
+      }
     },
     {
       "entry": "gh:caiuscodes/hexic-hd-xbla-pc-recomp",
@@ -1065,7 +1275,10 @@
       },
       "version": "v0.9a",
       "fecha": "2026-11-12",
-      "estrellas": 3
+      "estrellas": 3,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2n6p.jpg"
+      }
     },
     {
       "entry": "gh:qilin1066/mariokartdd--qilinrecomp",
@@ -1080,7 +1293,10 @@
       },
       "version": "v0.4.0",
       "fecha": "2026-12-04",
-      "estrellas": 3
+      "estrellas": 3,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7ndu.jpg"
+      }
     },
     {
       "entry": "gh:sp00nznet/wackywheels-recomp",
@@ -1095,7 +1311,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-11-21",
-      "estrellas": 3
+      "estrellas": 3,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2kc4.jpg"
+      }
     },
     {
       "entry": "gh:agrofubris/conker-3d-stereo",
@@ -1110,22 +1329,10 @@
       },
       "version": "v0.1.4-stereo",
       "fecha": "2026-11-17",
-      "estrellas": 2
-    },
-    {
-      "entry": "gh:asukaneo/exonerated",
-      "nombre": "Deathrow",
-      "repo": "AsukaNeo/Exonerated",
-      "consola": "xbox",
-      "consola_nombre": "Xbox",
-      "desarrollador": "AsukaNeo",
-      "estado": "playable",
-      "desc": {
-        "en": "Deathrow for the original Xbox, recompiled to run natively on Windows. Bring your own copy of the game."
-      },
-      "version": "v1.1.0",
-      "fecha": "2026-12-03",
-      "estrellas": 2
+      "estrellas": 2,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1uq6.jpg"
+      }
     },
     {
       "entry": "gh:qilin1066/gbtghoulies--qilinrecomp",
@@ -1140,7 +1347,10 @@
       },
       "version": "v0.50.0",
       "fecha": "2026-12-04",
-      "estrellas": 2
+      "estrellas": 2,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2xci.jpg"
+      }
     },
     {
       "entry": "gh:wndwsqrrl/blitz360-recomp",
@@ -1155,7 +1365,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-11-30",
-      "estrellas": 2
+      "estrellas": 2,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/codhn4.jpg"
+      }
     },
     {
       "entry": "gh:qilin1066/punchoutwii--qilinrecomp",
@@ -1170,7 +1383,10 @@
       },
       "version": "v0.24.0",
       "fecha": "2026-12-04",
-      "estrellas": 2
+      "estrellas": 2,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2f72.jpg"
+      }
     },
     {
       "entry": "gh:theplayer14/project-eleven-recomp",
@@ -1185,7 +1401,10 @@
       },
       "version": "linux-rex-0.12",
       "fecha": "2026-12-01",
-      "estrellas": 1
+      "estrellas": 1,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocsc2.jpg"
+      }
     },
     {
       "entry": "gh:sp00nznet/corridor7",
@@ -1200,22 +1419,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-11-21",
-      "estrellas": 1
-    },
-    {
-      "entry": "gh:cboc-vita-lab/infected-vita",
-      "nombre": "Infected",
-      "repo": "CBOC-Vita-Lab/infected-vita",
-      "consola": "psp",
-      "consola_nombre": "PSP",
-      "desarrollador": "CBOC-Vita-Lab",
-      "estado": "playable",
-      "desc": {
-        "en": "Infected (PSP, 2005) running natively on the PS Vita: no emulator, 30 fps on all four cores, HD textures and an in-game settings menu. Build it from your own disc."
-      },
-      "version": "v2.0",
-      "fecha": "2026-12-03",
-      "estrellas": 1
+      "estrellas": 1,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3gp3.jpg"
+      }
     },
     {
       "entry": "gh:sp00nznet/jazz-recomp",
@@ -1230,7 +1437,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-11-21",
-      "estrellas": 1
+      "estrellas": 1,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4vg2.jpg"
+      }
     },
     {
       "entry": "gh:wndwsqrrl/mlbbobble-recomp",
@@ -1245,7 +1455,10 @@
       },
       "version": "v0.1.2",
       "fecha": "2026-12-03",
-      "estrellas": 1
+      "estrellas": 1,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co80lb.jpg"
+      }
     },
     {
       "entry": "gh:dockingonly/nbajam-ofe-plus",
@@ -1260,7 +1473,10 @@
       },
       "version": "v1.0.2",
       "fecha": "2026-12-05",
-      "estrellas": 1
+      "estrellas": 1,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co25kt.jpg"
+      }
     },
     {
       "entry": "gh:elguslml/tbrbrecomp",
@@ -1275,7 +1491,10 @@
       },
       "version": "v0.1.1",
       "fecha": "2026-12-05",
-      "estrellas": 1
+      "estrellas": 1,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1wqo.jpg"
+      }
     },
     {
       "entry": "gh:qilin1066/simsponsroadrage--qilinrecomp",
@@ -1290,7 +1509,10 @@
       },
       "version": "v0.4.0",
       "fecha": "2026-12-05",
-      "estrellas": 1
+      "estrellas": 1,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co48x8.jpg"
+      }
     },
     {
       "entry": "gh:thebozos/amplitude_recomp",
@@ -1305,7 +1527,10 @@
       },
       "version": "v0.3.0",
       "fecha": "2026-12-03",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1wwi.jpg"
+      }
     },
     {
       "entry": "gh:qilin1066/barbiewildhorserescue--qilinrecomp",
@@ -1320,7 +1545,10 @@
       },
       "version": "v0.18.0",
       "fecha": "2026-12-04",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2pi7.jpg"
+      }
     },
     {
       "entry": "gh:qilin1066/billyhatcher--qilinrecomp",
@@ -1335,7 +1563,10 @@
       },
       "version": "v0.3.2",
       "fecha": "2026-12-04",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co26dv.jpg"
+      }
     },
     {
       "entry": "gh:thebozos/eyetoy_recomp",
@@ -1350,7 +1581,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-12-03",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2acp.jpg"
+      }
     },
     {
       "entry": "gh:samuelmadureira23/lbp-port",
@@ -1365,7 +1599,10 @@
       },
       "version": "v0.1.2",
       "fecha": "2026-12-03",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4p0f.jpg"
+      }
     },
     {
       "entry": "gh:jajdp/marioparty-xbox",
@@ -1380,7 +1617,10 @@
       },
       "version": "v1.0.3",
       "fecha": "2026-11-03",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co22qr.jpg"
+      }
     },
     {
       "entry": "gh:jajdp/marioparty2-xbox",
@@ -1395,7 +1635,10 @@
       },
       "version": "v1.0.4",
       "fecha": "2026-11-03",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21yt.jpg"
+      }
     },
     {
       "entry": "gh:jajdp/marioparty3-xbox",
@@ -1410,7 +1653,10 @@
       },
       "version": "v1.0.6",
       "fecha": "2026-11-03",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21yu.jpg"
+      }
     },
     {
       "entry": "gh:qilin1066/rhythmheavenfever--qilinrecomp",
@@ -1425,7 +1671,10 @@
       },
       "version": "v0.19.0",
       "fecha": "2026-12-04",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2klu.jpg"
+      }
     },
     {
       "entry": "gh:sp00nznet/rogue-recomp",
@@ -1440,7 +1689,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-12-05",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2ma1.jpg"
+      }
     },
     {
       "entry": "gh:jajdp/rush2-xbox",
@@ -1455,7 +1707,10 @@
       },
       "version": "v1.2.4",
       "fecha": "2026-11-03",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39y7.jpg"
+      }
     },
     {
       "entry": "gh:jajdp/rush2049-xbox",
@@ -1470,7 +1725,10 @@
       },
       "version": "v1.0.2",
       "fecha": "2026-11-05",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wo8.jpg"
+      }
     },
     {
       "entry": "gh:scandro1d/shootmanyrobots-pc-recomp",
@@ -1485,7 +1743,10 @@
       },
       "version": "v0.1",
       "fecha": "2026-11-27",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co55vz.jpg"
+      }
     },
     {
       "entry": "gh:sp00nznet/stunts-recomp",
@@ -1500,7 +1761,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-12-05",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co25bu.jpg"
+      }
     },
     {
       "entry": "gh:sp00nznet/syndicate-recomp",
@@ -1515,7 +1779,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-12-05",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2fz3.jpg"
+      }
     },
     {
       "entry": "gh:sp00nznet/xcom-recomp",
@@ -1530,7 +1797,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-12-05",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1mvj.jpg"
+      }
     },
     {
       "entry": "gh:thebozos/yugioh_the_duelists_of_the_roses_recomp",
@@ -1545,7 +1815,10 @@
       },
       "version": "v0.1.2",
       "fecha": "2026-12-05",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1ujr.jpg"
+      }
     },
     {
       "entry": "gh:sp00nznet/zork-recomp",
@@ -1560,7 +1833,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-12-05",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5g3t.jpg"
+      }
     }
   ]
 }
