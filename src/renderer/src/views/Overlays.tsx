@@ -29,7 +29,7 @@ function Shell({ title, onClose, children, initial }: { title: string; onClose: 
   );
 }
 
-export function RadarOverlay({ onClose, onOpenConsole }: { onClose: () => void; onOpenConsole: (c: ConsoleId) => void }) {
+export function RadarOverlay({ onClose, onOpenConsole }: { onClose: () => void; onOpenConsole: (c: ConsoleId, gameId?: string) => void }) {
   const trpc = useTRPC(), qc = useQueryClient();
   const radar = useQuery(trpc.catalog.radar.queryOptions());
   const info = useQuery(trpc.catalog.info.queryOptions());
@@ -43,7 +43,7 @@ export function RadarOverlay({ onClose, onOpenConsole }: { onClose: () => void; 
       {radar.data?.length === 0 && <p className="empty">{tt('Nada novo por enquanto. O Cartucho confere o Recompendium toda vez que abre; jogos novos, mudanças de status e versões novas dos seus jogos aparecem aqui.')}</p>}
       {radar.data?.slice(0, 40).map(r => (
         <div key={r.id} className="it-row">
-          <button className="it" data-hf onClick={() => { feed.done(r); seen.mutate(); onOpenConsole(r.console); }}>
+          <button className="it" data-hf onClick={() => { feed.done(r); seen.mutate(); onOpenConsole(r.console, r.gameId); }}>
             <span className={`tag ${r.kind}`}>{TAGS[r.kind]}</span>
             <span className="t">{r.title}</span>
             <span className="s">{CONSOLE_NAME[r.console]}{r.kind !== 'new' ? ` · ${r.detail}` : ''} · {ago(r.at)}</span>

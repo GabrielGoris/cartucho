@@ -159,7 +159,7 @@ export function Select({ active, list, page, setPage, sel, setSel, onEnterConsol
       </div>
 
       <Suspense fallback={null}>
-        {ov === 'radar' && <RadarPart.C onClose={() => setOv(null)} onOpenConsole={id => { setOv(null); onEnterConsole(id, { tab: 'cat' }); }} />}
+        {ov === 'radar' && <RadarPart.C onClose={() => setOv(null)} onOpenConsole={(id, game) => { setOv(null); onEnterConsole(id, { tab: 'cat', game }); }} />}
         {ov === 'me' && <MePart.C onClose={() => setOv(null)} />}
       </Suspense>
     </section>

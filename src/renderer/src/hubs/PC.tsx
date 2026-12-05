@@ -68,15 +68,16 @@ export function PCHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?: 
   }, []);
 
   const lib = data.lib;
+  const all = useMemo(() => new Map([...data.lib, ...data.catalog].flatMap(x => [[x.key, x] as const, ...(x.installed && x.catalog ? [[x.catalog.id, x] as const] : [])])), [data.lib, data.catalog]);
   const shown = useRef(false);
   useEffect(() => {
     if (!game0 || shown.current) return;
     const i = lib.findIndex(g => g.key === game0 || g.catalog?.id === game0);
     if (i >= 0) { shown.current = true; up({ si: 0, fi: i }); openGame(lib[i]!); }
-  }, [game0, lib.length]);
+    else if (all.has(game0)) { shown.current = true; openGame(all.get(game0)!); }
+  }, [game0, lib.length, all.size]);
   const sec = SIDE[st.si]![0];
   const byPlay = useMemo(() => [...lib].sort((a, b) => (b.installed?.playMs ?? 0) - (a.installed?.playMs ?? 0)), [lib]);
-  const all = useMemo(() => new Map([...data.lib, ...data.catalog].flatMap(x => [[x.key, x] as const, ...(x.installed && x.catalog ? [[x.catalog.id, x] as const] : [])])), [data.lib, data.catalog]);
   const q = query.trim();
   const grid = useMemo(() => {
     const base = sec === 'lib' ? lib : sec === 'cat' ? [...data.catalog, ...(q ? data.lib.filter(x => !x.catalog) : [])] : [];

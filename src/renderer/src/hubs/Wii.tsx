@@ -72,15 +72,16 @@ export function WiiHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
   }, []);
 
   const lib = data.lib;
+  const all = useMemo(() => new Map([...data.lib, ...data.catalog].flatMap(x => [[x.key, x] as const, ...(x.installed && x.catalog ? [[x.catalog.id, x] as const] : [])])), [data.lib, data.catalog]);
   const shown = useRef(false);
   useEffect(() => {
     if (!game0 || shown.current) return;
     const i = lib.findIndex(g => g.key === game0 || g.catalog?.id === game0);
     const c = chans.findIndex(ch => ch.g === lib[i]);
     if (i >= 0 && c >= 0) { shown.current = true; up({ page: Math.floor(c / PER), ci: c % PER }); open({ kind: 'game', key: lib[i]!.key }); }
-  }, [game0, lib.length]);
+    else if (all.has(game0)) { shown.current = true; open({ kind: 'game', key: all.get(game0)!.key }); }
+  }, [game0, lib.length, all.size]);
   const byPlay = useMemo(() => [...lib].sort((a, b) => (b.installed?.playMs ?? 0) - (a.installed?.playMs ?? 0)), [lib]);
-  const all = useMemo(() => new Map([...data.lib, ...data.catalog].flatMap(x => [[x.key, x] as const, ...(x.installed && x.catalog ? [[x.catalog.id, x] as const] : [])])), [data.lib, data.catalog]);
   const found = useMemo(() => query.trim() ? [...data.catalog, ...data.lib.filter(x => !x.catalog)].filter(x => matchesQuery(query, x.title, x.platformName, x.catalog?.developer)) : data.catalog, [data.catalog, data.lib, query]);
 
   // Jogados recentemente nas primeiras fileiras (com um relógio no canto); a coleção começa numa fileira nova.

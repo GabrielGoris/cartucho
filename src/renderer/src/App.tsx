@@ -232,7 +232,7 @@ export function App() {
         onSettings={() => setSettingsOpen(true)} onRadar={() => setGov('radar')} onProfile={() => setGov('me')} onPickConsoles={() => setPicker(true)}
         onAddGitHub={() => void askGitHubInstall({ console: inside?.id }).then(g => { if (g) enterConsole(g.console, { game: g.id }); })}
         onLeave={all ? closeAll : leaveConsole} onAll={openAll} onSupport={() => setGov('support')} />}
-      <Suspense fallback={null}>{gov === 'radar' && <RadarPart.C onClose={() => setGov(null)} onOpenConsole={id => { setGov(null); enterConsole(id, { tab: 'cat' }); }} />}</Suspense>
+      <Suspense fallback={null}>{gov === 'radar' && <RadarPart.C onClose={() => setGov(null)} onOpenConsole={(id, game) => { setGov(null); enterConsole(id, { tab: 'cat', game }); }} />}</Suspense>
       <Suspense fallback={null}>{gov === 'me' && <MePart.C onClose={() => setGov(null)} />}</Suspense>
       <Suspense fallback={null}>{gov === 'support' && <SupportPart.C onClose={() => setGov(null)} />}</Suspense>
       <ConfirmHost />

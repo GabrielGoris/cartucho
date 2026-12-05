@@ -32,10 +32,18 @@ export function ConsoleView({ id, game, tab: tab0, active, onBack }: Props) {
   const [wide, setWide] = useState(false);
   const [tab, setTab] = useState<Tab>(tab0 ?? 'lib');
   type Open = { kind: 'game'; id: string } | { kind: 'ach'; id: string } | { kind: 'cat'; game: CatalogGame };
-  const [open, setOpen] = useState<Open | null>(game ? { kind: 'game', id: game } : null);
+  const [open, setOpen] = useState<Open | null>(null);
   const installedBy = new Map((games.data ?? []).filter(g => g.catalogId).map(g => [g.catalogId!, g.id]));
   const [q, setQ] = useState('');
   const cat = useQuery(trpc.catalog.list.queryOptions(id === 'other' ? { consoles: group } : { console: id }));
+  const shown = useRef(false);
+  useEffect(() => {
+    if (!game || shown.current) return;
+    const inst = (games.data ?? []).find(g => g.id === game || g.catalogId === game);
+    if (inst) { shown.current = true; setOpen({ kind: 'game', id: inst.id }); return; }
+    const cg = (cat.data ?? []).find(c => c.id === game);
+    if (cg) { shown.current = true; setOpen({ kind: 'cat', game: cg }); }
+  }, [game, games.data, cat.data]);
   const catShown = (cat.data ?? []).filter(g => matchesQuery(q, g.title, g.platformName, g.developer, g.repo));
   const mineShown = mine.filter(g => matchesQuery(q, g.title, g.platformName));
   const add = useMutation(trpc.games.addFromDialog.mutationOptions({ onSuccess: g => { void qc.invalidateQueries(); if (g) setOpen({ kind: 'game', id: g.id }); } }));

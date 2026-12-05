@@ -62,14 +62,15 @@ export function PS5Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
   }, []);
 
   const row = data.lib;
+  const all = useMemo(() => new Map([...data.lib, ...data.catalog].flatMap(x => [[x.key, x] as const, ...(x.installed && x.catalog ? [[x.catalog.id, x] as const] : [])])), [data.lib, data.catalog]);
   const shown = useRef(false);
   useEffect(() => {
     if (!game0 || shown.current) return;
     const i = row.findIndex(g => g.key === game0 || g.catalog?.id === game0);
     if (i >= 0) { shown.current = true; up({ idx: i }); openGame(row[i]!); }
-  }, [game0, row.length]);
+    else if (all.has(game0)) { shown.current = true; openGame(all.get(game0)!); }
+  }, [game0, row.length, all.size]);
   const g = st.page === 'home' ? row[st.idx] ?? null : null;
-  const all = useMemo(() => new Map([...data.lib, ...data.catalog].flatMap(x => [[x.key, x] as const, ...(x.installed && x.catalog ? [[x.catalog.id, x] as const] : [])])), [data.lib, data.catalog]);
   const game = st.page === 'game' && st.game ? all.get(st.game) ?? null : null;
   useEffect(() => { if (st.page === 'game' && st.game && all.size && !all.has(st.game)) up({ page: 'home', zone: 'row', game: null, from: null }); }, [st.page, st.game, all]);
 
