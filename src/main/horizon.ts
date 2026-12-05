@@ -78,8 +78,12 @@ export class HorizonSync {
   }
 
   pushLink(link: HorizonLink) {
+    if (this.events.listenerCount('link') > 0) {
+      this.pendingLink = null;
+      this.events.emit('link', link);
+      return;
+    }
     this.pendingLink = link;
-    this.events.emit('link', link);
   }
 
   consumePendingLink(): HorizonLink | null {

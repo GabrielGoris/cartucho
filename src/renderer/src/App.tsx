@@ -175,8 +175,16 @@ export function App() {
       toast({ k: tt('HORIZON'), n: tt('Não deu para vincular'), g: e.message });
     },
   }));
-  const pendingHorizon = useQuery(trpc.horizon.pendingLink.queryOptions());
+  const pendingHorizon = useQuery({
+    ...trpc.horizon.pendingLink.queryOptions(),
+    refetchOnWindowFocus: false,
+    staleTime: Infinity,
+  });
+  const handledHorizonTokens = useRef(new Set<string>());
   const askHorizonLink = (link: { token: string; url?: string }) => {
+    if (!link?.token || handledHorizonTokens.current.has(link.token)) return;
+    handledHorizonTokens.current.add(link.token);
+    qc.setQueryData(trpc.horizon.pendingLink.queryKey(), null);
     void askConfirm({
       title: tt('Deseja vincular ao Horizon?'),
       text: tt('O Horizon pediu para conectar sua biblioteca do Cartucho e enviar seus jogos e horas jogadas automaticamente.'),
