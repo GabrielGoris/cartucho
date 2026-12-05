@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { locale } from '../lib/format';
+import { useKeys } from '../lib/input';
+import { sfx } from '../lib/sfx';
 
 export function Fit({ w, h, className = '', style, children }: { w: number; h: number; className?: string; style?: CSSProperties; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
@@ -18,7 +20,8 @@ export function Fit({ w, h, className = '', style, children }: { w: number; h: n
 export function BootOverlay({ kind, label = '' }: { kind: 'retro' | 'tiles' | 'soft' | 'sweep' | 'white'; label?: string }) {
   const [on, setOn] = useState(true);
   useEffect(() => { const t = setTimeout(() => setOn(false), 2000); return () => clearTimeout(t); }, []);
-  return on ? <div className={`hboot hboot-${kind}`}><span>{kind === 'tiles' || kind === 'sweep' ? '' : label}</span></div> : null;
+  useKeys(k => { if (k === 'Enter' || k === 'Escape') { sfx.play('ok'); setOn(false); } }, on, true);
+  return on ? <div className={`hboot hboot-${kind}`} onClick={() => setOn(false)}><span>{kind === 'tiles' || kind === 'sweep' ? '' : label}</span></div> : null;
 }
 
 export function useHubToast() {

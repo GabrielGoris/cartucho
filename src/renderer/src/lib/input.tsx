@@ -6,15 +6,20 @@ import { tt } from '@shared/i18n';
 export { padUsbId, type Key } from '@shared/padmap';
 type Handler = (k: Key) => void;
 
-const stack: { current: Handler }[] = [];
-export function useKeys(fn: Handler, active = true) {
+const stack: { current: Handler; top?: boolean }[] = [];
+export function useKeys(fn: Handler, active = true, top = false) {
   const ref = useRef(fn); ref.current = fn;
   useEffect(() => {
     if (!active) return;
-    const entry = { get current() { return ref.current; } };
-    stack.push(entry);
+    const entry = { get current() { return ref.current; }, top };
+    if (top) stack.push(entry);
+    else {
+      const i = stack.findIndex(x => x.top);
+      if (i >= 0) stack.splice(i, 0, entry);
+      else stack.push(entry);
+    }
     return () => { const i = stack.indexOf(entry); if (i >= 0) stack.splice(i, 1); };
-  }, [active]);
+  }, [active, top]);
 }
 let global: ((k: Key) => boolean) | null = null;
 export const setGlobalKeys = (fn: (k: Key) => boolean) => { global = fn; };
