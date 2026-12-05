@@ -34,7 +34,7 @@ async function igdbPost<T>(path: string, body: string): Promise<T> {
   }
 }
 
-const IGDB_FIELDS = 'fields id,name,aggregated_rating,aggregated_rating_count,url,platforms.name';
+const IGDB_FIELDS = 'fields id,name,aggregated_rating,aggregated_rating_count,url,platforms.name,cover.image_id';
 const quoted = (title: string) => cleanTitle(title).replace(/["\\]/g, ' ');
 const igdbSearch = (title: string) => igdbPost<IgdbGame[]>('games', `search "${quoted(title)}"; ${IGDB_FIELDS}; limit 10;`);
 const igdbExact = (title: string) => igdbPost<IgdbGame[]>('games', `${IGDB_FIELDS}; where name ~ "${quoted(title)}"; limit 10;`);
@@ -57,7 +57,7 @@ async function json<T>(url: string): Promise<T> {
   }
 }
 
-interface Entry { entry?: string; nombre?: string; consola?: string | null; consola_nombre?: string | null; retirado?: boolean | null }
+interface Entry { entry?: string; nombre?: string; consola?: string | null; consola_nombre?: string | null; retirado?: boolean | null; arte?: { portada?: string | null } | null }
 
 let prev: Notas = {};
 try { if (prevFile) prev = JSON.parse(readFileSync(prevFile, 'utf8')) as Notas; } catch { prev = {}; }
@@ -84,7 +84,8 @@ for (const e of allEntradas) {
   const retryIgdb = !!token && old && (!old.i || (old.zv !== ZV && !old.n)) && (!old.n || old.n.by === 'OpenCritic');
   const needScore = !old || retryIgdb || now - old.t >= (old.n ? KEEP_FOUND : KEEP_MISSING);
   const needTtb = !!token && (!old?.zt || old.zv !== ZV || now - old.zt >= (old.z ? KEEP_TTB : KEEP_MISSING));
-  if (!needScore && !needTtb) { out.jogos[e.entry] = old!; kept++; continue; }
+  const needCover = !!token && !e.arte?.portada && old?.c === undefined;
+  if (!needScore && !needTtb && !needCover) { out.jogos[e.entry] = old!; kept++; continue; }
   if (asked >= MAX) { if (old) out.jogos[e.entry] = old; continue; }
   asked++;
   const cid = toConsoleId(e.consola), platform = artPlatform(cid, e.consola_nombre ?? e.consola ?? 'Outros');
@@ -102,10 +103,13 @@ for (const e of allEntradas) {
       if (token) entry.i = 1;
       if (n) found++;
     } else kept++;
-    if (needTtb) {
+    if (needTtb || needCover) {
       const g = matchIgdb(e.nombre, platform, await search());
-      entry.zt = now;
-      if (g?.id) { waitingTtb.push([e.entry, g.id]); ttbAsked++; } else entry.z = null;
+      if (needTtb) {
+        entry.zt = now;
+        if (g?.id) { waitingTtb.push([e.entry, g.id]); ttbAsked++; } else entry.z = null;
+      }
+      if (needCover) entry.c = g?.cover?.image_id ?? '';
     }
     if (token) entry.zv = ZV;
     out.jogos[e.entry] = entry;

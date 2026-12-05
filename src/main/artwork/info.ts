@@ -10,7 +10,7 @@ export interface Score { value: number; by: 'Metacritic' | 'OpenCritic' | 'IGDB'
 export interface GameInfo { overview: string | null; lang: 'pt' | 'en' | null; developer: string | null; year: number | null; score: Score | null; ttb?: Ttb | null; lbPending?: boolean }
 export interface InfoInput { console: string; platformName?: string | null; title: string; installDir?: string | null; exe?: string | null; catalogId?: string | null }
 export interface Ttb { h?: number; n?: number; c?: number }
-export interface NotaJogo { n: Score | null; t: number; i?: 1; z?: Ttb | null; zt?: number; zv?: number }
+export interface NotaJogo { n: Score | null; t: number; i?: 1; z?: Ttb | null; zt?: number; zv?: number; c?: string }
 export interface Notas { gerado?: string; jogos?: Record<string, NotaJogo> }
 
 export const infoKey = (console: string, platformName: string | null | undefined, title: string) => `${artPlatform(console, platformName) ?? console}:${looseKey(title)}`;
@@ -185,14 +185,17 @@ export class GameInfoService {
   private running = 0;
   private notas = new Map<string, Score | null>();
   private ttb = new Map<string, Ttb>();
+  private covers = new Map<string, string>();
 
   constructor(private db: DB, private fetch: Fetch, private art: Artwork) {}
 
   private keyOf(i: InfoInput) { return infoKey(i.console, i.platformName, i.title); }
+  coverOf(catalogId: string): string | null { return this.covers.get(catalogId) ?? null; }
 
   setNotas(n: Notas) {
     this.notas = new Map(Object.entries(n.jogos ?? {}).map(([id, v]) => [id, v?.n ?? null]));
     this.ttb = new Map(Object.entries(n.jogos ?? {}).flatMap(([id, v]) => { const z = tidyTtb(v?.z); return z ? [[id, z] as const] : []; }));
+    this.covers = new Map(Object.entries(n.jogos ?? {}).flatMap(([id, v]) => (v?.c ? [[id, `https://images.igdb.com/igdb/image/upload/t_cover_big/${v.c}.jpg`] as const] : [])));
     this.art.notify();
   }
 
