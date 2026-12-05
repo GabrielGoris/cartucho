@@ -122,7 +122,7 @@ async function resolveIgdbGame(title: string, platform: string | null): Promise<
   try {
     const r = await fetch(`${IGDB}/games`, {
       method: 'POST',
-      body: `search "${q}"; fields id,name,aggregated_rating_count,platforms.name; limit 10;`,
+      body: `search "${q}"; fields id,name,aggregated_rating_count,platforms.name,cover.image_id; limit 10;`,
       headers: { 'Client-ID': TWITCH_ID, Authorization: `Bearer ${igdbTok}`, Accept: 'application/json', 'User-Agent': UA },
       signal: AbortSignal.timeout(15_000),
     });
@@ -251,16 +251,18 @@ async function main() {
     const fromDesc = extractTitleFromDesc(repo.description);
     const fallbackTitle = cleanTitle(repo.name);
     let nombre = aj?.nombre ?? fromDesc ?? fallbackTitle;
-    if (!aj?.nombre && igdbTok) {
+    let portada: string | undefined;
+    if (igdbTok) {
       const plat = artPlatform(cid, CONSOLE_NAME[cid] ?? consola);
       let matched = (await resolveIgdbGame(nombre, plat))
-        ?? (fromDesc && fromDesc !== fallbackTitle ? await resolveIgdbGame(fallbackTitle, plat) : null);
-      if (!matched?.name) {
+        ?? (!aj?.nombre && fromDesc && fromDesc !== fallbackTitle ? await resolveIgdbGame(fallbackTitle, plat) : null);
+      if (!aj?.nombre && !matched?.name) {
         const fromReadme = await readmeTitle(repo.full_name);
         if (fromReadme && fromReadme !== nombre && fromReadme !== fallbackTitle) matched = await resolveIgdbGame(fromReadme, plat);
       }
-      if (!matched?.name) continue;
-      nombre = matched.name;
+      if (!aj?.nombre && !matched?.name) continue;
+      if (!aj?.nombre && matched?.name) nombre = matched.name;
+      if (matched?.cover?.image_id) portada = `https://images.igdb.com/igdb/image/upload/t_cover_big/${matched.cover.image_id}.jpg`;
     }
     entradas.push({
       entry: `gh:${key}`,
@@ -274,6 +276,7 @@ async function main() {
       version: rel.tag_name,
       fecha: rel.published_at?.slice(0, 10) ?? null,
       estrellas: repo.stargazers_count,
+      ...(portada ? { arte: { portada } } : {}),
     });
   }
 

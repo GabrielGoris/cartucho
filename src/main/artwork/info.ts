@@ -94,7 +94,7 @@ const related = (title: string, name: string) => {
 };
 const igdbOn = (platform: string | null) => { const want = platform ? PLATFORM_LABEL[platform] : undefined; return (g: IgdbGame) => !!want && (g.platforms ?? []).some(p => want.test(p.name ?? '')); };
 
-export interface IgdbGame { id?: number; name?: string; aggregated_rating?: number; aggregated_rating_count?: number; url?: string; platforms?: { name?: string }[] }
+export interface IgdbGame { id?: number; name?: string; aggregated_rating?: number; aggregated_rating_count?: number; url?: string; platforms?: { name?: string }[]; cover?: { image_id?: string } }
 
 export function pickIgdb(title: string, platform: string | null, games: IgdbGame[]): Score | null {
   const want = platform ? PLATFORM_LABEL[platform] : undefined, key = looseKey(title);
