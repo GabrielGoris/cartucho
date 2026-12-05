@@ -163,7 +163,9 @@ input { user-select: text; }
 .hm2-row button:is([data-on], :hover) > .cv.has-img > img { position: static; display: block; height: 100%; width: auto; max-width: calc(var(--t) * 2.2); border-radius: inherit; animation: hmGrow .18s ease-out; }
 @keyframes hmGrow { from { opacity: .4; transform: scale(.9); } }
 .hm2-row .more { --t: clamp(83px, 15vh, 255px); flex: none; margin-bottom: calc((clamp(110px, 20vh, 340px) - var(--t)) / 2); display: grid; place-items: center; background: rgb(var(--panel-rgb) / .85); border: 1px dashed var(--line); font-family: var(--font-display); font-size: clamp(20px, 3.4vh, 46px); color: var(--acc); }
-.hm2-cap { height: 1.3em; margin-top: 14px; font-size: clamp(20px, 2.4vh, 32px); color: var(--ink); white-space: nowrap; }
+.hm2-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 14px; }
+.hm2-cap { height: 1.3em; font-size: clamp(20px, 2.4vh, 32px); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.hm2-cnt { font-size: clamp(16px, 1.8vh, 22px); white-space: nowrap; flex: none; }
 
 .ov { position: absolute; inset: 0; z-index: 30; background: rgba(5,4,9,.6); display: grid; place-items: center; }
 .hm-ov { width: min(680px, 90%); max-height: 80%; overflow: auto; background: var(--bg2); border: 2px solid var(--line); box-shadow: 0 0 0 4px var(--bg2), 0 0 0 6px var(--acc), 0 30px 80px rgba(0,0,0,.7); border-radius: 6px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; animation: zoomIn .18s ease-out; }

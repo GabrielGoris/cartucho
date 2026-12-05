@@ -10,7 +10,7 @@ import { clockStr, fmtPlay, plural } from '../lib/format';
 import { initAudio, sfx } from '../lib/sfx';
 import { MAKERS, MAKER_LABEL, otherConsoles, type StageConsole } from '../stage/consoles';
 import { Home, setCaption } from './Home';
-import { askGitHubInstall } from '../lib/dialogs';
+import { askChoice, askGitHubInstall } from '../lib/dialogs';
 import { MePart, RadarPart } from '../lazy';
 import { tt } from '@shared/i18n';
 
@@ -51,6 +51,20 @@ export function Select({ active, list, page, setPage, sel, setSel, onEnterConsol
   const go = (p: Page) => { sfx.play('ok'); setPage(p); };
   const move = (d: number) => { initAudio(); sfx.play('move'); setSel(prev => prev + d); };
   const openGame = (g: InstalledGame) => onEnterConsole(g.console, { game: g.id });
+  const addGame = async () => {
+    const r = await askChoice({
+      title: tt('Adicionar jogo'),
+      text: tt('De onde você quer adicionar?'),
+      ok: tt('Pasta do PC'),
+      alt: tt('GitHub'),
+      cancel: tt('Cancelar'),
+    });
+    if (r === 'ok') add.mutate();
+    else if (r === 'alt') {
+      const g = await askGitHubInstall();
+      if (g) onEnterConsole(g.console, { game: g.id });
+    }
+  };
 
   const makers = MAKERS.filter(m => list.some(x => x.maker === m));
   useKeys(k => {
@@ -81,7 +95,7 @@ export function Select({ active, list, page, setPage, sel, setSel, onEnterConsol
   useSpatialNav(root, {
     active: active && page === 'act' && !ov, initial: '[data-main]',
     onFocus: setCaption,
-    onKey: k => { if (k === 'LB') { sfx.play('ok'); onAll(); return true; } if (k === 'Tab' || k === 'RB' || k === 'Select') { go('stage'); return true; } if (k === 'Escape') return true; },
+    onKey: k => { if (k === 'LB') { sfx.play('ok'); onAll(); return true; } if (k === 'Tab' || k === 'RB' || k === 'Select' || k === 'Escape') { go('stage'); return true; } },
   });
 
   const c = list[sel]!, group = c.id === 'other' ? otherConsoles(s.hidden) : [c.id];
@@ -107,7 +121,7 @@ export function Select({ active, list, page, setPage, sel, setSel, onEnterConsol
         </div>
       </header>
 
-      {page === 'act' && <Home games={games.data?.filter(g => !g.missing)} summary={summary.data} onOpenGame={openGame} onPlay={g => { initAudio(); if (g.missing) return openGame(g); sfx.play('ok'); play.mutate({ id: g.id }); }} playError={play.error?.message ?? null} onStage={() => go('stage')} onAddGame={() => add.mutate()} onAddGitHub={() => void askGitHubInstall().then(g => { if (g) onEnterConsole(g.console, { game: g.id }); })} adding={add.isPending} starting={play.isPending ? play.variables?.id ?? null : null} />}
+      {page === 'act' && <Home games={games.data?.filter(g => !g.missing)} summary={summary.data} onOpenGame={openGame} onPlay={g => { initAudio(); if (g.missing) return openGame(g); sfx.play('ok'); play.mutate({ id: g.id }); }} playError={play.error?.message ?? null} onStage={() => go('stage')} onAddGame={() => void addGame()} adding={add.isPending} starting={play.isPending ? play.variables?.id ?? null : null} />}
 
       {page === 'stage' && (
         <div className="stage-ui">
@@ -137,7 +151,7 @@ export function Select({ active, list, page, setPage, sel, setSel, onEnterConsol
 
       {add.error && <div className="toasts"><div className="toast"><div className="toast-k">{tt('NÃO DEU PARA ADICIONAR')}</div><div className="toast-g">{add.error.message}</div></div></div>}
 
-      <Hints items={page === 'act' ? [['ok', tt('Abrir')], ['sel', tt('Consoles')], ['lb', tt('Todos os jogos')], ['menu', tt('Menu')]] : zone === 'top' ? [['lr', tt('Mover')], ['ok', tt('Abrir')], ['ud', tt('Voltar ao palco')]] : zone === 'grp' ? [['lr', tt('Fabricante')], ['ok', tt('Ligar')], ['ud', tt('Palco')]] : [['lr', tt('Console')], ['ok', tt('Ligar')], ['ud', tt('Menu e fabricantes')], ['menu', tt('Menu')]]} />
+      <Hints items={page === 'act' ? [['ok', tt('Abrir')], ['back', tt('Consoles')], ['lb', tt('Todos os jogos')], ['menu', tt('Menu')]] : zone === 'top' ? [['lr', tt('Mover')], ['ok', tt('Abrir')], ['ud', tt('Voltar ao palco')]] : zone === 'grp' ? [['lr', tt('Fabricante')], ['ok', tt('Ligar')], ['ud', tt('Palco')]] : [['lr', tt('Console')], ['ok', tt('Ligar')], ['ud', tt('Menu e fabricantes')], ['menu', tt('Menu')]]} />
       <div className="sel-tools">
         <button className="icon-btn" data-hf title={tt('Trocar botões mostrados (C)')} onClick={() => {
           const o = ['auto', 'kb', 'xbox', 'ps', 'nin'] as const; setSettings({ pad: o[(o.indexOf(s.pad) + 1) % o.length]! });

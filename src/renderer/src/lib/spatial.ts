@@ -16,12 +16,21 @@ interface Opts {
 
 export function useSpatialNav(root: RefObject<HTMLElement | null>, { active, initial, onKey, onFocus }: Opts) {
   const idx = useRef(-1);
+  const wasActive = useRef(false);
   const els = useCallback(() => root.current ? [...root.current.querySelectorAll<HTMLElement>('[data-hf]')].filter(e => e.offsetParent) : [], [root]);
 
   const paint = useCallback(() => {
     const L = els();
+    if (!active || !L.length) {
+      if (wasActive.current) {
+        root.current?.querySelectorAll('[data-on]').forEach(e => e.removeAttribute('data-on'));
+        onFocus?.(null);
+      }
+      wasActive.current = false;
+      return;
+    }
+    wasActive.current = true;
     root.current?.querySelectorAll('[data-on]').forEach(e => e.removeAttribute('data-on'));
-    if (!active || !L.length) { onFocus?.(null); return; }
     if (idx.current < 0 || idx.current >= L.length) {
       const i = initial ? L.findIndex(e => e.matches(initial)) : 0;
       idx.current = Math.max(0, i);
