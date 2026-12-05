@@ -1,6 +1,8 @@
-## Cartucho 1.7.0
+## Cartucho 1.7.1
 
-### Integração com o Horizon
+### Correções e melhorias
 
-- **Sincronização automática com o Horizon:** conecte sua conta pelo botão **Conectar Cartucho** no Horizon (abrindo direto no Cartucho com **"Deseja vincular ao Horizon?"**) ou colando o código em **Perfil e conta**.
-- Seus jogos da biblioteca, capas, plataformas e horas jogadas são enviados automaticamente para o Horizon ao abrir o app, ao instalar/remover jogos e ao fechar um jogo.
+- **Todos os jogos:** o filtro **Instalados** agora mostra apenas jogos realmente instalados, e a rolagem vertical da grade não corta mais a última fileira.
+- **Abertura dos consoles:** apertar **A / ✕** (ou **B / ○**) durante a animação de entrada agora pula a abertura em vez de abrir o primeiro jogo sem querer.
+- **Início e Consoles:** **B / ○** no Início leva direto para **Consoles**, o botão `+` unifica adicionar pela pasta do PC ou pelo GitHub (abrindo espaço para até 8 jogos na tela inicial) e a borda de foco no topo da tela de Consoles foi corrigida.
+- **Horizon:** corrigido o bug que abria múltiplos modais ao vincular a conta.
