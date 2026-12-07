@@ -5,17 +5,31 @@ import { CONSOLE_NAME, toConsoleId } from '../src/shared/consoles';
 import { type Asset, githubToken, guessAsset } from '../src/main/ports/github';
 import { artPlatform } from '../src/main/artwork/service';
 import { type IgdbGame, matchIgdb } from '../src/main/artwork/info';
+import { PLATFORM_NAMES, SWITCH_TITLES, badAssetName, consoleFromIgdb, hasGameSignal, inferConsole, outOfScope, riskReason, spamDescriptions, switchOnlyOnIgdb } from './catalogo-extra-filtros';
 
 const outFile = process.argv[2] || 'catalogo-extra.json';
+const cacheFile = process.env.CARTUCHO_EXTRA_CACHE || process.argv[3] || '';
 const CATALOG_URL = process.env.CARTUCHO_CATALOG_URL || 'https://recompendium.com/unricopie/catalogo.json';
 const UA = 'Cartucho/1.0 (https://github.com/GabrielGoris/cartucho)';
 
-const SEARCHES = [
-  { topic: 'recomp', pages: 4 },
-  { topic: 'static-recompilation', pages: 3 },
-  { topic: 'n64recomp', pages: 2 },
-  { topic: 'xenonrecomp', pages: 2 },
+const TOPICS: [string, number][] = [
+  ['recomp', 3], ['static-recompilation', 10], ['recompilation', 10], ['n64recomp', 1], ['xenonrecomp', 1], ['rexglue', 2], ['ps2recomp', 1], ['ps3recomp', 1],
+  ['psxrecomp', 1], ['snesrecomp', 1], ['nesrecomp', 1], ['pc-port', 6], ['native-port', 3], ['game-port', 7], ['decompilation', 10], ['source-port', 3],
 ];
+const TEXTS: [string, number][] = [
+  ['recomp in:name', 10], ['recompiled in:name,description', 5], ['"static recompilation"', 10], ['"native port"', 5], ['"pc port"', 5],
+  ['recompilação', 2], ['"recompilação estática"', 1], ['"port nativo"', 3], ['"port para pc"', 2], ['recompilación', 2], ['"recompilación estática"', 1], ['"puerto nativo"', 1],
+  ['重编译', 3], ['静态重编译', 1], ['原生移植', 3], ['PC移植', 2], ['重編譯', 1], ['ネイティブ移植', 1], ['リコンパイル', 1], ['逆コンパイル', 1],
+  ['рекомпиляция', 1], ['"нативный порт"', 1], ['"порт на PC"', 1], ['"recompilation statique"', 1], ['"portage natif"', 1], ['"statische Rekompilierung"', 1],
+  ['ricompilazione', 1], ['rekompilacja', 1], ['리컴파일', 1],
+];
+const FULL = new Set(['topic:recomp', 'topic:static-recompilation', 'topic:recompilation', 'topic:pc-port', 'topic:native-port', 'topic:game-port', 'topic:rexglue', 'recomp in:name', 'recompiled in:name,description', '"static recompilation"']);
+export const SEARCHES: { q: string; pages: number; full: boolean }[] = [
+  ...TOPICS.map(([t, pages]) => ({ q: `topic:${t}`, pages, full: FULL.has(`topic:${t}`) })),
+  ...TEXTS.map(([q, pages]) => ({ q, pages, full: FULL.has(q) })),
+];
+const OWNER_LIMIT = 250, OWNER_PAGES = 3;
+const FRESH_MS = 7 * 86400_000, KEEP_MS = 30 * 86400_000, FORGET_MS = 60 * 86400_000, CORE_RESERVE = 80;
 
 interface Ajuste { nombre?: string; consola?: string; estado?: string }
 interface Regras { ignorar?: string[]; ajustes?: Record<string, Ajuste> }
@@ -27,6 +41,8 @@ interface GhRepo {
   stargazers_count: number;
   fork: boolean;
   archived: boolean;
+  pushed_at?: string;
+  created_at?: string;
   owner?: { login?: string };
 }
 interface GhRelease {
@@ -52,9 +68,15 @@ const ghHeaders: Record<string, string> = {
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
+let coreLeft = Infinity;
+
 async function fetchJson<T>(url: string, headers: Record<string, string> = { 'User-Agent': UA }): Promise<T> {
   for (let tries = 1; ; tries++) {
     const r = await fetch(url, { headers, signal: AbortSignal.timeout(25_000) }).catch(e => e as Error);
+    if (!(r instanceof Error) && url.startsWith('https://api.github.com/') && !url.includes('/search/')) {
+      const left = Number(r.headers.get('x-ratelimit-remaining'));
+      if (Number.isFinite(left) && r.headers.has('x-ratelimit-remaining')) coreLeft = left;
+    }
     if (!(r instanceof Error) && r.ok) return r.json() as Promise<T>;
     const busy = r instanceof Error || r.status === 403 || r.status === 429 || r.status >= 500;
     if (!busy || tries >= 3) throw new Error(r instanceof Error ? r.message : `HTTP ${r.status} em ${url}`);
@@ -66,40 +88,7 @@ async function fetchJson<T>(url: string, headers: Record<string, string> = { 'Us
 const normRepo = (r: string | null | undefined) =>
   (r ?? '').trim().toLowerCase().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/+$/, '');
 
-function isNoiseRepo(repo: GhRepo): boolean {
-  const name = repo.name.toLowerCase();
-  const desc = (repo.description ?? '').toLowerCase();
-  const topics = new Set((repo.topics ?? []).map(t => t.toLowerCase()));
-  if (topics.has('recompiler') || topics.has('decompiler') || topics.has('emulator') || topics.has('sdk')) return true;
-  if (/\b(static recompiler|recompiler for|recompiler|decompiler|toolchain|compatibility layer|app store|launcher for|converts .* into native|turns a .* into a native|daily tracking|tradução|translation|language pack|pacote de idioma|xdelta|artwork|timers?|sdk)\b/.test(desc)) return true;
-  if (/\b(nintendo switch|for switch|switch \(homebrew\)|jailbroken ps5|ps5 homebrew)\b/.test(desc) || /-nx$/i.test(name)) return true;
-  if (/\b(on iphone|ipad|apple silicon macs|macos only|ios)\b/.test(desc) && !/\b(windows|linux|pc)\b/.test(desc)) return true;
-  return false;
-}
-
-export function inferConsole(repo: Pick<GhRepo, 'name' | 'description' | 'topics'>): string | null {
-  const text = `${repo.name} ${repo.description ?? ''} ${(repo.topics ?? []).join(' ')}`.toLowerCase();
-  const rules: [string, RegExp][] = [
-    ['n64', /\b(n64|nintendo\s*64|n64recomp)\b/],
-    ['x360', /\b(x360|xbox[\s-]*360|xenonrecomp|rexglue)\b/],
-    ['xbox', /\b(og\s*xbox|xbox(?!\s*360))\b/],
-    ['ps3', /\b(ps3|playstation\s*3|ps3recomp)\b/],
-    ['ps2', /\b(ps2|playstation\s*2|ps2recomp)\b/],
-    ['ps1', /\b(ps1|psx|playstation\s*1)\b/],
-    ['psp', /\b(psp|playstation\s*portable)\b/],
-    ['gc', /\b(gamecube|ngc)\b/],
-    ['wii', /\b(wii(?!\s*u))\b/],
-    ['snes', /\b(snes|super\s*nintendo|super\s*famicom)\b/],
-    ['nes', /\b(nes|famicom)\b/],
-    ['gb', /\b(gba|game\s*boy\s*advance|game\s*boy|gbc)\b/],
-    ['nds', /\b(nds|nintendo\s*ds)\b/],
-    ['megadrive', /\b(mega\s*drive|genesis)\b/],
-    ['switch', /\b(switch|nsw)\b/],
-    ['pc', /\b(dos|win32)\b/],
-  ];
-  for (const [id, re] of rules) if (re.test(text)) return id;
-  return null;
-}
+export { inferConsole };
 
 const TWITCH_ID = process.env.TWITCH_CLIENT_ID ?? '', TWITCH_SECRET = process.env.TWITCH_CLIENT_SECRET ?? '';
 const IGDB = process.env.IGDB_API || 'https://api.igdb.com/v4', TWITCH_TOKEN = process.env.TWITCH_TOKEN_URL || 'https://id.twitch.tv/oauth2/token';
@@ -200,8 +189,123 @@ export function extractTitleFromDesc(desc: string | null | undefined): string | 
 }
 
 function hasPcBinary(assets: Asset[]): boolean {
+  if (assets.some(a => badAssetName(a.name))) return false;
   const filtered = assets.filter(a => !/(android|nopc|ios|iphone|ipad|shaders?|pgo-profile|host-deps)/i.test(a.name));
   return !!(guessAsset(filtered, 'win32') || guessAsset(filtered, 'linux'));
+}
+
+interface Entrada {
+  entry: string; nombre: string; repo: string; consola: string; consola_nombre: string; desarrollador: string | null; estado: string;
+  desc?: { en: string }; version: string; fecha: string | null; estrellas: number; arte?: { portada: string };
+}
+interface CacheItem { pushed: string; at: number; seen: number; entry: Entrada | null; motivo?: string }
+
+function readCache(): Record<string, CacheItem> {
+  if (!cacheFile) return {};
+  try { return JSON.parse(readFileSync(cacheFile, 'utf8')) as Record<string, CacheItem>; } catch { return {}; }
+}
+
+const isoDay = (t: number) => new Date(t).toISOString().slice(0, 10);
+const DAY = 86400_000;
+
+async function searchPage(q: string, page: number): Promise<{ total: number; items: GhRepo[] } | null> {
+  const query = encodeURIComponent(`${q} archived:false fork:false`);
+  try {
+    const data = await fetchJson<{ total_count?: number; items?: GhRepo[] }>(`https://api.github.com/search/repositories?q=${query}&sort=updated&order=desc&per_page=100&page=${page}`, ghHeaders);
+    return { total: data.total_count ?? 0, items: data.items ?? [] };
+  } catch (e) { console.log(`Busca "${q}" p${page} falhou: ${(e as Error).message}`); return null; }
+  finally { await sleep(token ? 2200 : 6500); }
+}
+
+async function searchPages(q: string, pages: number, found: Map<string, GhRepo>, first?: { total: number; items: GhRepo[] }) {
+  for (let page = 1; page <= pages; page++) {
+    const data = page === 1 && first ? first : await searchPage(q, page);
+    if (!data) return;
+    for (const item of data.items) found.set(item.full_name.toLowerCase(), item);
+    if (data.items.length < 100) return;
+  }
+}
+
+async function searchAll(q: string, pages: number, full: boolean, found: Map<string, GhRepo>) {
+  const first = await searchPage(q, 1);
+  if (!first) return;
+  if (!full || first.total <= 1000) return searchPages(q, full ? 10 : pages, found, first);
+  const ranges: [number, number][] = [[Date.parse('2008-01-01'), Date.now()]];
+  while (ranges.length) {
+    const [a, b] = ranges.pop()!;
+    const sliced = `${q} created:${isoDay(a)}..${isoDay(b)}`;
+    const head = await searchPage(sliced, 1);
+    if (!head) continue;
+    if (head.total > 1000 && b - a > DAY) {
+      const mid = a + Math.floor((b - a) / 2 / DAY) * DAY;
+      ranges.push([a, mid], [mid + DAY, b]);
+      continue;
+    }
+    await searchPages(sliced, 10, found, head);
+  }
+}
+
+async function search(): Promise<GhRepo[]> {
+  const found = new Map<string, GhRepo>();
+  for (const { q, pages, full } of SEARCHES) await searchAll(q, pages, full, found);
+  return [...found.values()];
+}
+
+async function searchOwners(owners: string[], known: Set<string>): Promise<GhRepo[]> {
+  const found = new Map<string, GhRepo>();
+  for (const o of owners.slice(0, OWNER_LIMIT)) await searchPages(`user:${o}`, OWNER_PAGES, found);
+  return [...found.values()].filter(r => !known.has(r.full_name.toLowerCase()));
+}
+
+async function check(repo: GhRepo, key: string): Promise<{ entry: Entrada | null; motivo?: string }> {
+  const aj = ajustes.get(key);
+  let consola = aj?.consola ?? inferConsole(repo);
+  if (!consola && !igdbTok) return { entry: null, motivo: 'sem console' };
+  const rels = await fetchJson<GhRelease[]>(`https://api.github.com/repos/${repo.full_name}/releases?per_page=5`, ghHeaders);
+  const rel = rels.find(r => !r.draft && hasPcBinary(r.assets ?? []));
+  if (!rel) return { entry: null, motivo: 'sem versão para pc' };
+
+  const wip = rel.prerelease || /^v?0\.0\./.test(rel.tag_name) || /\b(wip|alpha|experimental)\b/i.test(repo.description ?? '');
+  const fromDesc = extractTitleFromDesc(repo.description);
+  const fallbackTitle = cleanTitle(repo.name);
+  let nombre = aj?.nombre ?? fromDesc ?? fallbackTitle;
+  let portada: string | undefined;
+  let readme: string | null | undefined;
+  if (!aj?.nombre && !fromDesc) readme = await readmeTitle(repo.full_name);
+  if (igdbTok) {
+    const plat = consola ? artPlatform(toConsoleId(consola), CONSOLE_NAME[toConsoleId(consola)] ?? PLATFORM_NAMES[consola] ?? consola) : null;
+    let matched = (await resolveIgdbGame(readme ?? nombre, plat))
+      ?? (!aj?.nombre && fromDesc && fromDesc !== fallbackTitle ? await resolveIgdbGame(fallbackTitle, plat) : null);
+    if (!aj?.nombre && !matched?.name) {
+      readme ??= await readmeTitle(repo.full_name);
+      if (readme && readme !== nombre && readme !== fallbackTitle) matched = await resolveIgdbGame(readme, plat);
+    }
+    if (!aj && switchOnlyOnIgdb(matched?.platforms)) return { entry: null, motivo: 'switch' };
+    consola ??= consoleFromIgdb(matched?.platforms, `${repo.name} ${repo.description ?? ''}`);
+    if (!aj?.nombre && matched?.name) nombre = matched.name;
+    else if (!aj?.nombre && !fromDesc && !readme) return { entry: null, motivo: 'sem título' };
+    else if (!aj?.nombre && readme && !fromDesc) nombre = readme;
+    if (matched?.cover?.image_id) portada = `https://images.igdb.com/igdb/image/upload/t_cover_big/${matched.cover.image_id}.jpg`;
+  } else if (!aj?.nombre && readme && !fromDesc) nombre = readme;
+  if (!consola) return { entry: null, motivo: 'sem console' };
+  if (!aj && SWITCH_TITLES.test(nombre)) return { entry: null, motivo: 'switch' };
+  const cid = toConsoleId(consola);
+  return {
+    entry: {
+      entry: `gh:${key}`,
+      nombre,
+      repo: repo.full_name,
+      consola: cid,
+      consola_nombre: cid === 'other' ? PLATFORM_NAMES[consola] ?? consola : CONSOLE_NAME[cid] ?? consola,
+      desarrollador: repo.owner?.login ?? null,
+      estado: aj?.estado ?? (wip ? 'experimental' : 'playable'),
+      ...(repo.description ? { desc: { en: repo.description } } : {}),
+      version: rel.tag_name,
+      fecha: rel.published_at?.slice(0, 10) ?? null,
+      estrellas: repo.stargazers_count,
+      ...(portada ? { arte: { portada } } : {}),
+    },
+  };
 }
 
 async function main() {
@@ -211,78 +315,76 @@ async function main() {
   const existing = new Set((cat.entradas ?? []).map(e => normRepo(e.repo)).filter(Boolean));
   console.log(`Recompendium: ${existing.size} repos`);
 
-  const candidates = new Map<string, GhRepo>();
-  for (const { topic, pages } of SEARCHES) {
-    for (let page = 1; page <= pages; page++) {
-      const q = encodeURIComponent(`topic:${topic} archived:false fork:false`);
-      const data = await fetchJson<{ items?: GhRepo[] }>(
-        `https://api.github.com/search/repositories?q=${q}&sort=updated&order=desc&per_page=100&page=${page}`,
-        ghHeaders,
-      );
-      const items = data.items ?? [];
-      for (const item of items) {
-        const key = item.full_name.toLowerCase();
-        if (item.fork || item.archived || existing.has(key) || ignorar.has(key)) continue;
-        if (!candidates.has(key)) candidates.set(key, item);
+  const now = Date.now();
+  const cache = readCache();
+  const found = await search();
+  const spam = spamDescriptions(found);
+  console.log(`Busca: ${found.length} repositórios, ${spam.size} descrições repetidas por várias contas`);
+
+  const motivos = new Map<string, number>();
+  const skip = (m: string) => motivos.set(m, (motivos.get(m) ?? 0) + 1);
+  const entradas = new Map<string, Entrada>();
+  let checked = 0, deferred = 0;
+
+  const pick = (repos: GhRepo[]) => repos
+    .filter(r => {
+      const key = r.full_name.toLowerCase();
+      if (r.fork || r.archived || existing.has(key) || ignorar.has(key)) return false;
+      if (ajustes.has(key)) return true;
+      if (!hasGameSignal(r)) { skip('sem sinal de recomp/port'); return false; }
+      if (spam.has((r.description ?? '').trim().toLowerCase())) { skip('descrição em massa'); return false; }
+      const risk = riskReason(r, now); if (risk) { skip(risk); return false; }
+      const out = outOfScope(r); if (out) { skip(out); return false; }
+      return true;
+    })
+    .sort((a, b) => b.stargazers_count - a.stargazers_count);
+
+  const run = async (candidates: GhRepo[]) => {
+    for (const repo of candidates) {
+      const key = repo.full_name.toLowerCase();
+      const old = cache[key];
+      if (old && old.pushed === (repo.pushed_at ?? '') && now - old.at < FRESH_MS && !ajustes.has(key)) {
+        old.seen = now;
+        if (old.entry) entradas.set(key, { ...old.entry, estrellas: repo.stargazers_count });
+        continue;
       }
-      if (items.length < 100) break;
-      await sleep(800);
-    }
-  }
-  console.log(`Candidatos únicos fora do Recompendium: ${candidates.size}`);
-
-  const entradas = [];
-  for (const [key, repo] of candidates) {
-    const aj = ajustes.get(key);
-    if (!aj && isNoiseRepo(repo)) continue;
-    const consola = aj?.consola ?? inferConsole(repo);
-    if (!consola) continue;
-
-    let rels: GhRelease[];
-    try {
-      rels = await fetchJson<GhRelease[]>(`https://api.github.com/repos/${repo.full_name}/releases?per_page=5`, ghHeaders);
-    } catch { continue; }
-
-    const rel = rels.find(r => !r.draft && hasPcBinary(r.assets ?? []));
-    if (!rel) continue;
-
-    const cid = toConsoleId(consola);
-    const wip = rel.prerelease || /^v?0\.0\./.test(rel.tag_name) || /\b(wip|alpha|experimental)\b/i.test(repo.description ?? '');
-    const fromDesc = extractTitleFromDesc(repo.description);
-    const fallbackTitle = cleanTitle(repo.name);
-    let nombre = aj?.nombre ?? fromDesc ?? fallbackTitle;
-    let portada: string | undefined;
-    if (igdbTok) {
-      const plat = artPlatform(cid, CONSOLE_NAME[cid] ?? consola);
-      let matched = (await resolveIgdbGame(nombre, plat))
-        ?? (!aj?.nombre && fromDesc && fromDesc !== fallbackTitle ? await resolveIgdbGame(fallbackTitle, plat) : null);
-      if (!aj?.nombre && !matched?.name) {
-        const fromReadme = await readmeTitle(repo.full_name);
-        if (fromReadme && fromReadme !== nombre && fromReadme !== fallbackTitle) matched = await resolveIgdbGame(fromReadme, plat);
+      if (coreLeft < CORE_RESERVE) {
+        deferred++;
+        if (old?.entry) { old.seen = now; entradas.set(key, old.entry); }
+        continue;
       }
-      if (!aj?.nombre && !matched?.name) continue;
-      if (!aj?.nombre && matched?.name) nombre = matched.name;
-      if (matched?.cover?.image_id) portada = `https://images.igdb.com/igdb/image/upload/t_cover_big/${matched.cover.image_id}.jpg`;
+      try {
+        const r = await check(repo, key);
+        checked++;
+        cache[key] = { pushed: repo.pushed_at ?? '', at: now, seen: now, entry: r.entry, ...(r.motivo ? { motivo: r.motivo } : {}) };
+        if (r.entry) entradas.set(key, r.entry); else skip(r.motivo ?? 'outro');
+      } catch (e) { console.log(`${repo.full_name}: ${(e as Error).message}`); }
     }
-    entradas.push({
-      entry: `gh:${key}`,
-      nombre,
-      repo: repo.full_name,
-      consola: cid,
-      consola_nombre: CONSOLE_NAME[cid] ?? consola,
-      desarrollador: repo.owner?.login ?? null,
-      estado: aj?.estado ?? (wip ? 'experimental' : 'playable'),
-      desc: repo.description ? { en: repo.description } : undefined,
-      version: rel.tag_name,
-      fecha: rel.published_at?.slice(0, 10) ?? null,
-      estrellas: repo.stargazers_count,
-      ...(portada ? { arte: { portada } } : {}),
-    });
-  }
+  };
 
-  entradas.sort((a, b) => b.estrellas - a.estrellas || a.nombre.localeCompare(b.nombre));
-  writeFileSync(outFile, JSON.stringify({ formato: 1, generado: new Date().toISOString(), entradas }, null, 2), 'utf8');
-  console.log(`Catálogo extra: ${entradas.length} entradas salvas em ${outFile}`);
+  const first = pick(found);
+  console.log(`Candidatos: ${first.length}`);
+  await run(first);
+
+  const owners = [...new Set([...entradas.keys(), ...Object.entries(cache).filter(([, v]) => v.entry).map(([k]) => k)].map(k => k.split('/')[0]!))];
+  const more = await searchOwners(owners, new Set(found.map(r => r.full_name.toLowerCase())));
+  for (const r of spamDescriptions([...found, ...more])) spam.add(r);
+  const second = pick(more);
+  console.log(`Contas que já publicam recomps: ${owners.length}, repositórios novos delas: ${more.length}, candidatos: ${second.length}`);
+  await run(second);
+
+  for (const [key, item] of Object.entries(cache)) {
+    if (!item.entry || entradas.has(key) || existing.has(key) || ignorar.has(key)) continue;
+    if (now - item.seen < KEEP_MS) entradas.set(key, item.entry);
+  }
+  for (const [key, item] of Object.entries(cache)) if (now - item.seen > FORGET_MS || existing.has(key)) delete cache[key];
+
+  const list = [...entradas.values()].sort((a, b) => b.estrellas - a.estrellas || a.nombre.localeCompare(b.nombre));
+  writeFileSync(outFile, JSON.stringify({ formato: 1, generado: new Date().toISOString(), entradas: list }, null, 2), 'utf8');
+  if (cacheFile) writeFileSync(cacheFile, JSON.stringify(cache), 'utf8');
+  console.log(`Conferidos agora: ${checked}, deixados para a próxima: ${deferred}`);
+  console.log(`Descartados: ${[...motivos].sort((a, b) => b[1] - a[1]).map(([m, n]) => `${m} ${n}`).join(', ')}`);
+  console.log(`Catálogo extra: ${list.length} entradas salvas em ${outFile}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
