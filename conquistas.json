@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "gerado": "2026-11-30T19:44:56.173Z",
+ "gerado": "2026-12-07T20:13:20.971Z",
  "jogos": [
   {
    "repos": [
@@ -56,6 +56,7 @@
    ],
    "procurar": [
     "achievement-counts.json",
+    "achievements.json",
     "earned.tsv"
    ]
   },
@@ -85,7 +86,7 @@
   },
   {
    "repos": [
-    "Fable2Recomp/Fable2Recomp"
+    "Fable2Recomp/Fable-Return-to-Albion"
    ],
    "procurar": [
     "achievements.toml"
@@ -130,6 +131,14 @@
   {
    "repos": [
     "giacomozama/live-and-recompiled"
+   ],
+   "procurar": [
+    "achievements.txt"
+   ]
+  },
+  {
+   "repos": [
+    "gminustwo/primerecomp"
    ],
    "procurar": [
     "achievements.txt"
@@ -226,6 +235,15 @@
    ],
    "procurar": [
     "achievements.toml"
+   ]
+  },
+  {
+   "repos": [
+    "Nico-D-eu/RE-Amped2"
+   ],
+   "procurar": [
+    "rcheevos-license.txt",
+    "recompachievements-license.txt"
    ]
   },
   {
@@ -328,8 +346,7 @@
     "TekRantGaming/earthworm-jim-hd-recompiled"
    ],
    "procurar": [
-    "achievements.toml",
-    "port_achievements.txt"
+    "achievements.toml"
    ]
   },
   {
@@ -343,29 +360,10 @@
   },
   {
    "repos": [
-    "TekRantGaming/outpost-kaloki-x-recompiled"
-   ],
-   "procurar": [
-    "achievements.toml",
-    "port_achievements.txt"
-   ]
-  },
-  {
-   "repos": [
     "TekRantGaming/south-park-tenormans-revenge-recompiled"
    ],
    "procurar": [
-    "achievements.toml",
-    "port_achievements.txt"
-   ]
-  },
-  {
-   "repos": [
-    "TekRantGaming/south-park-tower-defense-recompiled"
-   ],
-   "procurar": [
-    "achievements.toml",
-    "port_achievements.txt"
+    "achievements.toml"
    ]
   },
   {
