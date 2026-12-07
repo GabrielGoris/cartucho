@@ -1069,4 +1069,6 @@ export const EN: Record<string, string> = {
   "Capa original de volta.": "Original cover restored.",
   "Trocar a capa": "Change cover",
   "Voltar para a capa original": "Restore original cover",
+  "Adicionar à biblioteca": "Add to library",
+  "{0} está na biblioteca, sem instalar": "{0} is in your library, not installed",
 };

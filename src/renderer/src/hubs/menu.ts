@@ -30,6 +30,7 @@ export function useGameMenu({ show, onInfo, onAch, onRemoved }: { show: (t: stri
       if (!inst.running) L.push({ k: 'uninstall', l: tt('Desinstalar') }, { k: 'remove', l: tt('Remover da biblioteca') });
     } else {
       if (x.repo && !self) L.push({ k: 'install', l: tt('Instalar') });
+      if (x.catalog) L.push(x.wanted ? { k: 'want', l: tt('Tirar da biblioteca') } : { k: 'want', l: tt('Adicionar à biblioteca') });
       L.push({ k: 'add', l: self ? tt('Já instalei: adicionar pasta') : tt('Escolher pasta') });
     }
     if (x.repo) L.push({ k: 'gh', l: tt('Ver no GitHub') });
@@ -49,6 +50,7 @@ export function useGameMenu({ show, onInfo, onAch, onRemoved }: { show: (t: stri
       return;
     }
     sfx.play('ok');
+    if (k === 'want') { act.want(x, !x.wanted); return show(x.wanted ? tt('{0} saiu da biblioteca', { 0: x.title }) : tt('{0} está na biblioteca, sem instalar', { 0: x.title })); }
     if (k === 'add') { act.addFolder(x); return show(tt('Escolha a pasta do jogo')); }
     if (k === 'reinstall') { act.reinstall(x); return show(tt('Baixando {0} de novo…', { 0: x.repo })); }
     if (k === 'relink') { act.relink(x); return show(tt('Escolha onde o jogo está agora')); }

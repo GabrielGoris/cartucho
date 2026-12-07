@@ -154,7 +154,7 @@ export function PS3Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
     if (i >= 0) { shown.current = true; set(x => ({ ...x, ii: x.ii.map((v, j) => (j === 0 ? i : v)) })); openGame(lib[i]!); }
     else if (all.has(game0)) { shown.current = true; openGame(all.get(game0)!); }
   }, [game0, lib.length, all.size]);
-  const byPlay = useMemo(() => [...lib].sort((a, b) => (b.installed?.playMs ?? 0) - (a.installed?.playMs ?? 0)), [lib]);
+  const byPlay = useMemo(() => lib.filter(g => g.installed).sort((a, b) => (b.installed?.playMs ?? 0) - (a.installed?.playMs ?? 0)), [lib]);
   const feedGame = (f: RadarEvent) => data.catalog.find(y => y.catalog?.id === f.gameId) ?? null;
   const found = useMemo(() => query.trim() ? [...data.catalog, ...data.lib.filter(x => !x.catalog)].filter(x => matchesQuery(query, x.title, x.platformName, x.catalog?.developer)) : data.catalog, [data.catalog, data.lib, query]);
 
@@ -204,7 +204,6 @@ export function PS3Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
   const items = itemsOf(cat);
   const sel = Math.min(st.ii[st.ci] ?? 0, items.length - 1);
   const it = items[sel]!;
-  // Jogos: um vão com um traço separa os jogados recentemente da coleção na fita.
   const split = cat === 'games' && data.recent < items.length ? data.recent : 0;
   const placeAt = (i: number): [number, number, number] => {
     const d = i - sel, [px, py, sc] = place(d);
@@ -224,7 +223,7 @@ export function PS3Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
 
   const ach = useQuery(trpc.achievements.forGame.queryOptions({ id: g?.installed?.id ?? '' }, { enabled: cat === 'ach' && !!g?.installed?.adapter }));
   const achList = ach.data ? [...ach.data.list].sort((a, b) => (b.unlockedAt ?? -1) - (a.unlockedAt ?? -1)) : [];
-  const statQ = useQueries({ queries: (cat === 'time' || cat === 'games' ? lib : []).map(x => trpc.play.stats.queryOptions({ id: x.installed!.id })) });
+  const statQ = useQueries({ queries: (cat === 'time' || cat === 'games' ? lib : []).map(x => ({ ...trpc.play.stats.queryOptions({ id: x.installed?.id ?? '' }), enabled: !!x.installed })) });
   const stats = new Map(lib.map((x, i) => [x.key, statQ[i]?.data] as const));
 
   const game = st.game ? all.get(st.game) ?? null : null;
@@ -247,6 +246,7 @@ export function PS3Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
       if (!inst.running) L.push({ k: 'uninstall', l: tt('Desinstalar'), ic: 'trash' }, { k: 'remove', l: tt('Remover da biblioteca'), ic: 'stop' });
     } else {
       if (x.repo && !self) L.push({ k: 'install', l: tt('Instalar'), ic: 'dl' });
+      if (x.catalog) L.push(x.wanted ? { k: 'want', l: tt('Tirar da biblioteca'), ic: 'stop' } : { k: 'want', l: tt('Adicionar à biblioteca'), ic: 'plus' });
       L.push({ k: 'add', l: self ? tt('Já instalei: adicionar pasta') : tt('Escolher pasta'), ic: 'folder' });
     }
     if (x.repo) L.push({ k: 'gh', l: tt('Ver no GitHub'), ic: 'link' });
@@ -277,6 +277,7 @@ export function PS3Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
       return;
     }
     sfx.play('ok');
+    if (k === 'want') { act.want(x, !x.wanted); return show(x.wanted ? tt('{0} saiu da biblioteca', { 0: x.title }) : tt('{0} está na biblioteca, sem instalar', { 0: x.title })); }
     if (k === 'add') { act.addFolder(x); return show(tt('Escolha a pasta onde o jogo está instalado')); }
     if (k === 'reinstall') { act.reinstall(x); return show(tt('Baixando {0} de novo… o tempo de jogo continua', { 0: x.repo })); }
     if (k === 'relink') { act.relink(x); return show(tt('Escolha onde o jogo está agora')); }
@@ -394,7 +395,7 @@ export function PS3Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
                 const d = i - sel, [px, py, sc] = placeAt(i), on = d === 0;
                 const off = cat === 'games' && x.g && !x.g.installed;
                 return (
-                  <button key={x.key} className={`p3-it ${on ? 'on' : ''} ${x.g?.installed?.missing ? 'missing' : ''}`} aria-label={x.t}
+                  <button key={x.key} className={`p3-it ${on ? 'on' : ''} ${x.g?.installed?.missing || x.g?.wanted ? 'missing' : ''}`} aria-label={x.t}
                     style={{ transform: `translate(${px}px, ${py}px) scale(${sc})`, opacity: d < -2 || d > 4 ? 0 : d < 0 ? 0.4 : on ? 1 : 0.8 }}
                     onClick={e => {
                       const sel1 = () => { if (!on) { sfx.play('move'); up({ opt: false, list: false, ii: st.ii.map((v, j) => (j === st.ci ? i : v)) }); } };

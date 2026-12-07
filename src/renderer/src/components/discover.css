@@ -137,7 +137,10 @@
 .gv-acts button.on { box-shadow: var(--d-focus); transform: scale(1.05); }
 .gv-aw { position: relative; display: flex; }
 .gv-caret { font-style: normal; font-size: 18px; opacity: .7; transition: transform .15s; }
-.gv-acts button.more.open .gv-caret { transform: rotate(180deg); }
+.gv-acts button.more.open .gv-caret, .gv-acts button.pri.open .gv-caret { transform: rotate(180deg); }
+.gv-acts button.pri.hold { position: relative; padding-right: 64px; }
+.gv-acts button.pri.hold .gv-caret { position: absolute; right: 20px; top: 50%; margin-top: -14px; font-size: 28px; line-height: 28px; opacity: .85; }
+.gv-acts button.pri.hold.open .gv-caret { transform: rotate(180deg); }
 .gv-menu { position: absolute; top: calc(100% + 10px); left: 0; z-index: 8; display: flex; flex-direction: column; gap: 4px; min-width: 340px; padding: 8px; border-radius: 14px; background: var(--d-panel); border: 2px solid var(--d-line); box-shadow: 0 14px 36px rgba(0,0,0,.4); }
 .dsc.gv .gv-acts .gv-aw .gv-menu button { height: 58px; padding: 0 20px; border: 0; border-radius: 10px; background: transparent; font-size: 22px; justify-content: flex-start; white-space: nowrap; transform: none; box-shadow: none; }
 .dsc.gv .gv-acts .gv-aw .gv-menu button.on { background: var(--d-acc); color: var(--d-on-acc); }

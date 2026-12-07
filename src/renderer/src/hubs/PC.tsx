@@ -77,14 +77,13 @@ export function PCHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?: 
     else if (all.has(game0)) { shown.current = true; openGame(all.get(game0)!); }
   }, [game0, lib.length, all.size]);
   const sec = SIDE[st.si]![0];
-  const byPlay = useMemo(() => [...lib].sort((a, b) => (b.installed?.playMs ?? 0) - (a.installed?.playMs ?? 0)), [lib]);
+  const byPlay = useMemo(() => lib.filter(g => g.installed).sort((a, b) => (b.installed?.playMs ?? 0) - (a.installed?.playMs ?? 0)), [lib]);
   const q = query.trim();
   const grid = useMemo(() => {
     const base = sec === 'lib' ? lib : sec === 'cat' ? [...data.catalog, ...(q ? data.lib.filter(x => !x.catalog) : [])] : [];
     return q ? base.filter(x => matchesQuery(query, x.title, x.platformName, x.catalog?.developer)) : base;
   }, [sec, lib, data.catalog, data.lib, query]);
   const cur = grid[st.fi] ?? null;
-  // Jogados recentemente numa parte separada no alto da biblioteca (some durante a busca).
   const split = sec === 'lib' && !q ? data.recent : 0;
   const rows: Row[] = sec === 'news' ? data.feed.map(f => ({ key: String(f.id), f, g: data.catalog.find(y => y.catalog?.id === f.gameId), t: f.title, s: `${FEED[f.kind]}${f.detail && !(self && f.kind === 'new') ? ` · ${f.detail}` : ''}`, v: ago(f.at) }))
     : sec === 'ach' ? lib.map(g => ({ key: g.key, g, t: g.title, v: g.installed?.achievements?.total ? `${g.installed.achievements.unlocked}/${g.installed.achievements.total}` : '—' }))
@@ -122,6 +121,7 @@ export function PCHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?: 
       if (!inst.running) L.push({ k: 'uninstall', l: tt('Desinstalar'), ic: 'trash' }, { k: 'remove', l: tt('Remover da biblioteca'), ic: 'stop' });
     } else {
       if (x.repo && !self) L.push({ k: 'install', l: tt('Instalar'), ic: 'dl' });
+      if (x.catalog) L.push(x.wanted ? { k: 'want', l: tt('Tirar da biblioteca'), ic: 'stop' } : { k: 'want', l: tt('Adicionar à biblioteca'), ic: 'plus' });
       L.push({ k: 'add', l: self ? tt('Já instalei: adicionar pasta') : tt('Escolher pasta'), ic: 'folder' });
     }
     if (x.repo) L.push({ k: 'gh', l: tt('Ver no GitHub'), ic: 'link' });
@@ -146,6 +146,7 @@ export function PCHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?: 
       return;
     }
     sfx.play('ok');
+    if (k === 'want') { act.want(x, !x.wanted); return show(x.wanted ? tt('{0} saiu da biblioteca', { 0: x.title }) : tt('{0} está na biblioteca, sem instalar', { 0: x.title })); }
     if (k === 'add') { act.addFolder(x); return show(tt('Escolha a pasta onde o jogo está instalado')); }
     if (k === 'reinstall') { act.reinstall(x); return show(tt('Baixando {0} de novo… o tempo de jogo continua', { 0: x.repo })); }
     if (k === 'relink') { act.relink(x); return show(tt('Escolha onde o jogo está agora')); }
@@ -265,7 +266,7 @@ export function PCHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?: 
                         onClick={e => tileClick(e, x, { select: () => { if (st.zone !== 'main' || st.fi !== j) { sfx.play('move'); up({ zone: 'main', fi: j }); } }, page: () => { sfx.play('ok'); openGame(x); }, play: () => run('play', x) })}>
                         <span className="cv-w"><Art g={x} v="cover" />{x.isNew && <span className="pc-tag new">{tt('NOVO')}</span>}{x.installed?.running && <span className="run"><Ic n="play" /></span>}</span>
                         <span className="t">{x.title}</span>
-                        <span className="s">{x.installed ? (x.installed.missing ? (x.installed.uninstalled ? tt('não instalado') : tt('pasta não encontrada')) : j < split && x.installed.lastPlayed && !x.installed.running ? ago(x.installed.lastPlayed) : fmtPlay(x.installed.playMs) || tt('não jogado')) : x.status ? STATUS_LABEL[x.status] : ''}</span>
+                        <span className="s">{x.installed ? (x.installed.missing ? (x.installed.uninstalled ? tt('não instalado') : tt('pasta não encontrada')) : j < split && x.installed.lastPlayed && !x.installed.running ? ago(x.installed.lastPlayed) : fmtPlay(x.installed.playMs) || tt('não jogado')) : x.wanted ? tt('não instalado') : x.status ? STATUS_LABEL[x.status] : ''}</span>
                       </button>
                     ); })}</div>
                     </Fragment>

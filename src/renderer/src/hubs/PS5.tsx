@@ -97,6 +97,7 @@ export function PS5Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
       if (!inst.running) L.push({ k: 'uninstall', l: tt('Desinstalar'), ic: 'trash' }, { k: 'remove', l: tt('Remover da biblioteca'), ic: 'stop' });
     } else {
       if (x.repo && !self) L.push({ k: 'install', l: tt('Instalar'), ic: 'dl' });
+      if (x.catalog) L.push(x.wanted ? { k: 'want', l: tt('Tirar da biblioteca'), ic: 'stop' } : { k: 'want', l: tt('Adicionar à biblioteca'), ic: 'plus' });
       L.push({ k: 'add', l: self ? tt('Já instalei: adicionar pasta') : tt('Escolher pasta'), ic: 'folder' });
     }
     if (x.repo) L.push({ k: 'gh', l: tt('Ver no GitHub'), ic: 'link' });
@@ -117,6 +118,7 @@ export function PS5Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
       return;
     }
     sfx.play('ok');
+    if (k === 'want') { act.want(x, !x.wanted); return show(x.wanted ? tt('{0} saiu da biblioteca', { 0: x.title }) : tt('{0} está na biblioteca, sem instalar', { 0: x.title })); }
     if (k === 'add') { act.addFolder(x); return show(tt('Escolha a pasta onde o jogo está instalado')); }
     if (k === 'reinstall') { act.reinstall(x); return show(tt('Baixando {0} de novo… o tempo de jogo continua', { 0: x.repo })); }
     if (k === 'relink') { act.relink(x); return show(tt('Escolha onde o jogo está agora')); }
@@ -318,7 +320,6 @@ function PortsDir() {
   return <>{q.data ?? '…'}</>;
 }
 
-/** Espaço entre os jogados recentemente e a coleção na fileira. */
 const SEC_GAP = 44;
 
 function Home({ c, g, row, split, st, self, clock, feedCount, catCount, primary, feed, onTile, onTop, onAct, onCard, hints, menu }: {
@@ -346,7 +347,7 @@ function Home({ c, g, row, split, st, self, clock, feedCount, catCount, primary,
       </div>
       <div className="p5-row" onWheel={wheelNav('h')} style={{ transform: `translateX(-${Math.max(0, i - 2) * 126 + (split && Math.max(0, i - 2) >= split ? SEC_GAP : 0)}px)` }}>
         {row.map((x, k) => (
-          <button key={x.key} className={`p5-t ${k === i ? 'on' : ''} ${x.installed?.missing ? 'missing' : ''} ${split && k === split ? 'sec' : ''}`} aria-label={x.title} onClick={e => onTile(k, e)}>
+          <button key={x.key} className={`p5-t ${k === i ? 'on' : ''} ${x.installed?.missing || x.wanted ? 'missing' : ''} ${split && k === split ? 'sec' : ''}`} aria-label={x.title} onClick={e => onTile(k, e)}>
             {split > 0 && (k === 0 || k === split) && <span className="p5-sec">{k ? tt('Coleção') : tt('Jogados recentemente')}</span>}
             <Art g={x} v="square" />
             {x.installed?.running && <span className="run"><Ic n="play" /></span>}
@@ -362,7 +363,7 @@ function Home({ c, g, row, split, st, self, clock, feedCount, catCount, primary,
           <h1>{g.title}</h1>
           <p>
             {g.status ? `${STATUS_LABEL[g.status]} · ` : ''}
-            {g.installed?.missing ? (g.installed?.uninstalled ? tt('não instalado') : tt('pasta do jogo não encontrada')) : g.installed?.running ? tt('jogando agora') : g.installed?.playMs ? tt('{0} jogadas{1}', { 0: fmtPlay(g.installed.playMs), 1: g.installed.lastPlayed ? tt(' · última vez {0}', { 0: ago(g.installed.lastPlayed) }) : '' }) : tt('ainda não jogado')}
+            {g.wanted ? tt('não instalado') : g.installed?.missing ? (g.installed?.uninstalled ? tt('não instalado') : tt('pasta do jogo não encontrada')) : g.installed?.running ? tt('jogando agora') : g.installed?.playMs ? tt('{0} jogadas{1}', { 0: fmtPlay(g.installed.playMs), 1: g.installed.lastPlayed ? tt(' · última vez {0}', { 0: ago(g.installed.lastPlayed) }) : '' }) : tt('ainda não jogado')}
           </p>
           {p && <p className="prog">{p.error ?? `${p.stage}${p.pct > 0 && p.pct < 1 ? ` · ${Math.round(p.pct * 100)}%` : ''}`}</p>}
           <div className="p5-acts">

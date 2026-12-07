@@ -92,14 +92,12 @@ export function X360Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?
     if (i >= 0) { shown.current = true; up({ tab: 1, zone: 'tiles', fi: i }); openGame(lib[i]!); }
     else if (all.has(game0)) { shown.current = true; openGame(all.get(game0)!); }
   }, [game0, lib.length, all.size]);
-  const byPlay = useMemo(() => [...lib].sort((a, b) => (b.installed?.playMs ?? 0) - (a.installed?.playMs ?? 0)), [lib]);
+  const byPlay = useMemo(() => lib.filter(g => g.installed).sort((a, b) => (b.installed?.playMs ?? 0) - (a.installed?.playMs ?? 0)), [lib]);
   const found = useMemo(() => query.trim() ? [...data.catalog, ...data.lib.filter(x => !x.catalog)].filter(x => matchesQuery(query, x.title, x.platformName, x.catalog?.developer)) : data.catalog, [data.catalog, data.lib, query]);
   const tk = TABS[st.tab]![0];
 
   const achTot = lib.reduce((a, g) => a + (g.installed?.achievements?.total ?? 0), 0);
   const achGot = lib.reduce((a, g) => a + (g.installed?.achievements?.unlocked ?? 0), 0);
-  // Jogos: os jogados recentemente ficam numa página só deles; a coleção começa na página seguinte.
-  // `slot` é a posição na grade paginada; `fi` continua sendo o índice do jogo.
   const split = tk === 'games' ? data.recent : 0;
   const slotOf = (fi: number) => (split && fi >= split ? fi - split + PER : fi);
   const itemOf = (slot: number) => (split ? (slot < PER ? Math.min(slot, split - 1) : split + slot - PER) : slot);
@@ -111,7 +109,7 @@ export function X360Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?
         g1 ? { x: 0, y: 0, w: 300, h: 230, g: g1, cap: g1.title, sub: g1.installed?.playMs ? fmtPlay(g1.installed.playMs) : tt('ainda não jogado') }
           : { x: 0, y: 0, w: 300, h: 230, cls: 'grey', cap: tt('descobrir recomps'), sub: plural(data.catalog.length, tt('jogo'), tt('jogos')), go: 'cat' },
         { x: 0, y: 240, w: 300, h: 230, cls: 'acc', quick: lib.slice(0, 3), cap: tt('meus jogos'), sub: plural(lib.length, tt('instalado'), tt('instalados')), go: 'games' },
-        g0 ? { x: 310, y: 0, w: 630, h: 470, g: g0, big: true, cap: g0.title, sub: g0.installed?.missing ? (g0.installed?.uninstalled ? tt('não instalado') : tt('pasta do jogo não encontrada')) : g0.installed?.playMs ? tt('{0} jogadas · continuar de onde parou', { 0: fmtPlay(g0.installed.playMs) }) : tt('ainda não jogado') }
+        g0 ? { x: 310, y: 0, w: 630, h: 470, g: g0, big: true, cap: g0.title, sub: g0.wanted ? tt('não instalado') : g0.installed?.missing ? (g0.installed?.uninstalled ? tt('não instalado') : tt('pasta do jogo não encontrada')) : g0.installed?.playMs ? tt('{0} jogadas · continuar de onde parou', { 0: fmtPlay(g0.installed.playMs) }) : tt('ainda não jogado') }
           : { x: 310, y: 0, w: 630, h: 470, cls: 'grey', big: true, cap: data.catalog.length ? tt('nada instalado ainda') : tt('nenhum recomp ainda'), sub: data.catalog.length ? tt('abra descobrir para instalar') : tt('o radar avisa quando aparecer'), go: 'cat' },
         { x: 950, y: 0, w: 300, h: 230, cls: 'grey', txt: <><b>{F.length}</b>{F[0] ? `${F[0].title} · ${FEED[F[0].kind]}` : tt('nada novo por aqui')}</>, cap: tt('novidades'), go: 'news' },
         { x: 950, y: 240, w: 300, h: 230, cls: 'dark', txt: <><b>{achGot}/{achTot}</b>{tt('conquistas neste console')}</>, bar: achTot ? achGot / achTot : 0, cap: tt('conquistas'), go: 'ach' },
@@ -121,9 +119,9 @@ export function X360Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?
       const L = tk === 'games' ? lib : found, pg = Math.floor(slot / PER), from = itemOf(pg * PER);
       return L.slice(from, split && !pg ? split : from + PER).map((g, j) => ({
         x: (j % 5) * 254, y: Math.floor(j / 5) * 240, w: 244, h: 230, g, idx: from + j, cap: g.title,
-        sub: tk === 'cat' ? `${g.status ? STATUS_LABEL[g.status].toLowerCase() : ''}${g.installed ? ' · instalado' : ''}` : g.installed?.missing ? (g.installed?.uninstalled ? tt('não instalado') : tt('pasta não encontrada')) : g.installed?.playMs ? fmtPlay(g.installed.playMs) : tt('ainda não jogado'),
+        sub: tk === 'cat' ? `${g.status ? STATUS_LABEL[g.status].toLowerCase() : ''}${g.installed ? ' · instalado' : ''}` : g.wanted ? tt('não instalado') : g.installed?.missing ? (g.installed?.uninstalled ? tt('não instalado') : tt('pasta não encontrada')) : g.installed?.playMs ? fmtPlay(g.installed.playMs) : tt('ainda não jogado'),
         tag: g.update?.updateAvailable && !self ? tt('versão nova') : g.isNew ? tt('novo') : undefined, tagCls: g.isNew ? 'new' : '',
-        cls: tk === 'cat' && !g.installed ? 'off' : g.installed?.missing ? 'off' : '',
+        cls: tk === 'cat' && !g.installed ? 'off' : g.installed?.missing || g.wanted ? 'off' : '',
       }));
     }
     if (tk === 'news') {
@@ -173,6 +171,7 @@ export function X360Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?
       if (!inst.running) L.push({ k: 'uninstall', l: tt('Desinstalar'), ic: 'trash' }, { k: 'remove', l: tt('Remover da biblioteca'), ic: 'stop' });
     } else {
       if (x.repo && !self) L.push({ k: 'install', l: tt('Instalar'), ic: 'dl' });
+      if (x.catalog) L.push(x.wanted ? { k: 'want', l: tt('Tirar da biblioteca'), ic: 'stop' } : { k: 'want', l: tt('Adicionar à biblioteca'), ic: 'plus' });
       L.push({ k: 'add', l: self ? tt('Já instalei: adicionar pasta') : tt('Escolher pasta'), ic: 'folder' });
     }
     if (x.repo) L.push({ k: 'gh', l: tt('Ver no GitHub'), ic: 'link' });
@@ -202,6 +201,7 @@ export function X360Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?
       return;
     }
     sfx.play('ok');
+    if (k === 'want') { act.want(x, !x.wanted); return show(x.wanted ? tt('{0} saiu da biblioteca', { 0: x.title }) : tt('{0} está na biblioteca, sem instalar', { 0: x.title })); }
     if (k === 'add') { act.addFolder(x); return show(tt('Escolha a pasta onde o jogo está instalado')); }
     if (k === 'reinstall') { act.reinstall(x); return show(tt('Baixando {0} de novo… o tempo de jogo continua', { 0: x.repo })); }
     if (k === 'relink') { act.relink(x); return show(tt('Escolha onde o jogo está agora')); }

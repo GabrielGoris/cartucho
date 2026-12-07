@@ -18,6 +18,7 @@ export interface HubGame {
   installed: InstalledGame | null;
   catalog: CatalogGame | null;
   isNew: boolean;
+  wanted: boolean;
   update: UpdateInfo | null;
   repo: string | null;
   console: ConsoleId;
@@ -33,7 +34,7 @@ export function useHubData(scope: ConsoleId | readonly ConsoleId[] | null) {
   const games = useQuery(trpc.games.list.queryOptions());
   const cat = useQuery(trpc.catalog.list.queryOptions(set == null ? undefined : set.size === 1 ? { console: [...set][0]! } : { consoles: [...set] }));
   const radar = useQuery(trpc.catalog.radar.queryOptions());
-  // Desinstalados (e pastas que sumiram) continuam na biblioteca, com tempo de jogo e conquistas; vão para o fim da lista.
+  const wantedQ = useQuery(trpc.games.wanted.queryOptions());
   const mine = useMemo(() => (games.data ?? []).filter(g => !set || set.has(g.console)), [games.data, set]);
   const updates = useQueries({ queries: mine.filter(g => g.sourceRepo && !g.missing).map(g => ({ ...trpc.ports.checkUpdate.queryOptions({ id: g.id }), staleTime: 5 * 60_000 })) });
   const updById = new Map(mine.filter(g => g.sourceRepo && !g.missing).map((g, i) => [g.id, updates[i]?.data ?? null]));
@@ -45,20 +46,19 @@ export function useHubData(scope: ConsoleId | readonly ConsoleId[] | null) {
     const all: HubGame[] = mine.map(g => {
       const c = g.catalogId ? byCat.get(g.catalogId) ?? null : null;
       return { key: g.id, title: g.title, coverUrl: g.coverUrl ?? c?.coverUrl ?? null, status: c?.status ?? null, installed: g, catalog: c,
-        isNew: !!c && fresh.has(c.id), update: updById.get(g.id) ?? null, repo: g.sourceRepo ?? c?.repo ?? null, console: g.console, platformName: c?.platformName ?? null };
+        isNew: !!c && fresh.has(c.id), wanted: false, update: updById.get(g.id) ?? null, repo: g.sourceRepo ?? c?.repo ?? null, console: g.console, platformName: c?.platformName ?? null };
     });
-    // Jogados recentemente primeiro (parte separada, como na Steam), depois a coleção em ordem alfabética.
-    const { list: lib, recent } = orderLibrary(all);
     const have = new Set(mine.map(g => g.catalogId).filter(Boolean));
+    const want = new Set(wantedQ.data ?? []);
     const notInstalled: HubGame[] = (cat.data ?? []).filter(c => !have.has(c.id)).map(c => ({
-      key: c.id, title: c.title, coverUrl: c.coverUrl, status: c.status, installed: null, catalog: c, isNew: fresh.has(c.id), update: null, repo: c.repo,
+      key: c.id, title: c.title, coverUrl: c.coverUrl, status: c.status, installed: null, catalog: c, isNew: fresh.has(c.id), wanted: want.has(c.id), update: null, repo: c.repo,
       console: c.console, platformName: c.platformName,
     }));
-    const catalog = [...lib.filter(g => g.catalog), ...notInstalled].sort((a, b) => Number(b.isNew) - Number(a.isNew) || Number(!!a.installed) - Number(!!b.installed));
+    const { list: lib, recent } = orderLibrary([...all, ...notInstalled.filter(g => g.wanted)]);
+    const catalog = [...lib.filter(g => g.catalog && g.installed), ...notInstalled].sort((a, b) => Number(b.isNew) - Number(a.isNew) || Number(!!a.installed) - Number(!!b.installed));
     return {
       loading: games.isLoading || cat.isLoading,
       lib,
-      /** Quantos dos primeiros de `lib` são os jogados recentemente. */
       recent,
       notInstalled,
       catalog,
@@ -66,10 +66,9 @@ export function useHubData(scope: ConsoleId | readonly ConsoleId[] | null) {
       withUpdate: lib.filter(g => g.update?.updateAvailable),
       playMs: mine.reduce((s, g) => s + g.playMs, 0),
     };
-  }, [mine, cat.data, radar.data, set, cat.isLoading, games.isLoading, updates.map(u => u.dataUpdatedAt).join()]);
+  }, [mine, cat.data, radar.data, wantedQ.data, set, cat.isLoading, games.isLoading, updates.map(u => u.dataUpdatedAt).join()]);
 }
 
-/** Pergunta: só tirar da biblioteca (guarda o histórico e volta se instalar de novo) ou apagar tudo. Devolve se tirou. */
 export function useRemoveGame() {
   const trpc = useTRPC(), qc = useQueryClient();
   const remove = useMutation(trpc.games.remove.mutationOptions({ onSuccess: () => void qc.invalidateQueries() }));
@@ -107,6 +106,7 @@ export function useHubActions() {
   const relink = useMutation(trpc.games.relink.mutationOptions({ onSuccess: () => void qc.invalidateQueries() }));
   const remove = useMutation(trpc.games.remove.mutationOptions({ onSuccess: () => void qc.invalidateQueries() }));
   const uninstall = useMutation(trpc.games.uninstall.mutationOptions({ onSuccess: () => void qc.invalidateQueries() }));
+  const want = useMutation(trpc.games.want.mutationOptions({ onSuccess: () => void qc.invalidateQueries({ queryKey: trpc.games.wanted.queryKey() }) }));
   const askPrefix = useAskDeletePrefix();
   const checkAll = useMutation({ mutationFn: async (ids: string[]) => { await Promise.all(ids.map(id => qc.fetchQuery(trpc.ports.checkUpdate.queryOptions({ id, force: true }, { staleTime: 0 })))); await qc.invalidateQueries({ queryKey: trpc.ports.checkUpdate.pathKey() }); } });
   const error = play.error ?? install.error ?? update.error ?? quit.error ?? add.error ?? relink.error ?? remove.error ?? uninstall.error;
@@ -132,7 +132,7 @@ export function useHubActions() {
     update: (g: HubGame) => { if (g.installed && !isSelfInstall(g.console)) update.mutate({ id: g.installed.id }); },
     relink: (g: HubGame) => { if (g.installed) relink.mutate({ id: g.installed.id }); },
     remove: removeFlow,
-    /** Pergunta e desinstala. Devolve o que aconteceu, ou null se a pessoa desistiu ou deu erro. */
+    want: (g: HubGame, on: boolean) => { if (g.catalog && !g.installed) want.mutate({ catalogId: g.catalog.id, on }); },
     uninstall: async (g: HubGame): Promise<'done' | 'steam' | 'removed' | null> => {
       const inst = g.installed; if (!inst) return null;
       if (inst.running) { await askConfirm({ title: tt('Feche {0} antes de desinstalar', { 0: g.title }), ok: tt('OK'), cancel: tt('Voltar') }); return null; }

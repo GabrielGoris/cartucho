@@ -23,6 +23,10 @@ export function useKeys(fn: Handler, active = true, top = false) {
 }
 let global: ((k: Key) => boolean) | null = null;
 export const setGlobalKeys = (fn: (k: Key) => boolean) => { global = fn; };
+export const LONG_PRESS_MS = 450;
+const kbDown = new Set<Key>();
+let padDown = new Set<Key>();
+export const isDown = (k: Key) => kbDown.has(k) || padDown.has(k);
 export const sendKey = (k: Key) => { if (global?.(k)) return; stack.at(-1)?.current(k); };
 const send = sendKey;
 let last: 'pad' | 'kb' = 'kb';
@@ -31,9 +35,7 @@ const setLast = (v: 'pad' | 'kb') => { if (last !== v) { last = v; lastSubs.forE
 export const lastInput = () => last;
 export const useLastInput = () => useSyncExternalStore(f => { lastSubs.add(f); return () => lastSubs.delete(f); }, lastInput);
 
-// Teclas fixas: navegam e voltam para o palco, não dá para trocar.
 const FIXED_KEYS: Record<string, Key> = { ArrowLeft: 'ArrowLeft', ArrowRight: 'ArrowRight', ArrowUp: 'ArrowUp', ArrowDown: 'ArrowDown', Tab: 'Tab', Home: 'Home' };
-// Atalhos do Cartucho (S, M, C, P, /) e teclas do sistema também ficam de fora da troca.
 const RESERVED_KEYS = new Set(['s', 'm', 'c', 'p', '/', 'F11', 'F12', 'PrintScreen', 'Alt', 'Meta', 'OS', 'Dead', 'Unidentified', 'Process', 'CapsLock', 'NumLock', 'ScrollLock', 'ContextMenu']);
 export const KB_ACTIONS: Key[] = ['Enter', 'Escape', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'Select', 'Start'];
 export const KB_DEFAULT: Partial<Record<Key, string[]>> = {
@@ -58,7 +60,6 @@ export function keyLabel(key: string): string {
   const L: Record<string, string> = { ' ': tt('Espaço'), Escape: 'Esc', Backspace: '⌫', PageUp: 'PgUp', PageDown: 'PgDn', Control: 'Ctrl', Delete: 'Del', Insert: 'Ins', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Enter: tt('Enter') };
   return L[key] ?? (key.length === 1 ? key.toUpperCase() : key);
 }
-/** Troca a tecla de uma ação. Se outra ação já usava a tecla, as duas trocam de lugar. Devolve um erro para mostrar, ou null. */
 export function rebindKey(k: Key, raw: string): string | null {
   if (FIXED_KEYS[raw]) return tt('As setas, Tab e Home são fixas.');
   if (raw === 'PrintScreen') return tt('Print Screen é a tecla fixa de captura durante o jogo.');
@@ -83,7 +84,6 @@ let kbRec: { label: string; k: Key } | null = null, kbRecDone: ((key: string | n
 const kbRecSubs = new Set<() => void>();
 export const useKeyRec = () => useSyncExternalStore(f => { kbRecSubs.add(f); return () => kbRecSubs.delete(f); }, () => kbRec);
 function endKeyRec(key: string | null) { const f = kbRecDone; kbRec = null; kbRecDone = null; clearTimeout(kbRecTimer); kbRecSubs.forEach(x => x()); f?.(key); }
-/** Espera a próxima tecla do teclado (Esc cancela, a não ser que a ação seja o próprio Voltar). */
 export function recordKey(label: string, k: Key): Promise<string | null> {
   if (kbRec) endKeyRec(null);
   kbRec = { label, k }; kbRecSubs.forEach(x => x());
@@ -96,7 +96,6 @@ const isTyping = (t: EventTarget | null) => t instanceof HTMLInputElement || t i
 let shortcut: ((key: string) => boolean) | null = null;
 export const setShortcutHandler = (fn: (key: string) => boolean) => { shortcut = fn; };
 
-// O que aparece nos botões da tela segue o que a pessoa usou por último: teclado ou controle (o mouse não muda).
 let hand: 'pad' | 'kb' = 'kb';
 const setHand = (v: 'pad' | 'kb') => { if (hand !== v) { hand = v; padSubs.forEach(f => f()); } };
 
@@ -110,8 +109,11 @@ if (typeof window !== 'undefined') {
     endKeyRec(e.key);
   }, true);
   addEventListener('mousemove', () => setLast('kb'), { passive: true });
+  addEventListener('keyup', e => { const k = kbAction(e.key); if (k) kbDown.delete(k); });
+  addEventListener('blur', () => kbDown.clear());
   addEventListener('keydown', e => {
     setLast('kb'); setHand('kb');
+    { const d = kbAction(e.key); if (d && !isTyping(e.target)) kbDown.add(d); }
     if (e.key === 'F11' || (e.altKey && e.key === 'Enter')) { e.preventDefault(); return; }
     if (e.repeat && (e.key === 'Enter' || e.key === 'Escape')) return;
     if (isTyping(e.target)) { if (e.key === 'Escape') (e.target as HTMLElement).blur(); return; }
@@ -278,18 +280,20 @@ function activePad() {
   return p;
 }
 function poll() {
-  if (document.hidden || (!document.hasFocus() && !document.querySelector('.web-ov'))) { away = true; held = null; return; }
+  if (document.hidden || (!document.hasFocus() && !document.querySelector('.web-ov'))) { away = true; held = null; padDown = new Set(); return; }
   if (rec) { recPoll(); return; }
   const all = pads();
-  if (!all.length) return;
+  if (!all.length) { padDown = new Set(); return; }
   const now = performance.now();
   if (away) { away = false; for (const p of all) prevs.set(p.index, btns(p)); axisAt = now + 400; return; }
   let dir = false, stick: Key | null = null;
+  const cur = new Set<Key>(); padDown = cur;
   for (const p of all) {
     const b = btns(p), old = prevs.get(p.index) ?? b;
     prevs.set(p.index, b);
     const pressed = b.findIndex((v, i) => v && !old[i]);
     const map = keyMapFor(p, padKind() === 'nin');
+    for (const i in map) if (b[+i]) cur.add(map[i]!);
     if (pressed >= 0) { setLast('pad'); setHand('pad'); touch(p); }
     for (const i in map) if (b[+i] && !old[+i]) { send(map[i]!); if (DIRS.has(map[i]!)) { held = map[i]!; heldAt = now + 250; } }
     const hat = hatDir(p);

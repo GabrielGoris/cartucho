@@ -83,7 +83,7 @@ export function RetroHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game
   const g = mine[st.idx] ?? null;
   const tk = TABS[st.tab]![0];
 
-  const byPlay = useMemo(() => [...data.lib].sort((a, b) => (b.installed?.playMs ?? 0) - (a.installed?.playMs ?? 0)), [data.lib]);
+  const byPlay = useMemo(() => data.lib.filter(g => g.installed).sort((a, b) => (b.installed?.playMs ?? 0) - (a.installed?.playMs ?? 0)), [data.lib]);
   const maxPlay = Math.max(1, ...byPlay.map(x => x.installed?.playMs ?? 0));
   const rows: Row[] = tk === 'news' ? data.feed.map(f => ({ key: String(f.id), f, g: data.catalog.find(y => y.catalog?.id === f.gameId), t: f.title, s: `${FEED[f.kind]}${f.detail && !(self && f.kind === 'new') ? ` · ${f.detail}` : ''}`, v: ago(f.at) }))
     : tk === 'ach' ? data.lib.map(x => ({ key: x.key, g: x, t: x.title, v: x.installed?.achievements?.total ? `${x.installed.achievements.unlocked}/${x.installed.achievements.total}` : '—' }))
@@ -169,7 +169,7 @@ export function RetroHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game
   const H = <div className="rh-ft">{hints.map(([a, t]) => <span key={a + t}><Glyph a={a} />{t}</span>)}</div>;
   const off = Math.max(0, Math.min(st.li - 3, rows.length - VISIBLE));
   const line = (x: HubGame) => id === 'other' ? `${sourceOf(x)} · ${line0(x)}` : line0(x);
-  const line0 = (x: HubGame) => x.installed?.missing ? (x.installed?.uninstalled ? tt('Não instalado') : tt('Pasta não encontrada')) : x.installed?.running ? tt('Jogando agora') : x.installed?.playMs ? tt('{0} jogadas', { 0: fmtPlay(x.installed.playMs) }) : tt('Ainda não jogado');
+  const line0 = (x: HubGame) => x.wanted ? tt('Não instalado') : x.installed?.missing ? (x.installed?.uninstalled ? tt('Não instalado') : tt('Pasta não encontrada')) : x.installed?.running ? tt('Jogando agora') : x.installed?.playMs ? tt('{0} jogadas', { 0: fmtPlay(x.installed.playMs) }) : tt('Ainda não jogado');
 
   const header = (
     <header className="rh-hd">
@@ -188,19 +188,17 @@ export function RetroHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game
   );
 
   const item = (x: HubGame, i: number) => (
-    <button key={x.key} className={`rg-it ${i === st.idx ? 'on' : ''} ${x.installed?.missing ? 'miss' : ''} ${x.installed?.running ? 'run' : ''}`} aria-label={x.title}
+    <button key={x.key} className={`rg-it ${i === st.idx ? 'on' : ''} ${x.installed?.missing || x.wanted ? 'miss' : ''} ${x.installed?.running ? 'run' : ''}`} aria-label={x.title}
       onClick={e => tileClick(e, x, { select: () => { if (i !== st.idx) { sfx.play('move'); up({ idx: i }); } }, page: () => openGame(x), play: () => run('play', x) })}>
       <Obj kind={kind}><GameArt title={x.title} console={x.console} platformName={x.platformName} fallback={x.coverUrl} variant="cover" done={!!x.installed?.achievements?.complete} /></Obj>
       <span className="rg-t">{x.title}</span>
       <span className="rg-s">{line(x)}</span>
     </button>
   );
-  // Jogados recentemente numa grade própria no alto; a coleção vem embaixo, com um título para cada parte.
   const yOf = (i: number) => !split ? Math.floor(i / cols) * rh
     : i < split ? SEC_H + Math.floor(i / cols) * rh
     : SEC_H * 2 + Math.ceil(split / cols) * rh + Math.floor((i - split) / cols) * rh;
   const viewH = kind === 'nds' ? 790 : 796;
-  // Desce o bastante para ver o jogo escolhido inteiro; na primeira fileira de uma parte, mostra também o título dela.
   const first = !!split && (st.idx < split ? st.idx < cols : st.idx - split < cols);
   const shift = Math.min(Math.max(0, yOf(st.idx) + rh - viewH + 40), Math.max(0, yOf(st.idx) - (first ? SEC_H : 0)));
   const gridOf = (a: number, b: number) => (

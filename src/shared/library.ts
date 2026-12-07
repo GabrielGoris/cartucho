@@ -1,13 +1,8 @@
-/** Jogados recentemente: até RECENT_MAX jogos, os jogados nos últimos RECENT_DAYS dias (ou abertos agora). */
 export const RECENT_MAX = 6;
 export const RECENT_DAYS = 60;
 
 type G = { title: string; installed: { lastPlayed: number | null; running?: boolean; missing: boolean } | null };
 
-/**
- * Ordem da biblioteca de um console: primeiro os jogados recentemente (do mais recente para o mais antigo),
- * depois a coleção em ordem alfabética, com os desinstalados no fim. `recent` diz quantos dos primeiros são recentes.
- */
 export function orderLibrary<T extends G>(games: readonly T[], now = Date.now()): { list: T[]; recent: number } {
   const since = now - RECENT_DAYS * 86400_000;
   const last = (g: T) => (g.installed?.running ? now : g.installed?.lastPlayed ?? 0);
@@ -16,15 +11,12 @@ export function orderLibrary<T extends G>(games: readonly T[], now = Date.now())
     .sort((a, b) => last(b) - last(a))
     .slice(0, RECENT_MAX);
   const got = new Set(recent);
+  const rank = (g: T) => (!g.installed ? 1 : g.installed.missing ? 2 : 0);
   const rest = games.filter(g => !got.has(g)).sort((a, b) =>
-    Number(!!a.installed?.missing) - Number(!!b.installed?.missing) || a.title.localeCompare(b.title, 'pt-BR', { sensitivity: 'base', numeric: true }));
+    rank(a) - rank(b) || a.title.localeCompare(b.title, 'pt-BR', { sensitivity: 'base', numeric: true }));
   return { list: [...recent, ...rest], recent: recent.length };
 }
 
-/**
- * Passo pelo controle numa grade com duas partes (jogados recentemente e coleção), cada uma começando numa linha nova.
- * `split` é quantos itens tem a primeira parte. Devolve o novo índice, 'top' ao subir da primeira linha, ou null se não anda.
- */
 export function gridStep(i: number, n: number, cols: number, split: number, dir: 'L' | 'R' | 'U' | 'D'): number | 'top' | null {
   if (n <= 0) return dir === 'U' ? 'top' : null;
   const b2 = split > 0 && i >= split, base = b2 ? split : 0, end = b2 || split <= 0 ? n : split;

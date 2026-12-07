@@ -105,6 +105,9 @@ const MIGRATIONS: string[] = [
   ALTER TABLE installed_game ADD COLUMN match_keys TEXT;           -- jeitos de reconhecer o jogo de novo: ["steam:123", "gog:9", "exe:jogo.exe"]
   ALTER TABLE installed_game ADD COLUMN hidden_at INTEGER;         -- tirado da biblioteca guardando o histórico (volta se instalar de novo)
   `,
+  `
+  CREATE TABLE wanted_game (catalog_id TEXT PRIMARY KEY, added_at INTEGER NOT NULL);
+  `,
 ];
 
 export function openDb(file: string): DB {

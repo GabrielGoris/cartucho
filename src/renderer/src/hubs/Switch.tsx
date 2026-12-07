@@ -67,7 +67,7 @@ export function SwitchHub({ id, game: game0, tab, onBack }: { id: ConsoleId; gam
   const all = useMemo(() => new Map([...data.lib, ...data.catalog].flatMap(g => [[g.key, g] as const, ...(g.installed && g.catalog ? [[g.catalog.id, g] as const] : [])])), [data.lib, data.catalog]);
   const game = st.game ? all.get(st.game) ?? null : null;
   useEffect(() => { if (st.page === 'game' && st.game && all.size && !all.has(st.game)) up({ page: 'home', zone: 'row', game: null, from: null }); }, [st.page, st.game, all]);
-  const timeList = data.lib.filter(g => g.installed!.playMs > 0).sort((a, b) => b.installed!.playMs - a.installed!.playMs);
+  const timeList = data.lib.filter(g => (g.installed?.playMs ?? 0) > 0).sort((a, b) => b.installed!.playMs - a.installed!.playMs);
 
   const side: Side[] = (() => {
     const p = st.page;
@@ -148,15 +148,16 @@ export function SwitchHub({ id, game: game0, tab, onBack }: { id: ConsoleId; gam
 
   const dOpts = (x: HubGame): DOpt[] => [
     ...(x.installed ? [{ k: 'primary', l: x.installed.running ? tt('Voltar para o jogo') : tt('Jogar') }, ...(x.installed.running ? [{ k: 'quit', l: tt('Fechar o jogo') }] : [])] : x.repo && !self ? [{ k: 'primary', l: tt('Instalar') }] : []),
+    ...(!x.installed && x.catalog ? [{ k: 'want', l: x.wanted ? tt('Tirar da biblioteca') : tt('Adicionar à biblioteca') }] : []),
     ...(!x.installed ? [{ k: 'add', l: self ? tt('Já instalei: adicionar pasta') : tt('Escolher pasta') }] : []),
     ...(x.repo ? [{ k: 'gh', l: tt('Ver no GitHub') }] : []),
   ];
-  const dRun = (k: string, x: HubGame) => { if (k === 'add') { sfx.play('ok'); act.addFolder(x); show(tt('Escolha a pasta onde você instalou o jogo')); } else if (k === 'gh') act.github(x); else if (k === 'quit') { act.quit(x); sfx.play('back'); show(tt('Fechando {0}…', { 0: x.title })); } else doPrimary(x); };
+  const dRun = (k: string, x: HubGame) => { if (k === 'want') { sfx.play('ok'); act.want(x, !x.wanted); show(x.wanted ? tt('{0} saiu da biblioteca', { 0: x.title }) : tt('{0} está na biblioteca, sem instalar', { 0: x.title })); } else if (k === 'add') { sfx.play('ok'); act.addFolder(x); show(tt('Escolha a pasta onde você instalou o jogo')); } else if (k === 'gh') act.github(x); else if (k === 'quit') { act.quit(x); sfx.play('back'); show(tt('Fechando {0}…', { 0: x.title })); } else doPrimary(x); };
 
   const gOpts = (g: HubGame): DOpt[] => {
     const inst = g.installed;
     if (inst?.missing) return [...(g.repo && !self ? [{ k: 'reinstall', l: tt('Instalar de novo') }] : []), { k: 'relink', l: inst.uninstalled ? tt('Já instalei de novo: mostrar a pasta') : tt('Procurar a pasta') }, { k: 'remove', l: tt('Remover da biblioteca') }];
-    if (!inst) return [self ? { k: 'add', l: tt('Já instalei: adicionar pasta') } : { k: 'install', l: tt('Instalar') }, ...(!self ? [{ k: 'add', l: tt('Escolher pasta') }] : []), ...(g.repo ? [{ k: 'gh', l: tt('Ver no GitHub') }] : [])];
+    if (!inst) return [self ? { k: 'add', l: tt('Já instalei: adicionar pasta') } : { k: 'install', l: tt('Instalar') }, ...(g.catalog ? [{ k: 'want', l: g.wanted ? tt('Tirar da biblioteca') : tt('Adicionar à biblioteca') }] : []), ...(!self ? [{ k: 'add', l: tt('Escolher pasta') }] : []), ...(g.repo ? [{ k: 'gh', l: tt('Ver no GitHub') }] : [])];
     return [inst.running ? { k: 'play', l: tt('Voltar para o jogo') } : inst.exe ? { k: 'play', l: tt('Jogar') } : { k: 'exe', l: tt('Escolher o .exe') }, ...(inst.running ? [{ k: 'quit', l: tt('Fechar o jogo') }] : []),
       ...(g.update?.updateAvailable && !self ? [{ k: 'ver', l: tt('Atualizar para {0}', { 0: g.update.latest?.tag }) }] : []),
       { k: 'folder', l: tt('Abrir pasta') }, ...(inst.exe ? [{ k: 'exe', l: tt('Trocar o .exe') }] : []), ...(g.repo ? [{ k: 'gh', l: tt('Ver no GitHub') }] : []),
@@ -165,6 +166,7 @@ export function SwitchHub({ id, game: game0, tab, onBack }: { id: ConsoleId; gam
   const gRun = (k: string, g: HubGame) => {
     if (k === 'quit') { act.quit(g); sfx.play('back'); return show(tt('Fechando {0}…', { 0: g.title })); }
     if (k === 'play' || k === 'install') return doPrimary(g);
+    if (k === 'want') { sfx.play('ok'); act.want(g, !g.wanted); return show(g.wanted ? tt('{0} saiu da biblioteca', { 0: g.title }) : tt('{0} está na biblioteca, sem instalar', { 0: g.title })); }
     if (k === 'add') { sfx.play('ok'); act.addFolder(g); return show(tt('Escolha a pasta onde você instalou o jogo')); }
     if (k === 'exe') { sfx.play('ok'); return chooseExe.mutate({ id: g.installed!.id }); }
     if (k === 'reinstall') { sfx.play('ok'); act.reinstall(g); return show(tt('Baixando {0} de novo… o tempo de jogo continua', { 0: g.repo })); }
@@ -295,7 +297,6 @@ function Home({ v1, row, split, st, feedCount, updCount, newCount, onTile, onDoc
   const me = useProfile();
   const clock = useClock();
   const P = v1 ? 392 : 394, X0 = v1 ? 104 : 150, n = row.length, inDock = st.zone === 'dock', i = st.idx;
-  // Jogados recentemente e coleção: um espaço com um traço separa as duas partes da fileira.
   const gap = (k: number) => (split && k >= split ? SEC_GAP : 0);
   const shift = Math.max(0, i - 2) * P + gap(Math.max(0, i - 2)), x = X0 + i * P + gap(i) - shift, g = row[i];
   return (
@@ -357,7 +358,7 @@ function Meta({ g, x }: { g: HubGame; x: number }) {
       {p ? <span>{p.error ?? `${p.stage}${p.pct > 0 && p.pct < 1 ? ` · ${Math.round(p.pct * 100)}%` : ''}`}</span>
         : inst?.missing ? <span>{inst.uninstalled ? tt('Não instalado') : tt('Pasta do jogo não encontrada')}</span>
         : inst ? (inst.playMs ? <><span>{tt('Jogado')}{' '}<strong>{fmtPlay(inst.playMs)}</strong></span><span>{inst.lastPlayed ? ago(inst.lastPlayed) : ''}</span></> : <span>{tt('Ainda não jogado')}</span>)
-        : <span>{g.isNew ? <span className="pill new">{tt('NOVO')}</span> : tt('Não instalado')}</span>}
+        : <span>{g.isNew ? <span className="pill new">{tt('NOVO')}</span> : g.wanted ? tt('Não instalado') : tt('Não instalado')}</span>}
       {g.status && <Chip s={g.status} />}
       {g.update?.updateAvailable && <span className="pill upd">UPDATE {g.update.latest?.tag}</span>}
     </div>
@@ -449,9 +450,9 @@ function Main({ page, k, st, cols, self, query, setQuery, searchRef, onSearchDon
 }
 
 function ConsoleBigs({ data }: { data: ReturnType<typeof useHubData> }) {
-  const played = data.lib.filter(g => g.installed!.playMs > 0);
+  const played = data.lib.filter(g => (g.installed?.playMs ?? 0) > 0);
   const top = [...played].sort((a, b) => b.installed!.playMs - a.installed!.playMs)[0];
-  const last = Math.max(0, ...data.lib.map(g => g.installed!.lastPlayed ?? 0));
+  const last = Math.max(0, ...data.lib.map(g => g.installed?.lastPlayed ?? 0));
   return (
     <div className="bigs">
       <div className="big"><b>{fmtPlay(data.playMs)}</b><span>{tt('neste console')}</span></div>

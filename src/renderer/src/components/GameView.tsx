@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTRPC } from '../trpc';
 import { SELF_INSTALL_NOTE, STATUS_LABEL } from '@shared/consoles';
-import { Glyph, useKeys, type Key } from '../lib/input';
+import { Glyph, isDown, LONG_PRESS_MS as HOLD_MS, useKeys, type Key } from '../lib/input';
 import { openWeb } from '../lib/web';
 import { askConfirm } from '../lib/dialogs';
 import { sfx } from '../lib/sfx';
@@ -18,7 +18,7 @@ import { getLang, tt } from '@shared/i18n';
 import { fmtPct, isRare } from '@shared/rarity';
 
 type Zone = 'meta' | 'score' | 'acts' | 'shots' | 'text' | 'side';
-const MAIN = new Set(['update', 'ach', 'install', 'add', 'reinstall', 'relink', 'remove']);
+const MAIN = new Set(['update', 'ach', 'install', 'reinstall', 'relink', 'remove']);
 
 export function GameView({ theme, g, opts: base, run, onBack, self, logo = true, extra }: {
   theme: string; g: HubGame; opts: DOpt[]; run: (k: string, g: HubGame) => void; onBack: () => void; self: boolean; logo?: boolean; extra?: ReactNode;
@@ -55,7 +55,6 @@ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true,
     });
   };
   const plat = useMutation(trpc.games.changePlatform.mutationOptions({ onSuccess: () => void qc.invalidateQueries() }));
-  // Capa própria: escolher uma imagem do computador ou voltar para a baixada.
   const coverDone = (msg: string) => { setNote(msg); void qc.invalidateQueries({ queryKey: trpc.art.get.pathKey() }); };
   const pickCover = useMutation(trpc.art.pickCover.mutationOptions({ onSuccess: ok => { if (ok) coverDone(tt('Capa trocada.')); }, onError: e => setNote(e.message) }));
   const resetCover = useMutation(trpc.art.resetCover.mutationOptions({ onSuccess: () => coverDone(tt('Capa original de volta.')), onError: e => setNote(e.message) }));
@@ -67,7 +66,6 @@ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true,
   const achQ = useQuery(trpc.achievements.forGame.queryOptions({ id: inst?.id ?? '' }, { enabled: !!inst?.adapter }));
   const achs = inst?.adapter && achQ.data && (achQ.data.list.length || achQ.data.errors.length) ? achQ.data : null;
   const side = useRef<HTMLDivElement>(null);
-  // De onde se entrou no painel de conquistas, para o Voltar levar de volta para lá.
   const sideFrom = useRef<Zone>('text');
   const opts: DOpt[] = [
     ...base.filter(o => !(achs && o.k === 'ach')),
@@ -79,7 +77,6 @@ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true,
     ...(g.console ? [{ k: '__cover', l: tt('Trocar a capa') }] : []),
     ...(g.console && art.custom ? [{ k: '__coverReset', l: tt('Voltar para a capa original') }] : []),
   ];
-  // Desinstalado: só a ação principal aparece; o resto (mostrar a pasta, remover, GitHub…) fica em "Mais opções".
   const isMain = (o: DOpt, j: number) => j === 0 || (!inst?.missing && MAIN.has(o.k) && o.k !== 'remove');
   const main = opts.filter(isMain), rest = opts.filter((o, j) => !isMain(o, j));
   const shown: DOpt[] = rest.length > 1 ? [...main, { k: '__more', l: tt('Mais opções') }] : [...main, ...rest];
@@ -94,11 +91,18 @@ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true,
   const openTtb = () => { sfx.play('ok'); openWeb(`https://howlongtobeat.com/?q=${encodeURIComponent(g.title)}`, `${g.title} · HowLongToBeat`); };
   const [zone, setZone] = useState<Zone>('acts');
   const [ai, setAi] = useState(0);
+  const [hold, setHold] = useState(false);
+  const holdTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const holdFired = useRef(false);
+  const wantOpt = !inst && g.catalog ? opts.find(o => o.k === 'want') ?? null : null;
+  const holdable = !!wantOpt && shown[0]?.k === 'install';
+  const stopHold = () => { if (holdTimer.current) { clearInterval(holdTimer.current); clearTimeout(holdTimer.current); holdTimer.current = null; } };
+  useEffect(() => stopHold, []);
   const [si, setSi] = useState(0);
   const [view, setView] = useState<number | null>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
-  useEffect(() => { setNote(null); setZone('acts'); setAi(0); setSi(0); setView(null); setMore(false); scroll.current?.scrollTo({ top: 0 }); }, [g.key]);
+  useEffect(() => { setNote(null); setZone('acts'); setAi(0); setSi(0); setView(null); setMore(false); setHold(false); stopHold(); scroll.current?.scrollTo({ top: 0 }); }, [g.key]);
   useEffect(() => { if (ai >= shown.length && shown.length) setAi(shown.length - 1); }, [shown.length]);
   useEffect(() => { if (zone === 'score' && !tops.length) setZone('acts'); if ((zone === 'meta' || zone === 'side') && !achs) setZone('acts'); }, [zone, tops.length, !!achs]);
 
@@ -115,6 +119,14 @@ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true,
   const mv = (f: () => void) => { sfx.play('move'); f(); };
   const goSide = (from: Zone) => { sfx.play('ok'); sideFrom.current = from; setZone('side'); };
   const runOpt = (o: DOpt | undefined) => { if (!o) return; setMore(false); if (o.k === '__lnk') { sfx.play('ok'); lnk.mutate({ id: inst!.id }); } else if (o.k === '__wine') { sfx.play('ok'); setWine(true); } else if (o.k === '__dir') { sfx.play('ok'); dir.mutate({ id: inst!.id }); } else if (o.k === '__plat') { sfx.play('ok'); plat.mutate({ id: inst!.id }); } else if (o.k === '__shots') { sfx.play('ok'); openShots.mutate({ title: g.title }); } else if (o.k === '__cover') changeCover(); else if (o.k === '__coverReset') { sfx.play('ok'); resetCover.mutate({ console: g.console!, title: g.title }); } else run(o.k, g); };
+  const pressInstall = () => {
+    stopHold();
+    const t0 = performance.now();
+    holdTimer.current = setInterval(() => {
+      if (!isDown('Enter')) { stopHold(); act(0); }
+      else if (performance.now() - t0 >= HOLD_MS) { stopHold(); sfx.play('ok'); setHold(true); }
+    }, 30);
+  };
   const act = (j: number) => { const o = shown[j]; if (o?.k === '__more') { sfx.play(more ? 'back' : 'ok'); setMi(0); setMore(!more); } else runOpt(o); };
 
   useKeys((k: Key) => {
@@ -125,6 +137,11 @@ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true,
       if (k === 'Escape' || k === 'Enter') { sfx.play('back'); setView(null); }
       else if (R && view < shots.length - 1) mv(() => setView(view + 1));
       else if (L && view > 0) mv(() => setView(view - 1));
+      return;
+    }
+    if (hold) {
+      if (k === 'Enter' && wantOpt) { setHold(false); sfx.play('ok'); return runOpt(wantOpt); }
+      sfx.play('back'); setHold(false);
       return;
     }
     if (more) {
@@ -156,7 +173,7 @@ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true,
     }
     if (k === 'Escape') { sfx.play('back'); return onBack(); }
     if (zone === 'acts') {
-      if (k === 'Enter') return act(ai);
+      if (k === 'Enter') return ai === 0 && holdable ? pressInstall() : act(ai);
       if (R && ai < shown.length - 1) mv(() => setAi(ai + 1));
       else if (L && ai > 0) mv(() => setAi(ai - 1));
       else if (U && tops.length) mv(() => { setPi(0); setZone('score'); });
@@ -233,10 +250,15 @@ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true,
             {note && <p className="gv-note">{note}</p>}
             <div className="gv-acts">{shown.map((o, j) => (
               <span key={o.k + j} className="gv-aw">
-                <button className={`${j === 0 ? 'pri' : ''} ${o.k === '__more' ? 'more' : ''} ${zone === 'acts' && ai === j && !more ? 'on' : ''} ${o.k === '__more' && more ? 'open' : ''}`}
-                  onClick={() => { if (zone === 'acts' && ai === j) act(j); else mv(() => { setZone('acts'); setAi(j); setMore(false); }); }}>
-                  {o.icon}{o.l}{o.k === '__more' && <i className="gv-caret">▾</i>}
+                <button className={`${j === 0 ? 'pri' : ''} ${o.k === '__more' ? 'more' : ''} ${zone === 'acts' && ai === j && !more ? 'on' : ''} ${(o.k === '__more' && more) || (j === 0 && hold) ? 'open' : ''} ${j === 0 && holdable ? 'hold' : ''}`}
+                  onPointerDown={j === 0 && holdable ? () => { holdFired.current = false; stopHold(); holdTimer.current = setTimeout(() => { holdFired.current = true; holdTimer.current = null; sfx.play('ok'); setZone('acts'); setAi(0); setHold(true); }, HOLD_MS); } : undefined}
+                  onPointerUp={j === 0 && holdable ? stopHold : undefined} onPointerLeave={j === 0 && holdable ? stopHold : undefined}
+                  onClick={() => { if (holdFired.current) { holdFired.current = false; return; } if (zone === 'acts' && ai === j) act(j); else mv(() => { setZone('acts'); setAi(j); setMore(false); setHold(false); }); }}>
+                  {o.icon}{o.l}{(o.k === '__more' || (j === 0 && holdable)) && <i className="gv-caret">▾</i>}
                 </button>
+                {j === 0 && hold && wantOpt && (
+                  <span className="gv-menu"><button className="on" onClick={() => { setHold(false); sfx.play('ok'); runOpt(wantOpt); }}>{wantOpt.icon}{wantOpt.l}</button></span>
+                )}
                 {o.k === '__more' && more && (
                   <span className="gv-menu">{rest.map((r, n) => (
                     <button key={r.k + n} className={mi === n ? 'on' : ''} onMouseEnter={() => setMi(n)} onClick={() => { sfx.play('ok'); runOpt(r); }}>{r.icon}{r.l}</button>

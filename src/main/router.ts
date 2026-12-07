@@ -149,7 +149,6 @@ export function createRouter(deps: RouterDeps) {
         }),
       status: t.procedure.query(() => art.status),
       refresh: t.procedure.mutation(() => art.refresh()),
-      // Capa escolhida pelo jogador: abre a janela para escolher a imagem; false se cancelou.
       pickCover: t.procedure.input(z.object({ console: z.string(), title: z.string() })).mutation(async ({ input }) => {
         const file = await pick(tt('Escolha a nova capa de {0}', { 0: input.title }), ['openFile'], {
           defaultPath: app.getPath('pictures'), filters: [{ name: tt('Imagens'), extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif'] }],
@@ -396,6 +395,14 @@ export function createRouter(deps: RouterDeps) {
 
     games: t.router({
       list: t.procedure.query(() => ach.listGames()),
+      wanted: t.procedure.query(() => {
+        db.prepare('DELETE FROM wanted_game WHERE catalog_id IN (SELECT catalog_id FROM installed_game WHERE catalog_id IS NOT NULL AND hidden_at IS NULL)').run();
+        return (db.prepare('SELECT catalog_id FROM wanted_game ORDER BY added_at').all() as { catalog_id: string }[]).map(r => r.catalog_id);
+      }),
+      want: t.procedure.input(z.object({ catalogId: z.string(), on: z.boolean() })).mutation(({ input }) => {
+        if (input.on) db.prepare('INSERT OR IGNORE INTO wanted_game (catalog_id, added_at) VALUES (?, ?)').run(input.catalogId, Date.now());
+        else db.prepare('DELETE FROM wanted_game WHERE catalog_id = ?').run(input.catalogId);
+      }),
       get: t.procedure.input(z.object({ id: z.string() })).query(({ input }) => ach.getGame(input.id)),
       chooseExe: t.procedure.input(z.object({ id: z.string() })).mutation(async ({ input }) => {
         const g = ach.getGame(input.id);
@@ -426,9 +433,7 @@ export function createRouter(deps: RouterDeps) {
         const dir = await pick(tt('Onde está {0} agora?', { 0: ach.getGame(input.id).title }), ['openDirectory']);
         return dir ? ach.relocate(input.id, dir) : null;
       }),
-      /** O que "apagar tudo" levaria junto: pastas de saves e conquistas do crack fora da pasta do jogo. */
       removePlan: t.procedure.input(z.object({ id: z.string() })).query(({ input }) => ({ saves: ach.saveDirs(input.id) })),
-      /** keep: só some da biblioteca (volta com o histórico se instalar de novo). Senão apaga o histórico; saves: manda as pastas do crack para a Lixeira. */
       remove: t.procedure.input(z.object({ id: z.string(), deletePrefix: z.boolean().optional(), keep: z.boolean().optional(), saves: z.boolean().optional() })).mutation(async ({ input }) => {
         if (input.keep) return ach.hideGame(input.id);
         if (input.saves) for (const d of ach.saveDirs(input.id)) {

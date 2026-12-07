@@ -103,7 +103,7 @@ export function PS4Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
   const game = st.page === 'game' && st.game ? all.get(st.game) ?? null : null;
   useEffect(() => { if (st.page === 'game' && st.game && all.size && !all.has(st.game)) up({ page: 'home', zone: 'row', game: null, from: null }); }, [st.page, st.game, all]);
 
-  const byPlay = useMemo(() => [...data.lib].sort((a, b) => (b.installed?.playMs ?? 0) - (a.installed?.playMs ?? 0)), [data.lib]);
+  const byPlay = useMemo(() => data.lib.filter(g => g.installed).sort((a, b) => (b.installed?.playMs ?? 0) - (a.installed?.playMs ?? 0)), [data.lib]);
   const statQ = useQueries({ queries: (st.page === 'time' ? byPlay : []).map(x => trpc.play.stats.queryOptions({ id: x.installed!.id })) });
   const stats = new Map(byPlay.map((x, i) => [x.key, statQ[i]?.data] as const));
 
@@ -156,6 +156,7 @@ export function PS4Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
       if (!inst.running) L.push({ k: 'uninstall', l: tt('Desinstalar'), ic: 'trash' }, { k: 'remove', l: tt('Remover da biblioteca'), ic: 'stop' });
     } else {
       if (x.repo && !self) L.push({ k: 'install', l: tt('Instalar'), ic: 'dl' });
+      if (x.catalog) L.push(x.wanted ? { k: 'want', l: tt('Tirar da biblioteca'), ic: 'stop' } : { k: 'want', l: tt('Adicionar à biblioteca'), ic: 'plus' });
       L.push({ k: 'add', l: self ? tt('Já instalei: adicionar pasta') : tt('Escolher pasta'), ic: 'folder' });
     }
     if (x.repo) L.push({ k: 'gh', l: tt('Ver no GitHub'), ic: 'link' });
@@ -182,6 +183,7 @@ export function PS4Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
       return;
     }
     sfx.play('ok');
+    if (k === 'want') { act.want(x, !x.wanted); return show(x.wanted ? tt('{0} saiu da biblioteca', { 0: x.title }) : tt('{0} está na biblioteca, sem instalar', { 0: x.title })); }
     if (k === 'add') { act.addFolder(x); return show(tt('Escolha a pasta onde o jogo está instalado')); }
     if (k === 'reinstall') { act.reinstall(x); return show(tt('Baixando {0} de novo… o tempo de jogo continua', { 0: x.repo })); }
     if (k === 'relink') { act.relink(x); return show(tt('Escolha onde o jogo está agora')); }
@@ -392,7 +394,7 @@ function Home({ row, split, g, st, self, clock, catCount, cname, feed, primary, 
         {row.map((x, k) => (
           <Fragment key={x.key}>
           {split > 0 && k === split && <span className="p4-div"><span className="p4-sec">{tt('Coleção')}</span></span>}
-          <button key={x.key} className={`p4-t ${k === i && z !== 'fn' ? 'on' : ''} ${x.installed?.missing ? 'missing' : ''}`} aria-label={x.title} onClick={e => onTile(k, e)}>
+          <button key={x.key} className={`p4-t ${k === i && z !== 'fn' ? 'on' : ''} ${x.installed?.missing || x.wanted ? 'missing' : ''}`} aria-label={x.title} onClick={e => onTile(k, e)}>
             <Art g={x} v="square" />
             {x.installed?.running && <span className="run"><Ic n="play" /></span>}
             <span className="band">{k === i ? primary : ''}</span>
@@ -406,7 +408,7 @@ function Home({ row, split, g, st, self, clock, catCount, cname, feed, primary, 
         <>
           <div className="p4-ti">
             <span className="t">{g.title}</span>
-            <small>{p ? p.error ?? `${p.stage}${p.pct > 0 && p.pct < 1 ? ` · ${Math.round(p.pct * 100)}%` : ''}` : g.installed?.missing ? (g.installed?.uninstalled ? tt('não instalado') : tt('pasta do jogo não encontrada')) : g.status ? STATUS_LABEL[g.status] : ''}</small>
+            <small>{p ? p.error ?? `${p.stage}${p.pct > 0 && p.pct < 1 ? ` · ${Math.round(p.pct * 100)}%` : ''}` : g.wanted ? tt('não instalado') : g.installed?.missing ? (g.installed?.uninstalled ? tt('não instalado') : tt('pasta do jogo não encontrada')) : g.status ? STATUS_LABEL[g.status] : ''}</small>
           </div>
           <Cards g={g} st={st} self={self} feed={gf} onCard={onCard} />
         </>

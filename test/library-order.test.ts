@@ -41,7 +41,6 @@ describe('ordem da biblioteca: jogados recentemente e coleção', () => {
 
 describe('grade com jogados recentemente em cima', async () => {
   const { gridStep } = await import('../src/shared/library');
-  // 3 recentes (linha 0) e 8 na coleção em 6 colunas (linhas 1 e 2).
   const step = (i: number, d: 'L' | 'R' | 'U' | 'D') => gridStep(i, 11, 6, 3, d);
   it('anda dentro de cada parte e não passa de uma para a outra pelos lados', () => {
     expect(step(0, 'R')).toBe(1);
@@ -68,5 +67,10 @@ describe('grade com jogados recentemente em cima', async () => {
     expect(gridStep(4, 10, 6, 0, 'D')).toBe(9);
     expect(gridStep(8, 10, 6, 0, 'U')).toBe(2);
     expect(gridStep(2, 10, 6, 0, 'U')).toBe('top');
+  });
+  it('jogo só na biblioteca, sem instalar, fica depois dos instalados e antes dos desinstalados', () => {
+    const { list, recent } = orderLibrary([{ title: 'Backlog', installed: null }, g('Apagado', null, { missing: true }), g('Zelda', null), g('Agora', NOW)], NOW);
+    expect(recent).toBe(1);
+    expect(list.map(x => x.title)).toEqual(['Agora', 'Zelda', 'Backlog', 'Apagado']);
   });
 });

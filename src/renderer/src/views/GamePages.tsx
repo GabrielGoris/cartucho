@@ -1,9 +1,9 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { CatalogGame } from '@shared/types';
 import { CONSOLE_NAME, isSelfInstall, SELF_INSTALL_NOTE, STATUS_LABEL } from '@shared/consoles';
 import { useTRPC } from '../trpc';
-import { Hints } from '../lib/input';
+import { Hints, isDown, LONG_PRESS_MS as HOLD_MS } from '../lib/input';
 import { useSpatialNav } from '../lib/spatial';
 import { useProgress } from '../lib/progress';
 import { ago, fmtDate, fmtPlay, fmtSize, plural } from '../lib/format';
@@ -136,11 +136,33 @@ export function CatalogPage({ game: c, installedId, active, onBack, onOpenInstal
   const trpc = useTRPC(), qc = useQueryClient();
   const install = useMutation(trpc.ports.install.mutationOptions({ onSuccess: g => { void qc.invalidateQueries(); sfx.play('ok'); onOpenInstalled(g.id); } }));
   const add = useMutation(trpc.games.addFromDialog.mutationOptions({ onSuccess: g => { void qc.invalidateQueries(); if (g) { sfx.play('ok'); onOpenInstalled(g.id); } } }));
+  const wantedQ = useQuery(trpc.games.wanted.queryOptions());
+  const want = useMutation(trpc.games.want.mutationOptions({ onSuccess: () => void qc.invalidateQueries({ queryKey: trpc.games.wanted.queryKey() }) }));
+  const wanted = (wantedQ.data ?? []).includes(c.id);
   const self = isSelfInstall(c.console);
   const portsDir = useQuery(trpc.settings.portsDir.queryOptions());
   const progress = useProgress(c.id);
   const root = useRef<HTMLDivElement>(null);
-  useSpatialNav(root, { active, initial: '[data-main]', onKey: k => { if (k === 'Escape') { sfx.play('back'); onBack(); return true; } } });
+  const [hold, setHold] = useState(false);
+  const holdTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const holdFired = useRef(false);
+  const stopHold = () => { if (holdTimer.current) { clearInterval(holdTimer.current); clearTimeout(holdTimer.current); holdTimer.current = null; } };
+  useEffect(() => stopHold, []);
+  const toggleWant = () => { setHold(false); sfx.play('ok'); want.mutate({ catalogId: c.id, on: !wanted }); };
+  const doInstall = () => { sfx.play('ok'); install.mutate({ catalogId: c.id }); };
+  useSpatialNav(root, { active, initial: '[data-main]', onKey: k => {
+    if (hold) { if (k === 'Enter') toggleWant(); else { sfx.play('back'); setHold(false); } return true; }
+    if (k === 'Escape') { sfx.play('back'); onBack(); return true; }
+    if (k === 'Enter' && root.current?.querySelector('[data-on]')?.hasAttribute('data-hold')) {
+      stopHold();
+      const t0 = performance.now();
+      holdTimer.current = setInterval(() => {
+        if (!isDown('Enter')) { stopHold(); doInstall(); }
+        else if (performance.now() - t0 >= HOLD_MS) { stopHold(); sfx.play('ok'); setHold(true); }
+      }, 30);
+      return true;
+    }
+  } });
 
   return (
     <div ref={root} className="gp-page">
@@ -158,7 +180,13 @@ export function CatalogPage({ game: c, installedId, active, onBack, onOpenInstal
             {installedId
               ? <button className="hm-go" data-hf data-main onClick={() => onOpenInstalled(installedId)}>{tt('NA BIBLIOTECA ▶')}</button>
               : <>
-                  {c.repo && !self && <button className="hm-go" data-hf data-main disabled={install.isPending || !!progress} onClick={() => { sfx.play('ok'); install.mutate({ catalogId: c.id }); }}>{tt('⬇ INSTALAR')}</button>}
+                  {c.repo && !self && <span className="hm-aw">
+                    <button className="hm-go" data-hf data-main data-hold disabled={install.isPending || !!progress}
+                      onPointerDown={() => { holdFired.current = false; stopHold(); holdTimer.current = setTimeout(() => { holdFired.current = true; holdTimer.current = null; sfx.play('ok'); setHold(true); }, HOLD_MS); }}
+                      onPointerUp={stopHold} onPointerLeave={stopHold}
+                      onClick={() => { if (holdFired.current) { holdFired.current = false; return; } doInstall(); }}>{tt('⬇ INSTALAR')}<i className="hm-caret">▾</i></button>
+                    {hold && <button className="hm-go ghost hm-drop" onClick={toggleWant}>{wanted ? tt('Tirar da biblioteca') : tt('Adicionar à biblioteca')}</button>}
+                  </span>}
                   <button className={`hm-go ${c.repo && !self ? 'ghost' : ''}`} data-hf data-main={c.repo && !self ? undefined : true} disabled={add.isPending || !!progress}
                     onClick={() => add.mutate({ catalogId: c.id })}>{self ? tt('JÁ INSTALEI: ADICIONAR PASTA') : tt('ESCOLHER PASTA')}</button>
                 </>}

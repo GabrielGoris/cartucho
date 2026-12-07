@@ -81,10 +81,9 @@ export function WiiHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
     if (i >= 0 && c >= 0) { shown.current = true; up({ page: Math.floor(c / PER), ci: c % PER }); open({ kind: 'game', key: lib[i]!.key }); }
     else if (all.has(game0)) { shown.current = true; open({ kind: 'game', key: all.get(game0)!.key }); }
   }, [game0, lib.length, all.size]);
-  const byPlay = useMemo(() => [...lib].sort((a, b) => (b.installed?.playMs ?? 0) - (a.installed?.playMs ?? 0)), [lib]);
+  const byPlay = useMemo(() => lib.filter(g => g.installed).sort((a, b) => (b.installed?.playMs ?? 0) - (a.installed?.playMs ?? 0)), [lib]);
   const found = useMemo(() => query.trim() ? [...data.catalog, ...data.lib.filter(x => !x.catalog)].filter(x => matchesQuery(query, x.title, x.platformName, x.catalog?.developer)) : data.catalog, [data.catalog, data.lib, query]);
 
-  // Jogados recentemente nas primeiras fileiras (com um relógio no canto); a coleção começa numa fileira nova.
   const split = data.recent, pad = split ? (COLS - (split % COLS)) % COLS : 0;
   const chans: Chan[] = [
     ...lib.slice(0, split).map(g => ({ key: g.key, g, recent: true })),
@@ -95,7 +94,6 @@ export function WiiHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
   const pages = Math.max(1, Math.ceil(chans.length / PER));
   const pageChans = chans.slice(st.page * PER, st.page * PER + PER);
   const curChan = st.zone === 'grid' && !pageChans[st.ci]?.gap ? pageChans[st.ci] ?? null : null;
-  /** Canal de verdade mais perto (os vãos depois dos recentes não recebem o cursor). */
   const solid = (ci: number, list = pageChans) => { let j = Math.min(ci, list.length - 1); while (j > 0 && list[j]?.gap) j--; return Math.max(0, j); };
 
   const view = st.view;
@@ -138,6 +136,7 @@ export function WiiHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
       if (!inst.running) L.push({ k: 'uninstall', l: tt('Desinstalar'), ic: 'trash' }, { k: 'remove', l: tt('Remover da biblioteca'), ic: 'stop' });
     } else {
       if (x.repo && !self) L.push({ k: 'install', l: tt('Instalar'), ic: 'dl' });
+      if (x.catalog) L.push(x.wanted ? { k: 'want', l: tt('Tirar da biblioteca'), ic: 'stop' } : { k: 'want', l: tt('Adicionar à biblioteca'), ic: 'plus' });
       L.push({ k: 'add', l: self ? tt('Já instalei: adicionar pasta') : tt('Escolher pasta'), ic: 'folder' });
     }
     if (x.repo) L.push({ k: 'gh', l: tt('Ver no GitHub'), ic: 'link' });
@@ -173,6 +172,7 @@ export function WiiHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
       return;
     }
     sfx.play('ok');
+    if (k === 'want') { act.want(x, !x.wanted); return show(x.wanted ? tt('{0} saiu da biblioteca', { 0: x.title }) : tt('{0} está na biblioteca, sem instalar', { 0: x.title })); }
     if (k === 'add') { act.addFolder(x); return show(tt('Escolha a pasta onde o jogo está instalado')); }
     if (k === 'reinstall') { act.reinstall(x); return show(tt('Baixando {0} de novo… o tempo de jogo continua', { 0: x.repo })); }
     if (k === 'relink') { act.relink(x); return show(tt('Escolha onde o jogo está agora')); }
@@ -265,7 +265,7 @@ export function WiiHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
               if (!ch || ch.gap) return <div key={`e${j}`} className="wi-ch empty" />;
               const on = !view && st.zone === 'grid' && st.ci === j;
               return (
-                <button key={ch.key} className={`wi-ch ${ch.sp ? 'special' : ''} ${on ? 'on' : ''} ${ch.g?.installed?.missing ? 'missing' : ''}`}
+                <button key={ch.key} className={`wi-ch ${ch.sp ? 'special' : ''} ${on ? 'on' : ''} ${ch.g?.installed?.missing || ch.g?.wanted ? 'missing' : ''}`}
                   onMouseEnter={() => { if (!view && (st.zone !== 'grid' || st.ci !== j)) { sfx.play('move'); up({ zone: 'grid', ci: j }); } }}
                   onClick={e => {
                     if (ch.g) return tileClick(e, ch.g, { select: () => up({ zone: 'grid', ci: j }), page: () => openChan(ch), play: () => run('play', ch.g!) });
