@@ -1071,4 +1071,6 @@ export const EN: Record<string, string> = {
   "Voltar para a capa original": "Restore original cover",
   "Adicionar à biblioteca": "Add to library",
   "{0} está na biblioteca, sem instalar": "{0} is in your library, not installed",
+  "Windows Defender examinando… {0} s": "Windows Defender scanning… {0} s",
+  "O download parou de responder por {0} s. Tente de novo.": "The download stopped responding for {0} s. Try again.",
 };

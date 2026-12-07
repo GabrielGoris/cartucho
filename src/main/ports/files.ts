@@ -47,26 +47,29 @@ export async function sha256File(file: string) {
   return h.digest('hex');
 }
 
-/**
- * Lê a saída do MpCmdRun. Só é ameaça quando ele diz que achou uma: o código 2 sozinho também sai quando
- * o Defender está desligado ou outro antivírus tomou o lugar dele ("Failed with hr = 0x800106BA").
- */
 export function defenderVerdict(code: number | null, out: string): 'clean' | 'threat' | 'skipped' {
   if (/found\s+([1-9]\d*)\s+threats?/i.test(out) || /LIST OF DETECTED THREATS|^\s*Threat\s+:/im.test(out)) return 'threat';
   if (code === 0 && !/failed with hr/i.test(out)) return 'clean';
   return 'skipped';
 }
 
-export function defenderScan(file: string): Promise<'clean' | 'skipped'> {
-  const exe = join(process.env.ProgramFiles || 'C:\\Program Files', 'Windows Defender', 'MpCmdRun.exe');
-  if (process.platform !== 'win32' || !existsSync(exe)) return Promise.resolve('skipped');
+export const DEFENDER_TIMEOUT_MS = 120_000;
+export const STALL_MS = 60_000;
+
+export function runDefender(exe: string, args: string[], timeoutMs = DEFENDER_TIMEOUT_MS, onTick?: (sec: number) => void): Promise<'clean' | 'skipped'> {
   return new Promise((ok, fail) => {
-    const p = spawn(exe, ['-Scan', '-ScanType', '3', '-File', file, '-DisableRemediation'], { windowsHide: true });
-    let out = '';
-    p.stdout.on('data', d => (out += d));
-    p.stderr.on('data', d => (out += d));
-    p.on('error', () => ok('skipped'));
+    const p = spawn(exe, args, { windowsHide: true });
+    let out = '', late = false;
+    const t0 = Date.now();
+    const tick = onTick ? setInterval(() => onTick(Math.round((Date.now() - t0) / 1000)), 1000) : null;
+    const timer = setTimeout(() => { late = true; p.kill(); }, timeoutMs);
+    const end = () => { clearTimeout(timer); if (tick) clearInterval(tick); };
+    p.stdout?.on('data', d => (out += d));
+    p.stderr?.on('data', d => (out += d));
+    p.on('error', () => { end(); ok('skipped'); });
     p.on('close', code => {
+      end();
+      if (late) { console.log(`[defender] passou de ${Math.round(timeoutMs / 1000)} s sem terminar; seguindo sem o resultado`); return ok('skipped'); }
       const v = defenderVerdict(code, out);
       if (v === 'threat') return fail(new Error(tt('O Windows Defender acusou o download. Nada foi instalado.')));
       if (v === 'skipped') console.log(`[defender] não deu para verificar (código ${code}): ${out.trim().split(/\r?\n/).pop() ?? ''}`);
@@ -75,28 +78,47 @@ export function defenderScan(file: string): Promise<'clean' | 'skipped'> {
   });
 }
 
-export async function fetchRelease(rel: Release, tmp: string, send: Send, fetch: Fetch, token: string | null) {
+export function defenderScan(file: string, onTick?: (sec: number) => void): Promise<'clean' | 'skipped'> {
+  const exe = join(process.env.ProgramFiles || 'C:\\Program Files', 'Windows Defender', 'MpCmdRun.exe');
+  if (process.platform !== 'win32' || !existsSync(exe)) return Promise.resolve('skipped');
+  return runDefender(exe, ['-Scan', '-ScanType', '3', '-File', file, '-DisableRemediation'], DEFENDER_TIMEOUT_MS, onTick);
+}
+
+export async function fetchRelease(rel: Release, tmp: string, send: Send, fetch: Fetch, token: string | null, stallMs = STALL_MS) {
+  const ctl = new AbortController();
+  let stall: ReturnType<typeof setTimeout> | undefined;
+  const arm = () => { clearTimeout(stall); stall = setTimeout(() => ctl.abort(), stallMs); };
+  arm();
+  try { return await fetchReleaseInner(rel, tmp, send, fetch, token, ctl.signal, arm, () => clearTimeout(stall)); }
+  catch (e) { if (ctl.signal.aborted) throw new Error(tt('O download parou de responder por {0} s. Tente de novo.', { 0: Math.round(stallMs / 1000) })); throw e; }
+  finally { clearTimeout(stall); }
+}
+
+async function fetchReleaseInner(rel: Release, tmp: string, send: Send, fetch: Fetch, token: string | null, signal: AbortSignal, arm: () => void, stop: () => void) {
   const archive = join(tmp, basename(rel.assetName));
-  let r = await fetch(rel.url, { headers: { 'User-Agent': 'Cartucho' } });
+  let r = await fetch(rel.url, { headers: { 'User-Agent': 'Cartucho' }, signal });
 
   if (r.status === 404 && rel.api?.startsWith('https://api.github.com/') && token)
-    r = await fetch(rel.api, { headers: { 'User-Agent': 'Cartucho', Accept: 'application/octet-stream', Authorization: `Bearer ${token}` } });
+    r = await fetch(rel.api, { headers: { 'User-Agent': 'Cartucho', Accept: 'application/octet-stream', Authorization: `Bearer ${token}` }, signal });
   if (!r.ok || !r.body) throw new Error(tt('O download falhou (erro {0}). Tente mais tarde.', { 0: r.status }));
   const total = Number(r.headers.get('content-length')) || rel.size || 0;
   let got = 0, last = 0;
   await pipeline(Readable.fromWeb(r.body as import('node:stream/web').ReadableStream), async function* (src) {
     for await (const chunk of src) {
       got += (chunk as Buffer).length;
+      arm();
       if (Date.now() - last > 150) { last = Date.now(); send({ stage: tt('Baixando {0}', { 0: rel.assetName }), pct: total ? got / total : 0 }); }
       yield chunk;
     }
   }, createWriteStream(archive));
+  signal.throwIfAborted();
+  stop();
   send({ stage: tt('Conferindo o download…'), pct: 1 });
   if (rel.digest && /^sha256:/i.test(rel.digest)) {
     if (rel.digest.slice(7).toLowerCase() !== await sha256File(archive)) throw new Error(tt('O download não bate com o hash publicado no GitHub. Nada foi instalado.'));
   }
   send({ stage: tt('Windows Defender examinando…'), pct: 1 });
-  const scan = await defenderScan(archive);
+  const scan = await defenderScan(archive, sec => send({ stage: tt('Windows Defender examinando… {0} s', { 0: sec }), pct: 1 }));
   return { archive, scan };
 }
 
@@ -192,7 +214,7 @@ export async function installInto(folder: string, src: string, oldTag: string | 
   try {
     const old = readdirSync(root).map(n => ({ p: join(root, n), t: statSync(join(root, n)).mtimeMs })).sort((a, b) => b.t - a.t).slice(2);
     for (const o of old) await fsp.rm(o.p, { recursive: true, force: true });
-  } catch { /* sem cópias antigas */ }
+  } catch { }
   return { kept, backup: existsSync(backup) ? backup : null };
 }
 
@@ -206,7 +228,7 @@ export async function filesIn(dir: string, base = dir, out: string[] = []) {
 
 export async function manifestOf(dir: string) {
   const out: Record<string, number> = {};
-  for (const rel of await filesIn(dir)) { try { out[rel.toLowerCase()] = (await fsp.stat(join(dir, rel))).size; } catch { /* sumiu */ } }
+  for (const rel of await filesIn(dir)) { try { out[rel.toLowerCase()] = (await fsp.stat(join(dir, rel))).size; } catch { } }
   return out;
 }
 

@@ -119,7 +119,6 @@ describe('instalar, atualizar e desinstalar', () => {
     expect(existsSync(g.exe!)).toBe(false);
     expect(readFileSync(join(g.installDir, 'save.dat'), 'utf8')).toBe('meu save');
     expect(readFileSync(join(g.installDir, 'config.ini'), 'utf8')).toBe('minha config');
-    // Continua na biblioteca como não instalado, e instalar de novo reaproveita a mesma pasta e entrada (o save fica).
     expect(ach.listGames()).toEqual([expect.objectContaining({ id: g.id, missing: true, uninstalled: true })]);
     const again = await ports.install('dono/MeuRecomp', { catalogId: g.catalogId! });
     expect(again).toMatchObject({ id: g.id, installDir: g.installDir, missing: false, uninstalled: false });
@@ -250,9 +249,35 @@ describe('verificação do Windows Defender', async () => {
   it('só acusa quando o Defender diz que achou ameaça', () => {
     expect(defenderVerdict(0, 'Scan starting...\r\nScan finished.\r\nScanning C:\\t\\a.zip found no threats.\r\n')).toBe('clean');
     expect(defenderVerdict(2, 'Scanning C:\\t\\a.zip found 1 threats.\r\n<===LIST OF DETECTED THREATS===>\r\nThreat                  : Virus:DOS/EICAR_Test_File\r\n')).toBe('threat');
-    // Defender desligado ou trocado por outro antivírus: também sai com 2, mas não é ameaça.
     expect(defenderVerdict(2, 'CmdTool: Failed with hr = 0x800106BA. Check C:\\Users\\x\\AppData\\Local\\Temp\\MpCmdRun.log for more information')).toBe('skipped');
     expect(defenderVerdict(2, '')).toBe('skipped');
     expect(defenderVerdict(0, 'CmdTool: Failed with hr = 0x80508023.')).toBe('skipped');
+  });
+});
+
+describe('Windows Defender que não termina', () => {
+  it('desiste depois do tempo e segue sem o resultado, contando os segundos', async () => {
+    const { runDefender } = await import('../src/main/ports/files');
+    const ticks: number[] = [];
+    const t0 = Date.now();
+    const r = await runDefender(process.execPath, ['-e', 'setTimeout(() => {}, 60000)'], 1500, s => ticks.push(s));
+    expect(r).toBe('skipped');
+    expect(Date.now() - t0).toBeLessThan(5000);
+    expect(ticks.length).toBeGreaterThan(0);
+  });
+});
+
+describe('download que para de responder', () => {
+  it('desiste depois do tempo sem receber nada e avisa', async () => {
+    const { fetchRelease } = await import('../src/main/ports/files');
+    const { mkdtempSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    const hang = ((_u: string, init?: RequestInit) => {
+      const body = new ReadableStream({ start(c) { c.enqueue(new Uint8Array([1, 2, 3])); init?.signal?.addEventListener('abort', () => c.error(new DOMException('aborted', 'AbortError'))); } });
+      return Promise.resolve(new Response(body, { status: 200 }));
+    }) as never;
+    const rel = { url: 'https://x/a.zip', assetName: 'a.zip', size: 10 } as never;
+    await expect(fetchRelease(rel, mkdtempSync(join(tmpdir(), 'st-')), () => {}, hang, null, 300)).rejects.toThrow(/parou de responder/);
   });
 });
