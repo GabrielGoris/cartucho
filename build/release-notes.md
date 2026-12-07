@@ -1,12 +1,11 @@
-## Cartucho 1.7.2
+## Cartucho 1.7.3
 
-### Correção
+### Novo
 
-- **Radar:** clicar em uma notificação de jogo novo agora abre direto a página do jogo no console, em vez de parar na tela inicial do console.
+- **Biblioteca sem instalar:** segure **Instalar** (A / Enter ou o clique do mouse) para abrir o menu com **Adicionar à biblioteca** e guardar o jogo para depois. A opção também fica em **Mais opções**. O jogo aparece na biblioteca como "não instalado" e sai dessa lista sozinho quando você instala.
 
-### Incluído desde a 1.7.1
+### Correções
 
-- **Todos os jogos:** o filtro **Instalados** agora mostra apenas jogos realmente instalados, e a rolagem vertical da grade não corta mais a última fileira.
-- **Abertura dos consoles:** apertar **A / ✕** (ou **B / ○**) durante a animação de entrada agora pula a abertura em vez de abrir o primeiro jogo sem querer.
-- **Início e Consoles:** **B / ○** no Início leva direto para **Consoles**, o botão `+` unifica adicionar pela pasta do PC ou pelo GitHub (abrindo espaço para até 8 jogos na tela inicial) e a borda de foco no topo da tela de Consoles foi corrigida.
-- **Horizon:** corrigido o bug que abria múltiplos modais ao vincular a conta.
+- **Instalação travada no Windows Defender:** a verificação agora mostra os segundos e, se passar de 2 minutos, o Cartucho segue com a instalação. A proteção em tempo real do Windows continua de olho no jogo.
+- **Download parado:** se o download ficar 1 minuto sem receber nada, o Cartucho avisa e libera para tentar de novo, em vez de ficar preso.
+- **Capas no catálogo:** jogos do catálogo extra sem capa agora usam a capa do IGDB.
