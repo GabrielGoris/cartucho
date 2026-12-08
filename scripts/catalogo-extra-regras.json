@@ -250,6 +250,10 @@
     "r2bir2/scda-recomp": {
       "nombre": "Tom Clancy's Splinter Cell: Double Agent",
       "consola": "xbox"
+    },
+    "DonSlopenberg/VF2reKOmped": {
+      "nombre": "Virtua Fighter 2",
+      "consola": "x360"
     }
   }
 }

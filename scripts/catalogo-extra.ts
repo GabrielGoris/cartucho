@@ -1,11 +1,11 @@
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CONSOLE_NAME, toConsoleId } from '../src/shared/consoles';
 import { type Asset, githubToken, guessAsset } from '../src/main/ports/github';
-import { artPlatform } from '../src/main/artwork/service';
-import { type IgdbGame, matchIgdb } from '../src/main/artwork/info';
-import { type IgdbRelease, PLATFORM_NAMES, SWITCH_TITLES, badAssetName, bestTitle, cleanName, consoleFromIgdb, covers, dedupe, descTitles, hasGameSignal, inferConsole, looksLikeTitle, nameVariants, outOfScope, riskReason, spamDescriptions, switchOnlyOnIgdb, titleKey } from './catalogo-extra-filtros';
+import { type IgdbGame } from '../src/main/artwork/info';
+import { IGDB_PLATFORM, type IgdbRelease, pickIgdbGame, PLATFORM_NAMES, SWITCH_TITLES, isSwitch, switchHint, badAssetName, bestTitle, cleanName, consoleFromIgdb, dedupe, descTitles, hasGameSignal, inferConsole, looksLikeTitle, nameVariants, outOfScope, riskReason, spamDescriptions, switchOnlyOnIgdb, titleKey } from './catalogo-extra-filtros';
 
 const outFile = process.argv[2] || 'catalogo-extra.json';
 const cacheFile = process.env.CARTUCHO_EXTRA_CACHE || process.argv[3] || '';
@@ -32,7 +32,7 @@ const OWNER_LIMIT = 250, OWNER_PAGES = 3;
 const STARTED = Date.now(), BUDGET_MS = Number(process.env.CARTUCHO_EXTRA_MINUTES || 45) * 60_000;
 const elapsed = () => Date.now() - STARTED;
 const SEARCH_SHARE = 0.35, OWNER_SHARE = 0.6;
-const RULES_V = 3;
+const RULES_V = 4;
 const FRESH_MS = 7 * 86400_000, KEEP_MS = 30 * 86400_000, FORGET_MS = 60 * 86400_000, CORE_RESERVE = 80;
 
 interface Ajuste { nombre?: string; consola?: string; estado?: string }
@@ -107,24 +107,39 @@ async function getIgdbToken() {
 
 type IgdbHit = IgdbGame & { release_dates?: IgdbRelease[] };
 
-async function resolveIgdbGame(title: string, platform: string | null, query = title): Promise<IgdbHit | null> {
+let igdbErrors = 0;
+
+async function igdbQuery(body: string): Promise<IgdbHit[]> {
+  for (let tries = 1; tries <= 4; tries++) {
+    const wait = igdbAt + 300 - Date.now();
+    if (wait > 0) await sleep(wait);
+    igdbAt = Date.now();
+    try {
+      const r = await fetch(`${IGDB}/games`, {
+        method: 'POST', body,
+        headers: { 'Client-ID': TWITCH_ID, Authorization: `Bearer ${igdbTok}`, Accept: 'application/json', 'User-Agent': UA },
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (r.ok) return (await r.json()) as IgdbHit[];
+      if (r.status !== 429 && r.status < 500) break;
+    } catch { }
+    await sleep(1000 * tries);
+  }
+  igdbErrors++;
+  return [];
+}
+
+const IGDB_FIELDS = 'fields id,name,aggregated_rating_count,platforms.name,cover.image_id,release_dates.date,release_dates.platform.name';
+
+async function resolveIgdbGame(title: string, platform: RegExp | null, query = title): Promise<IgdbHit | null> {
   if (!igdbTok) return null;
-  const wait = igdbAt + 300 - Date.now();
-  if (wait > 0) await sleep(wait);
-  igdbAt = Date.now();
   const q = query.replace(/["\\]/g, ' ').trim();
   if (!q) return null;
-  try {
-    const r = await fetch(`${IGDB}/games`, {
-      method: 'POST',
-      body: `search "${q}"; fields id,name,aggregated_rating_count,platforms.name,cover.image_id,release_dates.date,release_dates.platform.name; limit 10;`,
-      headers: { 'Client-ID': TWITCH_ID, Authorization: `Bearer ${igdbTok}`, Accept: 'application/json', 'User-Agent': UA },
-      signal: AbortSignal.timeout(15_000),
-    });
-    if (!r.ok) return null;
-    const games = (await r.json()) as IgdbHit[];
-    return matchIgdb(title, platform, games) ?? matchIgdb(title, null, games);
-  } catch { return null; }
+  const found = await igdbQuery(`search "${q}"; ${IGDB_FIELDS}; limit 15;`);
+  const hit = pickIgdbGame(title, platform, found);
+  if (hit) return hit;
+  const exact = await igdbQuery(`${IGDB_FIELDS}; where name ~ "${q}"; limit 10;`);
+  return pickIgdbGame(title, platform, exact);
 }
 
 async function readmeTitle(fullName: string): Promise<string | null> {
@@ -261,25 +276,24 @@ async function describe(repo: GhRepo, key: string, rel: RelInfo, hint?: string):
     const out = outOfScope(repo) ?? riskReason({ ...repo, created_at: undefined });
     if (out) return { entry: null, motivo: out };
   }
-  let consola = aj?.consola ?? inferConsole(repo);
+  let consola = aj?.consola ?? inferConsole(repo) ?? switchHint(repo);
   const strong = descTitles(repo.description);
   const rawReadme = await readmeTitle(repo.full_name);
   if (!aj && rawReadme && /\b(?:web|browser)\s*$/i.test(rawReadme)) return { entry: null, motivo: 'fora do pc' };
   const readme = rawReadme ? cleanName(rawReadme, !/\s/.test(rawReadme.trim())) : null;
-  const weak = [readme, cleanName(repo.name, true)];
+  const weak = [readme, cleanName(repo.name, true)].filter((n): n is string => !!n && n.split(/[^\p{L}]+/u).filter(w => w.length >= 3).length >= 2);
   let nombre: string | null = aj?.nombre ?? null;
   let portada: string | undefined;
   if (igdbTok) {
-    const plat = consola ? artPlatform(toConsoleId(consola), CONSOLE_NAME[toConsoleId(consola)] ?? PLATFORM_NAMES[consola] ?? consola) : null;
+    const plat = consola ? IGDB_PLATFORM[consola] ?? null : null;
     const names = aj?.nombre ? [aj.nombre] : [...strong.slice(0, 3), ...weak];
     const tries = [...new Map(names.filter((x): x is string => !!x && x.length >= 2).flatMap(nameVariants).map(v => [v.query, v])).values()].slice(0, 7);
     let matched: IgdbHit | null = null;
     for (const v of tries) {
       matched = await resolveIgdbGame(v.check, plat, v.query);
-      if (matched?.name && !covers(v.check, matched.name)) matched = null;
       if (matched?.name) break;
     }
-    if (!aj && switchOnlyOnIgdb(matched?.platforms)) return { entry: null, motivo: 'switch' };
+    if (!aj && switchOnlyOnIgdb(matched?.platforms)) consola = matched!.platforms!.every(p => /switch\s*2/i.test(p.name ?? '')) ? 'switch2' : 'switch';
     consola ??= consoleFromIgdb(matched?.platforms, `${repo.name} ${repo.description ?? ''}`, matched?.release_dates) ?? hint ?? null;
     if (!nombre && matched?.name) nombre = matched.name;
     if (matched?.cover?.image_id) portada = `https://images.igdb.com/igdb/image/upload/t_cover_big/${matched.cover.image_id}.jpg`;
@@ -288,8 +302,11 @@ async function describe(repo: GhRepo, key: string, rel: RelInfo, hint?: string):
   consola ??= hint ?? null;
   if (!nombre) return { entry: null, motivo: 'sem título' };
   if (!consola) return { entry: null, motivo: 'sem console' };
-  if (!aj && SWITCH_TITLES.test(nombre)) return { entry: null, motivo: 'switch' };
+  if (!aj && SWITCH_TITLES.test(nombre) && !isSwitch(consola)) consola = 'switch';
   const cid = toConsoleId(consola);
+  if (!aj && isSwitch(cid) && !portada) return { entry: null, motivo: 'switch sem confirmação do IGDB' };
+  if (!aj && isSwitch(cid) && repo.stargazers_count < 10) return { entry: null, motivo: 'switch com poucas estrelas' };
+  if (!aj && consola === 'mobile') return { entry: null, motivo: 'jogo de celular' };
   if (!aj && (cid === 'ps4' || cid === 'ps5') && repo.stargazers_count < 20) return { entry: null, motivo: 'ps4/ps5 com poucas estrelas' };
   return {
     entry: {
@@ -315,6 +332,12 @@ const asRepo = (e: Entrada): GhRepo => ({
 });
 const relOf = (e: Entrada): RelInfo => ({ tag: e.version, date: e.fecha, wip: e.estado === 'experimental' });
 
+function anonymous(e: Entrada): Entrada {
+  if (!isSwitch(e.consola)) return e;
+  const id = createHash('sha1').update(e.repo.toLowerCase()).digest('hex').slice(0, 12);
+  return { entry: `gh:nsw-${id}`, nombre: e.nombre, consola: e.consola, consola_nombre: e.consola_nombre, estado: e.estado, estrellas: 0, sin_enlace: true, ...(e.arte ? { arte: e.arte } : {}) } as Entrada;
+}
+
 function tidyLocal(e: Entrada): Entrada | null {
   const repo = asRepo(e);
   const aj = ajustes.get(e.repo.toLowerCase());
@@ -324,6 +347,7 @@ function tidyLocal(e: Entrada): Entrada | null {
   }
   if (outOfScope(repo) || riskReason({ ...repo, created_at: undefined })) return null;
   if ((e.consola === 'ps4' || e.consola === 'ps5') && e.estrellas < 20) return null;
+  if (isSwitch(e.consola)) return e.arte ? e : null;
   if (e.arte) { const t = cleanName(e.nombre); return looksLikeTitle(t) && t !== e.nombre ? { ...e, nombre: t } : e; }
   const nombre = bestTitle(descTitles(repo.description), repo.name);
   return nombre ? { ...e, nombre } : null;
@@ -348,7 +372,7 @@ async function main() {
   const entradas = new Map<string, Entrada>();
   let checked = 0, deferred = 0;
 
-  const RETRY = new Set(['sem console', 'sem título']);
+  const RETRY = new Set(['sem console', 'sem título', 'switch']);
   const retry = (o: CacheItem | undefined) => !!o && !o.entry && o.v !== RULES_V && RETRY.has(o.motivo ?? '');
   const urgency = (r: GhRepo) => { const o = cache[r.full_name.toLowerCase()]; return !o || retry(o) ? 0 : 1; };
   const pick = (repos: GhRepo[]) => repos
@@ -423,10 +447,11 @@ async function main() {
   for (const [key, item] of Object.entries(cache)) if (now - item.seen > FORGET_MS || existing.has(key)) delete cache[key];
 
   const tidy = [...entradas.values()].map(tidyLocal).filter((e): e is Entrada => !!e);
-  const list = dedupe(tidy, taken).sort((a, b) => b.estrellas - a.estrellas || a.nombre.localeCompare(b.nombre));
+  const list = dedupe(tidy, taken).map(anonymous).sort((a, b) => b.estrellas - a.estrellas || a.nombre.localeCompare(b.nombre));
   writeFileSync(outFile, JSON.stringify({ formato: 1, generado: new Date().toISOString(), entradas: list }, null, 2), 'utf8');
   if (cacheFile) writeFileSync(cacheFile, JSON.stringify(cache), 'utf8');
   console.log(`Conferidos agora: ${checked}, refeitos com as regras novas: ${redone}, deixados para a próxima: ${deferred}, tempo: ${Math.round(elapsed() / 60_000)} min`);
+  console.log(`IGDB: ${igdbErrors} consultas falharam`);
   console.log(`Limpeza final: ${entradas.size - tidy.length} fora, ${tidy.length - list.length} repetidos`);
   console.log(`Descartados: ${[...motivos].sort((a, b) => b[1] - a[1]).map(([m, n]) => `${m} ${n}`).join(', ')}`);
   console.log(`Catálogo extra: ${list.length} entradas salvas em ${outFile}`);

@@ -8,10 +8,10 @@ export interface RepoInfo {
   owner?: { login?: string };
 }
 
-const text = (r: Pick<RepoInfo, 'name' | 'description' | 'topics'>) => `${r.name} ${r.description ?? ''} ${(r.topics ?? []).join(' ')}`;
+const text = (r: Pick<RepoInfo, 'name' | 'description' | 'topics'>) => `${r.name} ${r.name.replace(/[-_.]+/g, ' ')} ${r.description ?? ''} ${(r.topics ?? []).join(' ')}`;
 
 const GAME_SIGNAL = new RegExp([
-  String.raw`recomp`, String.raw`recompil`, String.raw`decomp`, String.raw`\bports?\b`, String.raw`porting`, String.raw`portage`, String.raw`portierung`,
+  String.raw`recomp(?!ress|os|ens|uter)`, String.raw`recompil`, String.raw`decomp`, String.raw`\bports?\b`, String.raw`porting`, String.raw`portage`, String.raw`portierung`,
   String.raw`native\s+(?:pc|windows|linux)`, String.raw`nativ[oa]`, String.raw`rekompil`, String.raw`ricompil`, String.raw`biên dịch lại`,
   '移植', '重编译', '重編譯', 'リコンパイル', 'рекомпил', 'перекомпил', String.raw`порт\b`, '리컴파일', '포팅',
 ].join('|'), 'i');
@@ -37,7 +37,7 @@ export const SWITCH_TITLES = new RegExp([
   String.raw`monster\s+hunter\s+(?:rise|generations\s+ultimate|xx\b)`, String.raw`\bmhgu\b`, String.raw`clubhouse\s+games`, String.raw`ring\s+fit`, String.raw`arms\b.*nintendo`,
 ].join('|'), 'i');
 
-const SWITCH_WORDS = /\b(?:nintendo\s+switch|switch\s*2|for\s+switch|on\s+switch|switch\s+version|\(switch|nsw|yuzu|ryujinx|suyu|sudachi|citron|eden\s+emulator|exefs|romfs|nsp|xci)\b|-nx$|\bns2\b|任天堂switch|スイッチ/i;
+const SWITCH_WORDS = /\b(?:nintendo\s+switch|switch\s*2|for\s+switch|on\s+switch|switch\s+version|nsw|yuzu|xc2-recomp|ryujinx|suyu|sudachi|citron|eden\s+emulator|exefs|romfs|nsp|xci)\b|\(switch\b|-nx\b|\b0100[0-9a-f]{12}\b|\bns2\b|任天堂switch|スイッチ/i;
 
 const OUT_OF_SCOPE = [
   /\bps5\b.*\b(?:homebrew|jailbr(?:eak|oken)\w*|builder)\b|\b(?:homebrew|jailbr(?:eak|oken)\w*)\b.*\bps5\b|\bon\s+the\s+ps5\b|\bto\s+the\s+ps5\b|\bnative\s+playstation\s+5\b|ps5\s+port\b/i,
@@ -52,12 +52,13 @@ const OTHER_TARGET = [
   /(?<!\b(?:pc|windows|linux)\s)\bport\s+for\s+(?:the\s+)?(?:sega\s+)?(?:dreamcast|saturn|n?3ds|wii|psp|ps4|ps5|gamecube)\b/i,
   /\b(?:ported|port)\s+(?:of\s+.{1,60}?\s+)?to\s+(?:the\s+)?(?:new\s+)?(?:nintendo\s+)?(?:playstation\s+vita|ps\s*vita|vita|3ds|wii|saturn|dreamcast|ps4|ps5|psp|xbox\s+series|xbox\s+one|xbox\s*360|r36s|analogue\s+pocket)\b/i,
   /\b(?:for|on)\s+(?:the\s+|an?\s+)?(?:ps5|playstation\s+5|xbox\s+series|xbox\s+one|new\s+nintendo\s+3ds|nintendo\s+3ds|3ds|analogue\s+pocket|r36s)\b/i,
-  /\b(?:openorbis|developer\s+mode|dev\s+mode|analogue\s+pocket|openfpga|yaul|libogc)\b/i,
+  /\b(?:zeebo|hyperscan|m5stack|esp32|lilygo|t-deck|n-gage|anyps5|openorbis|developer\s+mode|dev\s+mode|analogue\s+pocket|openfpga|yaul|libogc)\b/i,
 ];
+const SWITCH_TARGET = /\bswitch\s+(?:homebrew\s+)?port\s+of\b|\bport(?:ed)?\s+to\s+(?:the\s+)?(?:nintendo\s+)?switch\b|\b(?:for|on)\s+(?:the\s+)?(?:nintendo\s+)?switch\b(?!\s*\))(?![^(]*\bto\s+(?:pc|windows|linux)\b)|\bswitch\s+homebrew\b|\bnro\b/i;
 const OTHER_TARGET_NAME = /[-_](?:ps5|ps4|xbox|3ds|wii|gx|psp|vita|dc|saturn|360|switch|nx|ps|android|web)[-_]?$/i;
 
-const ADDON = /\b(?:palettes?|menus|mods?|mode|patch|textures?|borders|reloaded|translation|hack)\b[^.]{0,60}\b(?:for|on)\s+(?:[A-Z][\w'!:-]*\s+){0,5}(?:[A-Z]\w*)?Recomp\b|\b(?:mode\s+for|online\s+(?:co-op|lobby|multiplayer)\s+for|online\s+lobby|match\s+relay|performance\s+patch|spanish\s+menus|real\s+16:9|widescreen\s+(?:patch|hack)\s+for)\b|^\W*(?:thirty|\d+)\s+more\b|^\W*online\s+(?:co-op|lobby|multiplayer)\b/i;
-const ADDON_NAME = /(?:^|[-_])(?:mods?|addons?|patch|palette|frames|textures?|widescreen|es|ptbr|pt-br|server|save-?convert(?:er)?|presence|randomizer|discord)(?:[-_]|$)|^[a-z0-9]+recomp[-_](?!pc$|port$|native$|linux$|windows$|releases?$)/i;
+const ADDON = /\b(?:palettes?|menus|mods?|mode|patch|textures?|borders|reloaded|translation|hack)\b[^.]{0,60}\b(?:for|on)\s+(?:[A-Z][\w'!:-]*\s+){0,5}(?:[A-Z]\w*)?Recomp\b|\bplay\s+.{2,60}?\s+as\s+.{2,60}?\s+characters\b|\b(?:mode\s+for|online\s+(?:co-op|lobby|multiplayer)\s+for|online\s+lobby|match\s+relay|performance\s+patch|spanish\s+menus|real\s+16:9|widescreen\s+(?:patch|hack)\s+for)\b|^\W*(?:thirty|\d+)\s+more\b|^\W*online\s+(?:co-op|lobby|multiplayer)\b/i;
+const ADDON_NAME = /(?:^|[-_])(?:mods?|addons?|patch|palette|frames|textures?|widescreen|es|ptbr|pt-br|server|save-?convert(?:er)?|presence|randomizer|discord|appimage|launcher|installer|fixes?|freecam|stereo|ci-assets)(?:[-_.]|$)|gen[1-4]-?recomp|^[a-z0-9]+recomp[-_](?!pc$|port$|native$|linux$|windows$|releases?$)/i;
 const RUNTIME = /^\W*(?:an?\s+)?(?:\S+\s+){0,4}(?:tool|tools|toolkit|toolchain|ide|framework|library|recompiler|decompiler|sdk)\b|^(?:\S+\s+){0,3}(?:games|titles)\s+(?:statically\s+)?recompiled\b|\b(?:runs?|play|turns?)\s+(?!(?:from|your|on|in|it|the\s+game)\b)(?:\S+\s+){0,5}(?:games|titles|discs|disc\s+images?)\b(?!\s+(?:of|from)\b)|\brom-to-c\b|\bany\s+(?:\S+\s+){0,2}games?\b|\b(?:your|all)\s+(?!own\b)(?:\S+\s+){0,3}games\b|\bcollection\s+of\s+(?:\S+\s+){0,2}games\b|^\W*motor\s+de\b|\bper-game\s+profiles\b|^\W*(?:an?\s+)?(?:\S+\s+){0,4}script\b|\bresearch\s+(?:project|baseline)\b|\b(?:recompilation|native-port|port)\s+front[\s-]?end\b|\bfrontend\s+and\s+native\s+pc\s+runtime\b|\bservers?\s+(?:closed|shut)|\bcartridge\s+module\b/i;
 const RUNTIME_NAME = /recompiler|^(?:n64|gba?|gbc|nes|snes|ps[1-3x]|psx|xenon|ps2-native|dol|sat|saturn|cps[12]|neogeo)[-_]?recomp(?:iled)?(?:[-_](?:clang|x|tools?|runtime|sdk))?$/i;
 
@@ -69,7 +70,7 @@ const PRODUCT_IS = /^\W*(?:fan\s+)?(?:community\s+)?(?:fixes\s+and\s+)?(?:tradu[
 const TOOL = /\b(?:static\s+recompiler|recompiler\s+for|(?:recomp(?:ilation)?|static\s+recompilation)\s+(?:runtime|librar(?:y|ies)|toolkit|framework)|runtime\s+librar(?:y|ies)|toolchain|\bsdk\b|compiler\s+and\s+linker|decompiler|disassembler|mod\s*(?:loader|platform|database)|mods\s+for|content\s+editor|save\s+editor|desktop\s+icons|(?:translation|tradu[cç][aã]o)\s+(?:patch|mod)|language\s+pack|pacote\s+de\s+idioma|dublagem\s+(?:pt-br\s+)?para|xdelta|release\s+tracker|awesome[-\s]list|curated\s+list|index\s+of|agent\s+skill|claude\s+code\s+skill|save\s*sync|cloud\s+(?:save|alternative)|re\s+toolkit)\b/i;
 const HUB = /\bfront\s*-?\s*end\s+for\b|\bgame\s+launcher\s+for\b|\bproject\s+hub\b|^(?:[^:—–-]{0,40}[:—–-]\s*)?(?:an?\s+|the\s+|uma?\s+|o\s+|el\s+|un\s+)?(?:(?:personal|shared|free|gratuito|cross-platform|windows|full-screen|offline|portable|portátil)\s+)*(?:game\s+)?(?:launcher|store|hub|dashboard|frontend)\b|\b(?:launcher|store|hub)\s+(?:for|para|em|e\s+instalador)\s+(?:all|your|the|native|pc|recomp|os|los|jogos|ports)|\b(?:all\s+in\s+one\s+place|num\s+lugar\s+s[oó]|um\s+lugar\s+s[oó])(?!\w)|\binstaller\s+for\s+a\s+\w+\s+recomp\b/i;
 
-const NON_GAME = /\b(?:discord|rich\s+presence|save\s+(?:file\s+)?converter|randomizer|program\s+manager|code\s+api|terminal\s+emulator|download\s+manager|aria2|ghostty|(?:desktop|whale)\s+pet|encarta|wallpaper|wii\s+menu|debug\s+watch|redis|in-memory\s+database|web\s+server|music\s+player|video\s+player|ip\s+cameras?|loudspeaker|film\s+(?:lab|stocks?)|input\s+method|输入法|网盘|kernel|firmware|router|(?:mouse|keyboard|gpu|usb)\s+(?:driver|configurator)|configurator\s+for|humanoid|reinforcement\s+learning|windows\s+(?:95|98(?:\s+se)?|xp|nt\s+4\.0|nt|2000|me)['’]?s?\s+own\s+userland|userland\s+statically|templeos|napster|flash\s+mx|borland|sambar|retail\s+plus|periodic\s+table|amazingmidi|power\s+goo|speech\s+synthesi[sz]er|stem\s+playback|damage\s+estimator|portable\s+builder)\b/i;
+const NON_GAME = /\b(?:system[-\s]menu|miner|mining|hashrate|smos|mumu|adb|discord|rich\s+presence|save\s+(?:file\s+)?converter|randomizer|program\s+manager|code\s+api|terminal\s+emulator|download\s+manager|aria2|ghostty|(?:desktop|whale)\s+pet|encarta|wallpaper|wii\s+menu|debug\s+watch|redis|in-memory\s+database|web\s+server|music\s+player|video\s+player|ip\s+cameras?|loudspeaker|film\s+(?:lab|stocks?)|input\s+method|输入法|网盘|kernel|firmware|router|(?:mouse|keyboard|gpu|usb)\s+(?:driver|configurator)|configurator\s+for|humanoid|reinforcement\s+learning|windows\s+(?:95|98(?:\s+se)?|xp|nt\s+4\.0|nt|2000|me)['’]?s?\s+own\s+userland|userland\s+statically|templeos|napster|flash\s+mx|borland|sambar|retail\s+plus|periodic\s+table|amazingmidi|power\s+goo|speech\s+synthesi[sz]er|stem\s+playback|damage\s+estimator|portable\s+builder)\b/i;
 
 export function riskReason(r: RepoInfo, now = Date.now()): string | null {
   const t = text(r);
@@ -84,8 +85,7 @@ const EMULATOR = (d: string) => /^\W*(?:\S+\s+){0,5}(?:emulator|emulador|emulate
 
 export function outOfScope(r: Pick<RepoInfo, 'name' | 'description' | 'topics'>): string | null {
   const t = text(r), d = r.description ?? '';
-  if (SWITCH_WORDS.test(t) || SWITCH_TITLES.test(t)) return 'switch';
-  if (OUT_OF_SCOPE.some(re => re.test(d)) || ANDROID_ONLY(d) || MAC_ONLY(d) || (OTHER_TARGET.some(re => re.test(d)) && !/\b(?:to|for|on)\s+(?:the\s+)?(?:pc|windows|linux)\b/i.test(d)) || (/\b(?:portmaster|linux\s+handhelds?)\b/i.test(d) && !/\bwindows\b/i.test(d)) || (OTHER_TARGET_NAME.test(r.name) && !/\b(?:pc|windows|linux)\b/i.test(d))) return 'fora do pc';
+  if (OUT_OF_SCOPE.some(re => re.test(d)) || ANDROID_ONLY(d) || MAC_ONLY(d) || (OTHER_TARGET.some(re => re.test(d)) && !/\b(?:to|for|on)\s+(?:the\s+)?(?:pc|windows|linux)\b/i.test(d)) || (SWITCH_TARGET.test(d) && !/\b(?:to|for|on)\s+(?:the\s+)?(?:pc|windows|linux)\b/i.test(d)) || (/\b(?:portmaster|linux\s+(?:arm\s+)?handhelds?)\b/i.test(d) && !/\bwindows\b/i.test(d)) || (OTHER_TARGET_NAME.test(r.name) && !/\b(?:pc|windows|linux)\b/i.test(d))) return 'fora do pc';
   if (NON_GAME.test(d)) return 'não é jogo';
   if (EMULATOR(d)) return 'ferramenta';
   if (PRODUCT_IS.test(d) || TOOL.test(d) || HUB.test(d) || RUNTIME.test(d) || RUNTIME_NAME.test(r.name)) return 'ferramenta';
@@ -107,10 +107,19 @@ export function spamDescriptions(repos: RepoInfo[]): Set<string> {
 const BAD_ASSET = /crack|keygen|loader\.exe|injector|activator|\.(?:scr|bat|cmd|vbs|js|ps1|lnk|jar|msi\.exe)$/i;
 export const badAssetName = (name: string) => BAD_ASSET.test(name);
 
+export const switchHint = (r: Pick<RepoInfo, 'name' | 'description' | 'topics'>): string | null => {
+  const t = text(r);
+  if (!SWITCH_WORDS.test(t) && !SWITCH_TITLES.test(t)) return null;
+  return /\bswitch\s*2\b|\bns2\b/i.test(t) ? 'switch2' : 'switch';
+};
+
+export const isSwitch = (c: string | null | undefined) => c === 'switch' || c === 'switch2';
+
 export const switchOnlyOnIgdb = (platforms: { name?: string }[] | undefined) =>
   !!platforms?.length && platforms.every(p => /switch/i.test(p.name ?? ''));
 
 const CODE_RULES: [string, RegExp][] = [
+  ['switch', /\b0100[0-9A-Fa-f]{12}\b/],
   ['ps3', /\b(?:BLUS|BLES|BCUS|BCES|BLJS|BLJM|BCJS|BCAS|BLAS|NPUB|NPEB|NPJB)[-_ ]?\d{5}\b/],
   ['ps4', /\bCUSA[-_ ]?\d{5}\b/],
   ['ps5', /\bPPSA[-_ ]?\d{5}\b/],
@@ -119,6 +128,8 @@ const CODE_RULES: [string, RegExp][] = [
 ];
 
 const WORD_RULES: [string, RegExp][] = [
+  ['switch2', /\b(?:nintendo\s+)?switch\s*2\b|\bns2\b/i],
+  ['switch', /\bnintendo\s+switch\b|\(switch\b|\bnsw\b|\bxc2-recomp\b|\bexefs\b|\bromfs\b/i],
   ['n64', /\b(?:n64|nintendo\s*64|n64recomp)\b|任天堂64|ニンテンドウ64/i],
   ['x360', /\b(?:x360|xbox[\s-]*360|xenonrecomp|rexglue|xbla|xbox\s+live\s+arcade)\b/i],
   ['xbox', /\b(?:og\s*xbox|original\s+xbox(?!\s*360)|xbe|xbox(?!\s*(?:360|one|series|live\s+arcade)))\b/i],
@@ -180,12 +191,12 @@ export function inferConsole(repo: Pick<RepoInfo, 'name' | 'description' | 'topi
 
 const IGDB_EXACT: Record<string, string> = {
   'playstation': 'ps1', 'nintendo entertainment system': 'nes', 'family computer': 'nes', 'family computer disk system': 'nes', 'super famicom': 'snes',
-  'nintendo gamecube': 'gc', 'game boy': 'gb', 'game boy color': 'gb', 'game boy advance': 'gb', 'nintendo ds': 'nds', 'nintendo dsi': 'nds',
+  'nintendo switch': 'switch', 'nintendo switch 2': 'switch2', 'nintendo gamecube': 'gc', 'game boy': 'gb', 'game boy color': 'gb', 'game boy advance': 'gb', 'nintendo ds': 'nds', 'nintendo dsi': 'nds',
 };
 const IGDB_PC = /\b(?:pc\s*\(microsoft\s+windows\)|microsoft\s+windows|dos|linux|mac)\b/i;
-const IGDB_SKIP = /\b(?:switch|ios|android|web\s+browser|stadia|xbox\s+(?:one|series)|playstation\s+(?:vita|vr))\b/i;
+const IGDB_SKIP = /\b(?:ios|android|web\s+browser|stadia|xbox\s+(?:one|series)|playstation\s+(?:vita|vr))\b/i;
 
-const GEN = ['nes', 'sms', 'megadrive', 'gb', 'snes', 'segacd', '32x', 'saturn', 'ps1', 'n64', 'dreamcast', 'ps2', 'gc', 'xbox', 'nds', 'psp', 'x360', 'wii', 'ps3', '3ds', 'wiiu', 'ps4', 'ps5'];
+const GEN = ['nes', 'sms', 'megadrive', 'gb', 'snes', 'segacd', '32x', 'saturn', 'ps1', 'n64', 'dreamcast', 'ps2', 'gc', 'xbox', 'nds', 'psp', 'x360', 'wii', 'ps3', '3ds', 'wiiu', 'ps4', 'switch', 'ps5', 'switch2'];
 const gen = (id: string) => { const i = GEN.indexOf(id); return i < 0 ? GEN.length : i; };
 
 export interface IgdbRelease { date?: number; platform?: { name?: string } }
@@ -296,6 +307,7 @@ export function looksLikeTitle(t: string): boolean {
   if (!/\p{L}{2}/u.test(t) || /^[a-z](?![A-Z])/.test(t) || /^(?:x86|x64)\b/i.test(t) || /^an?\s+(?:new|native|static|fan|faithful|small|simple|modern|very|unofficial|experimental|open|community|port|recomp|full|complete)\b/i.test(t) || /[a-z]\/[a-z]|_/.test(t)) return false;
   const ws = t.split(/\s+/);
   if (ws.length >= 3 && ws.slice(1).every(w => !/^[\p{Lu}\d]/u.test(w))) return false;
+  if (/\b(?:of|the)\s+(?:first|second|third|original)\b|^an?\s+of\b/.test(t)) return false;
   if (/\?$|\b(?:game|games|title)$|^what\s+is\b|https?:|^video\b|^(?:this|that|my|our)\b|^(?:need|desktop|small|barebones|owned-input|simply|cosmic|beavis)$/i.test(t)) return false;
   if (t.split(/\s+/).length > 12 || new RegExp(String.raw`^(?:${CON})$`, 'i').test(t)) return false;
   if (/recomp|decomp|\b(?:fuck\w*|shit|xd{2,})\b/i.test(t) || /^(?=\S{13,}$)(?:.*[a-z][A-Z]){2}/.test(t)) return false;
@@ -351,10 +363,6 @@ export function bestTitle(candidates: (string | null | undefined)[], _repoName?:
 
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI'];
 
-export function covers(candidate: string, official: string): boolean {
-  const a = words(candidate), b = [...words(official)];
-  return !b.length || b.filter(w => a.has(w)).length / b.length >= 0.5;
-}
 
 export function nameVariants(t: string): { query: string; check: string }[] {
   const out: { query: string; check: string }[] = [{ query: t, check: t }];
@@ -364,6 +372,9 @@ export function nameVariants(t: string): { query: string; check: string }[] {
   const r = /^(.*\S)\s+([IVX]{2,5})$/.exec(t);
   if (r && ROMAN.indexOf(r[2]!) > 1) add(`${r[1]} ${ROMAN.indexOf(r[2]!)}`);
   add(t.replace(/([a-z]{2,})(?=\d)/gi, '$1 '));
+  add(t.replace(/\s*\([^)]*\)/g, '').trim(), t);
+  const first = t.split(/\s*,\s+|\s+and\s+/)[0]!;
+  if (first !== t && first.split(/\s+/).length >= 2) add(first, first);
   const parts = t.split(/\s*[:–—]\s+/);
   if (parts.length > 1) { add(parts[0]!, t); add(parts.slice(1).join(' '), t); }
   return out;
@@ -381,4 +392,59 @@ export function dedupe<T extends { consola: string; nombre: string; estrellas: n
     if (!cur || e.estrellas > cur.estrellas || (e.estrellas === cur.estrellas && !!e.arte && !cur.arte)) best.set(k, e);
   }
   return [...best.values()];
+}
+
+export const IGDB_PLATFORM: Record<string, RegExp> = {
+  nes: /^(?:nintendo entertainment system|family computer(?: disk system)?)$/i, snes: /^(?:super nintendo entertainment system|super famicom)$/i,
+  n64: /^nintendo 64(?:dd)?$/i, gc: /gamecube/i, wii: /^wii$/i, wiiu: /^wii u$/i, switch: /^nintendo switch$/i, switch2: /^nintendo switch 2$/i,
+  gb: /^game boy(?: colou?r| advance)?$/i, nds: /^nintendo dsi?$/i, '3ds': /3ds/i, virtualboy: /virtual boy/i,
+  ps1: /^playstation$/i, ps2: /^playstation 2$/i, ps3: /^playstation 3$/i, ps4: /^playstation 4$/i, ps5: /^playstation 5$/i, psp: /^playstation portable$/i,
+  xbox: /^xbox$/i, x360: /^xbox 360$/i, pc: /windows|dos|linux|mac|pc-98|pc-88/i,
+  megadrive: /mega drive|genesis/i, segacd: /sega cd/i, '32x': /32x/i, saturn: /saturn/i, dreamcast: /dreamcast/i, sms: /master system/i,
+  arcade: /arcade|neo ?geo|cps|naomi|atomiswave|chihiro|lindbergh/i, amiga: /amiga/i, cdi: /cd-i/i, atarist: /atari st/i, jaguar: /jaguar/i,
+  c64: /commodore/i, msx: /msx/i, wonderswan: /wonderswan/i, mobile: /ios|android|mobile|j2me/i,
+};
+
+const STOP_WORDS = new Set(['the', 'and', 'of', 'a', 'an', 'in', 'to', 'for', 'no', 'de']);
+const ROMAN_NUM: Record<string, string> = { i: '1', ii: '2', iii: '3', iv: '4', v: '5', vi: '6', vii: '7', viii: '8', ix: '9', x: '10', xi: '11', xii: '12', xiii: '13', xiv: '14', xv: '15' };
+const toks = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/×/g, 'x')
+  .split(/[^a-z0-9]+/).filter(Boolean).map(w => ROMAN_NUM[w] ?? w);
+const NUM = /^\d+$/;
+
+export function titleMatches(candidate: string, official: string): boolean {
+  if (titleKey(candidate) === titleKey(official)) return true;
+  const a = toks(candidate), b = toks(official);
+  const bset = new Set(b);
+  if (a.some(w => NUM.test(w) && !bset.has(w))) return false;
+  const big = (l: string[]) => l.filter(w => !STOP_WORDS.has(w) && !NUM.test(w));
+  const A = big(a), B = big(b);
+  if (!A.length || !B.length) return false;
+  const covered = new Set<string>();
+  let hits = 0;
+  for (const w of A) {
+    if (bset.has(w)) { hits++; covered.add(w); continue; }
+    for (let i = 0; i + w.length <= B.length; i++) {
+      const run = B.slice(i, i + w.length);
+      if (w.length >= 2 && run.map(x => x[0]).join('') === w) { hits++; run.forEach(x => covered.add(x)); break; }
+    }
+  }
+  for (const w of B) if (A.includes(w)) covered.add(w);
+  if (hits / A.length < (A.length <= 3 ? 0.66 : 0.5)) return false;
+  if ([...new Set(B)].filter(w => covered.has(w)).length / new Set(B).size >= 0.5) return true;
+  const strip = (l: string[]) => (l[0] === 'the' ? l.slice(1) : l);
+  const sa = strip(a), sb = strip(b);
+  const prefix = sa.length >= 1 && sa.every((w, i) => sb[i] === w);
+  const suffix = sa.length >= 1 && sa.every((w, i) => sb[sb.length - sa.length + i] === w);
+  return prefix || suffix;
+}
+
+export interface IgdbLike { name?: string; platforms?: { name?: string }[]; aggregated_rating_count?: number }
+
+export function pickIgdbGame<T extends IgdbLike>(title: string, platform: RegExp | null, games: T[]): T | null {
+  const key = titleKey(title);
+  const same = (g: T) => titleKey(g.name ?? '') === key;
+  const on = (g: T) => !!platform && (g.platforms ?? []).some(p => platform.test(p.name ?? ''));
+  let pool = platform ? games.filter(g => on(g) && titleMatches(title, g.name ?? '')) : [];
+  if (!pool.length) pool = games.filter(same);
+  return [...pool].sort((x, y) => Number(same(y)) - Number(same(x)) || (y.aggregated_rating_count ?? 0) - (x.aggregated_rating_count ?? 0))[0] ?? null;
 }

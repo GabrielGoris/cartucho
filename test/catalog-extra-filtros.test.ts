@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { badAssetName, bestTitle, cleanName, consoleFromIgdb, covers, dedupe, descTitles, nameVariants, hasGameSignal, inferConsole, outOfScope, riskReason, spamDescriptions, switchOnlyOnIgdb, type RepoInfo } from '../scripts/catalogo-extra-filtros';
+import { switchHint, badAssetName, bestTitle, cleanName, consoleFromIgdb, dedupe, pickIgdbGame, titleMatches, IGDB_PLATFORM, descTitles, nameVariants, hasGameSignal, inferConsole, outOfScope, riskReason, spamDescriptions, switchOnlyOnIgdb, type RepoInfo } from '../scripts/catalogo-extra-filtros';
 
 const repo = (full: string, description: string | null, extra: Partial<RepoInfo> = {}): RepoInfo =>
   ({ full_name: full, name: full.split('/')[1]!, description, topics: [], stargazers_count: 20, created_at: '2025-01-01T00:00:00Z', owner: { login: full.split('/')[0] }, ...extra });
@@ -38,10 +38,12 @@ describe('catálogo extra: o que é golpe', () => {
 });
 
 describe('catálogo extra: o que fica de fora', () => {
-  it('Switch, mesmo sem a palavra Switch na descrição', () => {
-    expect(outOfScope(repo('Nycolazs/ProjectDodo', 'Project Dodo (formerly ACNHRecomp): a fan-made native port of Animal Crossing: New Horizons'))).toBe('switch');
-    expect(outOfScope(repo('jmars125/xc3-recomp', 'Static recompilation of Xenoblade Chronicles 3 to PC'))).toBe('switch');
-    expect(outOfScope(repo('sumeriangod/mpsrecomp', 'Native Windows port of Mario Party Superstars (v1.0.0) by static recompilation'))).toBe('switch');
+  it('reconhece jogo de Switch, mesmo sem a palavra Switch na descrição', () => {
+    expect(switchHint(repo('Nycolazs/ProjectDodo', 'Project Dodo (formerly ACNHRecomp): a fan-made native port of Animal Crossing: New Horizons'))).toBe('switch');
+    expect(switchHint(repo('jmars125/xc3-recomp', 'Static recompilation of Xenoblade Chronicles 3 to PC'))).toBe('switch');
+    expect(switchHint(repo('sumeriangod/mpsrecomp', 'Native Windows port of Mario Party Superstars (v1.0.0) by static recompilation'))).toBe('switch');
+    expect(switchHint(repo('a/b', 'Native port of a Nintendo Switch 2 game'))).toBe('switch2');
+    expect(outOfScope(repo('Nycolazs/ProjectDodo', 'Project Dodo: a fan-made native port of Animal Crossing: New Horizons'))).toBeNull();
     expect(switchOnlyOnIgdb([{ name: 'Nintendo Switch' }, { name: 'Nintendo Switch 2' }])).toBe(true);
     expect(switchOnlyOnIgdb([{ name: 'Nintendo Switch' }, { name: 'PC (Microsoft Windows)' }])).toBe(false);
   });
@@ -93,7 +95,7 @@ describe('catálogo extra: em qualquer língua', () => {
     expect(consoleFromIgdb([{ name: 'PlayStation' }], 'Syphon Filter 3 recomp')).toBe('ps1');
     expect(consoleFromIgdb([{ name: 'PC (Microsoft Windows)' }, { name: 'Xbox 360' }], 'FIFA 10 recomp')).toBe('x360');
     expect(consoleFromIgdb([{ name: 'PC (Microsoft Windows)' }, { name: 'PlayStation' }], 'Crazy Taxi (PC, 2002) recompiled')).toBe('pc');
-    expect(consoleFromIgdb([{ name: 'Nintendo Switch' }, { name: 'iOS' }], 'x')).toBeNull();
+    expect(consoleFromIgdb([{ name: 'Nintendo Switch' }, { name: 'iOS' }], 'x')).toBe('switch');
   });
 });
 
@@ -198,8 +200,8 @@ describe('catálogo extra: nome confiável', () => {
     expect(nameVariants('Final Fantasy 7').map(v => v.query)).toContain('Final Fantasy VII');
     expect(nameVariants('Nba2k7').map(v => v.query)).toContain('Nba 2k7');
     expect(nameVariants('Eternal Darkness: Bound Souls')).toContainEqual({ query: 'Eternal Darkness', check: 'Eternal Darkness: Bound Souls' });
-    expect(covers('Deep Sea', "SeaWorld Adventure Park: Shamu's Deep Sea Adventures")).toBe(false);
-    expect(covers('LOTR: Return of the King', 'The Lord of the Rings: The Return of the King')).toBe(true);
+    expect(titleMatches('Deep Sea', "SeaWorld Adventure Park: Shamu's Deep Sea Adventures")).toBe(false);
+    expect(titleMatches('LOTR: Return of the King', 'The Lord of the Rings: The Return of the King')).toBe(true);
   });
 
   it('ferramentas, servidores, conversores e emuladores ficam de fora', () => {
@@ -211,5 +213,51 @@ describe('catálogo extra: nome confiável', () => {
     expect(outOfScope(repo('a/LagoonSNESRecomp', 'Lagoon Companion: native SNES port for Windows. Bring your own games.'))).toBeNull();
     expect(outOfScope(repo('a/1vs100', '1 vs 100 Xbox 360 game, ported to PC (windows, linux, mac) and xbox one/series in dev mode'))).toBeNull();
     expect(riskReason(repo('a/forza', 'Forza Horizon 5 Hack 2026 Mexico Garage Toolkit'), NOW)).toBe('golpe');
+  });
+});
+
+describe('catálogo extra: o que a varredura achou', () => {
+  it('Switch entre parênteses, por ferramenta de Switch e no nome com sublinhado; port feito para o Switch fica fora', () => {
+    expect(inferConsole(repo('ACGNnsj/hayarigami-recomp', 'Hayarigami 1-2-3 (Switch) native PC port - xc2-recomp fork'))).toBe('switch');
+    expect(switchHint(repo('dimchang/TOTK_RECOMP_LAUCHER', null))).toBe('switch');
+    expect(outOfScope(repo('slicey64/rehatched-nx', 'Switch port of the PC static recompilation of the Angry Birds Trilogy'))).toBe('fora do pc');
+    expect(outOfScope(repo('a/b', 'Hayarigami 1-2-3 (Switch) native PC port'))).toBeNull();
+  });
+
+  it('"recompress", "recompose" e similares não contam como recomp', () => {
+    expect(hasGameSignal(repo('koturn/RecompressPng', 'Recompressing PNG files in directory'))).toBe(false);
+    expect(hasGameSignal(repo('x/static-recompose', 'Download page'))).toBe(false);
+    expect(hasGameSignal(repo('x/kart-recomp', 'Kart World, static recomp'))).toBe(true);
+  });
+
+  it('mods de outro recomp pelo nome, minerador e portáteis só Linux ARM', () => {
+    expect(outOfScope(repo('Link4Electronics/BanjoRecomp-AppImage', 'Unofficial AppImage of Banjo: Recompiled'))).toBe('mod');
+    expect(outOfScope(repo('RadekHM/xp_multiplier_gen1recomp', 'OPTIONS EXP multiplier'))).toBe('mod');
+    expect(outOfScope(repo('Whuynhh/VeriblockMinerSMOS', 'Veriblock Miner recompiled into zip format for SMOS'))).toBe('não é jogo');
+    expect(outOfScope(repo('EapRules/icerage-native-arm', 'Ice Rage running natively on Linux ARM handhelds'))).toBe('fora do pc');
+    expect(outOfScope(repo('a/ultima-v-native', 'A native C++ port of Ultima V for Windows and LilyGO T-Deck Plus'))).toBeNull();
+  });
+});
+
+describe('catálogo extra: conferência com o IGDB', () => {
+  it('aceita sigla, subtítulo, nome mais longo e numeral romano; recusa jogo vizinho', () => {
+    for (const [a, b] of [['GTA V', 'Grand Theft Auto V'], ['NFS High Stakes', 'Need for Speed: High Stakes'], ['Pokémon Yellow', 'Pokémon Yellow Version: Special Pikachu Edition'],
+      ['Civilization', "Sid Meier's Civilization"], ['Alundra 2', 'Alundra 2: A New Legend Begins'], ['Final Fantasy 7', 'Final Fantasy VII'], ['Kamaitachi no Yoru ×3', 'Kamaitachi no Yoru x3']])
+      expect(titleMatches(a!, b!)).toBe(true);
+    for (const [a, b] of [['Persona 2', 'Persona 3'], ['Mega Man 8', 'Mega Man X8'], ['Spyro Trilogy', 'Spyro the Dragon'], ['Xenosaga trilogy', 'Xenosaga Episode I: Der Wille zur Macht']])
+      expect(titleMatches(a!, b!)).toBe(false);
+  });
+
+  it('prefere o jogo da plataforma certa, inclusive Game Boy Advance e 3DS', () => {
+    const games = [{ name: 'Golden Sun', platforms: [{ name: 'Game Boy Advance' }] }, { name: 'Golden Sun: Dark Dawn', platforms: [{ name: 'Nintendo DS' }] }];
+    expect(pickIgdbGame('Golden Sun: The Broken Seal', IGDB_PLATFORM.gb!, games)?.name).toBe('Golden Sun');
+    expect(pickIgdbGame('A Link Between Worlds', IGDB_PLATFORM['3ds']!, [{ name: 'The Legend of Zelda: A Link Between Worlds', platforms: [{ name: 'Nintendo 3DS' }] }])?.name).toBe('The Legend of Zelda: A Link Between Worlds');
+    expect(pickIgdbGame('Deep Sea', IGDB_PLATFORM.gc!, [{ name: "SeaWorld Adventure Park: Shamu's Deep Sea Adventures", platforms: [{ name: 'Nintendo GameCube' }] }])).toBeNull();
+  });
+
+  it('mod que mistura jogos e menu de sistema ficam de fora', () => {
+    expect(outOfScope(repo('9je/hollow-knight-melee', "Play Hollow Knight as Super Smash Bros. Melee characters, running Melee's own recompiled code"))).toBe('mod');
+    expect(outOfScope(repo('mstan/CDiMenuRecomp', 'CD-i Menu Recomp standalone system-menu consumer'))).toBe('não é jogo');
+    expect(bestTitle(['A of the first PS1 Mary-Kate'])).toBeNull();
   });
 });
