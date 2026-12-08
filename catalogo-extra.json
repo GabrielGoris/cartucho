@@ -1,6 +1,6 @@
 {
   "formato": 1,
-  "generado": "2026-12-08T17:25:33.927Z",
+  "generado": "2026-12-08T18:02:26.369Z",
   "entradas": [
     {
       "entry": "gh:sulphurs16/regaliant",
@@ -717,6 +717,24 @@
       }
     },
     {
+      "entry": "gh:wuzzy450/openraven",
+      "nombre": "Halo: Fireteam Raven",
+      "repo": "wuzzy450/OpenRaven",
+      "consola": "other",
+      "consola_nombre": "Arcade",
+      "desarrollador": "wuzzy450",
+      "estado": "playable",
+      "desc": {
+        "en": "Play the Halo: Fireteam Raven arcade game on PC. Free, open-source, native on Windows 10/11 and Linux: one-click setup, controller + keyboard, any resolution, max-quality graphics, FSR 2, frame generation, HDR10 and an in-game settings menu."
+      },
+      "version": "v1.1.4",
+      "fecha": "2026-11-25",
+      "estrellas": 64,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3vv3.jpg"
+      }
+    },
+    {
       "entry": "gh:buyukcaglar/nfsse",
       "nombre": "The Need for Speed: Special Edition",
       "repo": "Buyukcaglar/NFSSE",
@@ -732,24 +750,6 @@
       "estrellas": 64,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaudf.jpg"
-      }
-    },
-    {
-      "entry": "gh:wuzzy450/openraven",
-      "nombre": "Halo: Fireteam Raven",
-      "repo": "wuzzy450/OpenRaven",
-      "consola": "other",
-      "consola_nombre": "Arcade",
-      "desarrollador": "wuzzy450",
-      "estado": "playable",
-      "desc": {
-        "en": "Play the Halo: Fireteam Raven arcade game on PC. Free, open-source, native on Windows 10/11 and Linux: one-click setup, controller + keyboard, any resolution, max-quality graphics, FSR 2, frame generation, HDR10 and an in-game settings menu."
-      },
-      "version": "v1.1.4",
-      "fecha": "2026-11-25",
-      "estrellas": 63,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3vv3.jpg"
       }
     },
     {
@@ -783,7 +783,7 @@
       },
       "version": "v0.1.24",
       "fecha": "2026-12-08",
-      "estrellas": 62,
+      "estrellas": 63,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4oq4.jpg"
       }
@@ -1149,6 +1149,24 @@
       }
     },
     {
+      "entry": "gh:pacetea/world-across",
+      "nombre": "The Legend of Zelda: A Link Between Worlds",
+      "repo": "PaceTea/world-across",
+      "consola": "other",
+      "consola_nombre": "Nintendo 3DS",
+      "desarrollador": "PaceTea",
+      "estado": "playable",
+      "desc": {
+        "en": "Native PC port of A Link Between Worlds (3DS) by static recompilation, with a GPU renderer. No game data included: bring your own dump."
+      },
+      "version": "v0.1.5",
+      "fecha": "2026-11-23",
+      "estrellas": 49,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3p0j.jpg"
+      }
+    },
+    {
       "entry": "gh:pugdev3/deltaport",
       "nombre": "Deltarune",
       "repo": "pugdev3/deltaport",
@@ -1200,24 +1218,6 @@
       "estrellas": 48
     },
     {
-      "entry": "gh:pacetea/world-across",
-      "nombre": "The Legend of Zelda: A Link Between Worlds",
-      "repo": "PaceTea/world-across",
-      "consola": "other",
-      "consola_nombre": "Nintendo 3DS",
-      "desarrollador": "PaceTea",
-      "estado": "playable",
-      "desc": {
-        "en": "Native PC port of A Link Between Worlds (3DS) by static recompilation, with a GPU renderer. No game data included: bring your own dump."
-      },
-      "version": "v0.1.5",
-      "fecha": "2026-11-23",
-      "estrellas": 48,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3p0j.jpg"
-      }
-    },
-    {
       "entry": "gh:tekrantgaming/trials-revolution-collection",
       "nombre": "Trials HD",
       "repo": "TekRantGaming/Trials-ReVolution-Collection",
@@ -1251,6 +1251,24 @@
       "estrellas": 46,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4l10.jpg"
+      }
+    },
+    {
+      "entry": "gh:davidptrssvea/hotd-scarlet-dawn-recomp",
+      "nombre": "The House of the Dead: Scarlet Dawn",
+      "repo": "davidptrssvea/HOTD-Scarlet-Dawn-recomp",
+      "consola": "other",
+      "consola_nombre": "Arcade",
+      "desarrollador": "davidptrssvea",
+      "estado": "playable",
+      "desc": {
+        "en": "House of The Dead Scarlet Dawn Pc Recomp with lots of graphic settings and full lightgun support."
+      },
+      "version": "v1.0.15",
+      "fecha": "2026-12-06",
+      "estrellas": 46,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7jzx.jpg"
       }
     },
     {
@@ -1356,24 +1374,6 @@
       "estrellas": 45,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co30zd.jpg"
-      }
-    },
-    {
-      "entry": "gh:davidptrssvea/hotd-scarlet-dawn-recomp",
-      "nombre": "The House of the Dead: Scarlet Dawn",
-      "repo": "davidptrssvea/HOTD-Scarlet-Dawn-recomp",
-      "consola": "other",
-      "consola_nombre": "Arcade",
-      "desarrollador": "davidptrssvea",
-      "estado": "playable",
-      "desc": {
-        "en": "House of The Dead Scarlet Dawn Pc Recomp with lots of graphic settings and full lightgun support."
-      },
-      "version": "v1.0.15",
-      "fecha": "2026-12-06",
-      "estrellas": 45,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7jzx.jpg"
       }
     },
     {
@@ -1512,21 +1512,6 @@
       }
     },
     {
-      "entry": "gh:luisxl15/guitar-hero-3-recomp-",
-      "nombre": "Guitar Hero III: Legends of Rock",
-      "repo": "luisxl15/Guitar-Hero-3-Recomp-",
-      "consola": "ps2",
-      "consola_nombre": "PlayStation 2",
-      "desarrollador": "luisxl15",
-      "estado": "playable",
-      "version": "1.0",
-      "fecha": "2026-08-31",
-      "estrellas": 41,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1wqm.jpg"
-      }
-    },
-    {
       "entry": "gh:samuelmadureira23/allstars-port",
       "nombre": "PlayStation All-Stars Battle Royale",
       "repo": "samuelMadureira23/allstars-port",
@@ -1555,7 +1540,7 @@
       "desc": {
         "en": "Fan-made native Windows port of Resident Evil: Dead Aim (PS2). Requires your own original disc image. No game data included."
       },
-      "version": "v1.4.0-alpha",
+      "version": "v1.4.1-alpha",
       "fecha": "2026-12-08",
       "estrellas": 41,
       "arte": {
@@ -1596,6 +1581,21 @@
       "estrellas": 41,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2mtz.jpg"
+      }
+    },
+    {
+      "entry": "gh:luisxl15/guitar-hero-3-recomp-",
+      "nombre": "Guitar Hero III: Legends of Rock",
+      "repo": "luisxl15/Guitar-Hero-3-Recomp-",
+      "consola": "ps2",
+      "consola_nombre": "PlayStation 2",
+      "desarrollador": "luisxl15",
+      "estado": "playable",
+      "version": "1.0",
+      "fecha": "2026-08-31",
+      "estrellas": 40,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1wqm.jpg"
       }
     },
     {
@@ -1725,6 +1725,24 @@
       }
     },
     {
+      "entry": "gh:beckerd/psp_jgr_portable",
+      "nombre": "Jet Grind Radio",
+      "repo": "beckerd/psp_jgr_portable",
+      "consola": "psp",
+      "consola_nombre": "PSP",
+      "desarrollador": "beckerd",
+      "estado": "playable",
+      "desc": {
+        "en": "Jet Grind Radio for the PSP, native port with no original game assets included"
+      },
+      "version": "1.1.0",
+      "fecha": "2026-12-08",
+      "estrellas": 36,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3rjd.jpg"
+      }
+    },
+    {
       "entry": "gh:undecuple/qwarks-awakening",
       "nombre": "Qwark's Awakening: Ratchet & Clank",
       "repo": "undecuple/qwarks-awakening",
@@ -1773,24 +1791,6 @@
       "estrellas": 36,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co72g0.jpg"
-      }
-    },
-    {
-      "entry": "gh:beckerd/psp_jgr_portable",
-      "nombre": "Jet Grind Radio",
-      "repo": "beckerd/psp_jgr_portable",
-      "consola": "psp",
-      "consola_nombre": "PSP",
-      "desarrollador": "beckerd",
-      "estado": "playable",
-      "desc": {
-        "en": "Jet Grind Radio for the PSP, native port with no original game assets included"
-      },
-      "version": "1.1.0",
-      "fecha": "2026-12-08",
-      "estrellas": 35,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3rjd.jpg"
       }
     },
     {
@@ -2730,6 +2730,21 @@
       }
     },
     {
+      "entry": "gh:wootbeer/gvrecomp",
+      "nombre": "GunValkyrie",
+      "repo": "wootbeer/gvrecomp",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "wootbeer",
+      "estado": "playable",
+      "desc": {
+        "en": "GunValkyrie Recomp PC Port"
+      },
+      "version": "v0.1.2",
+      "fecha": "2026-12-03",
+      "estrellas": 24
+    },
+    {
       "entry": "gh:projectsawgod/sawgod",
       "nombre": "Makai Toushi SaGa",
       "repo": "projectsawgod/sawgod",
@@ -2905,21 +2920,6 @@
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8jav.jpg"
       }
-    },
-    {
-      "entry": "gh:wootbeer/gvrecomp",
-      "nombre": "GunValkyrie",
-      "repo": "wootbeer/gvrecomp",
-      "consola": "xbox",
-      "consola_nombre": "Xbox",
-      "desarrollador": "wootbeer",
-      "estado": "playable",
-      "desc": {
-        "en": "GunValkyrie Recomp PC Port"
-      },
-      "version": "v0.1.2",
-      "fecha": "2026-12-03",
-      "estrellas": 23
     },
     {
       "entry": "gh:ghostducky13/speed-force-justice-league-heroes-windows-recompilation",
@@ -3271,7 +3271,7 @@
       "desc": {
         "en": "ReSettlered II: static recompilation of The Settlers II Gold Edition (Die Siedler II) to native C with SDL3"
       },
-      "version": "v1.2.3",
+      "version": "v1.2.4",
       "fecha": "2026-12-08",
       "estrellas": 22,
       "arte": {
@@ -5910,18 +5910,18 @@
       }
     },
     {
-      "entry": "gh:syncr0ndi/alleycat-recomp",
+      "entry": "gh:petarov/alleycat.exe",
       "nombre": "Alley Cat",
-      "repo": "Syncr0ndi/AlleyCat-Recomp",
+      "repo": "petarov/alleycat.exe",
       "consola": "pc",
       "consola_nombre": "PC",
-      "desarrollador": "Syncr0ndi",
+      "desarrollador": "petarov",
       "estado": "playable",
       "desc": {
-        "en": "Recompilation of the IBM game Alley Cat by Bill Williams."
+        "en": "x86_64 recompilation of Alley Cat - a video game by Bill Williams for Atari (1983) and IBM PC (1984)"
       },
-      "version": "v1.0",
-      "fecha": "2026-11-21",
+      "version": "1.3",
+      "fecha": "2026-10-16",
       "estrellas": 9,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7u78.jpg"
@@ -6498,6 +6498,24 @@
       "estrellas": 8,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3c0h.jpg"
+      }
+    },
+    {
+      "entry": "gh:rzrbld/thefamilia",
+      "nombre": "Familia",
+      "repo": "rzrbld/TheFamilia",
+      "consola": "pc",
+      "consola_nombre": "PC",
+      "desarrollador": "rzrbld",
+      "estado": "experimental",
+      "desc": {
+        "en": "The Familia — ARM64 Linux port of Mafia: The City of Lost Heaven (2002), using static recompilation, SDL2 and OpenGL ES. Players supply their own game files."
+      },
+      "version": "v0.2.8-beta",
+      "fecha": "2026-11-11",
+      "estrellas": 8,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2sby.jpg"
       }
     },
     {
@@ -7137,24 +7155,6 @@
       "estrellas": 7,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2j7x.jpg"
-      }
-    },
-    {
-      "entry": "gh:rzrbld/thefamilia",
-      "nombre": "Familia",
-      "repo": "rzrbld/TheFamilia",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "rzrbld",
-      "estado": "experimental",
-      "desc": {
-        "en": "The Familia — ARM64 Linux port of Mafia: The City of Lost Heaven (2002), using static recompilation, SDL2 and OpenGL ES. Players supply their own game files."
-      },
-      "version": "v0.2.8-beta",
-      "fecha": "2026-11-11",
-      "estrellas": 7,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2sby.jpg"
       }
     },
     {
@@ -7929,24 +7929,6 @@
       }
     },
     {
-      "entry": "gh:jojitagamerhd/arcadebros1983-recomp",
-      "nombre": "Mario Bros.",
-      "repo": "JojitaGamerHD/ArcadeBros1983-Recomp",
-      "consola": "nes",
-      "consola_nombre": "NES",
-      "desarrollador": "JojitaGamerHD",
-      "estado": "playable",
-      "desc": {
-        "en": "Recompilación nativa de Mario Bros. (1983) para Windows mediante NESRecomp."
-      },
-      "version": "v1.0.9",
-      "fecha": "2026-11-30",
-      "estrellas": 6,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co42ph.jpg"
-      }
-    },
-    {
       "entry": "gh:carnevil-recomp/carnevil-recomp",
       "nombre": "Midway's CarnEvil",
       "repo": "carnevil-recomp/carnevil-recomp",
@@ -8655,6 +8637,24 @@
       "estrellas": 5,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8628.jpg"
+      }
+    },
+    {
+      "entry": "gh:jojitagamerhd/arcadebros1983-recomp",
+      "nombre": "Mario Bros.",
+      "repo": "JojitaGamerHD/ArcadeBros1983-Recomp",
+      "consola": "nes",
+      "consola_nombre": "NES",
+      "desarrollador": "JojitaGamerHD",
+      "estado": "playable",
+      "desc": {
+        "en": "Recompilación nativa de Mario Bros. (1983) para Windows mediante NESRecomp."
+      },
+      "version": "v1.0.9",
+      "fecha": "2026-11-30",
+      "estrellas": 5,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co42ph.jpg"
       }
     },
     {
@@ -13670,7 +13670,7 @@
       "desarrollador": "vitoralvesdev",
       "estado": "playable",
       "desc": {
-        "en": "Projeto da comunidade, para recompilar nativamente o jogo de **PlayStation 2 Disney's Extreme Skate Adventure**"
+        "en": "Projeto para recompilar nativamente o jogo de PlayStation 2 Disney's Extreme Skate Adventure"
       },
       "version": "0.7.0",
       "fecha": "2026-12-08",
