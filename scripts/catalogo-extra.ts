@@ -276,6 +276,7 @@ async function describe(repo: GhRepo, key: string, rel: RelInfo, hint?: string):
     const out = outOfScope(repo) ?? riskReason({ ...repo, created_at: undefined });
     if (out) return { entry: null, motivo: out };
   }
+  const errorsBefore = igdbErrors;
   let consola = aj?.consola ?? inferConsole(repo) ?? switchHint(repo);
   const strong = descTitles(repo.description);
   const rawReadme = await readmeTitle(repo.full_name);
@@ -304,7 +305,7 @@ async function describe(repo: GhRepo, key: string, rel: RelInfo, hint?: string):
   if (!consola) return { entry: null, motivo: 'sem console' };
   if (!aj && SWITCH_TITLES.test(nombre) && !isSwitch(consola)) consola = 'switch';
   const cid = toConsoleId(consola);
-  if (!aj && isSwitch(cid) && !portada) return { entry: null, motivo: 'switch sem confirmação do IGDB' };
+  if (!portada) return { entry: null, motivo: !igdbTok || igdbErrors > errorsBefore ? 'IGDB falhou' : 'sem capa' };
   if (!aj && isSwitch(cid) && repo.stargazers_count < 10) return { entry: null, motivo: 'switch com poucas estrelas' };
   if (!aj && consola === 'mobile') return { entry: null, motivo: 'jogo de celular' };
   if (!aj && (cid === 'ps4' || cid === 'ps5') && repo.stargazers_count < 20) return { entry: null, motivo: 'ps4/ps5 com poucas estrelas' };
@@ -343,14 +344,14 @@ function tidyLocal(e: Entrada): Entrada | null {
   const aj = ajustes.get(e.repo.toLowerCase());
   if (aj) {
     const consola = aj.consola ?? e.consola, cid = toConsoleId(consola);
+    if (!e.arte) return null;
     return { ...e, nombre: aj.nombre ?? e.nombre, consola: cid, consola_nombre: cid === 'other' ? PLATFORM_NAMES[consola] ?? e.consola_nombre : CONSOLE_NAME[cid] ?? consola, estado: aj.estado ?? e.estado };
   }
   if (outOfScope(repo) || riskReason({ ...repo, created_at: undefined })) return null;
   if ((e.consola === 'ps4' || e.consola === 'ps5') && e.estrellas < 20) return null;
-  if (isSwitch(e.consola)) return e.arte ? e : null;
-  if (e.arte) { const t = cleanName(e.nombre); return looksLikeTitle(t) && t !== e.nombre ? { ...e, nombre: t } : e; }
-  const nombre = bestTitle(descTitles(repo.description), repo.name);
-  return nombre ? { ...e, nombre } : null;
+  if (!e.arte) return null;
+  const t = cleanName(e.nombre);
+  return looksLikeTitle(t) && t !== e.nombre ? { ...e, nombre: t } : e;
 }
 
 async function main() {
@@ -373,7 +374,7 @@ async function main() {
   let checked = 0, deferred = 0;
 
   const RETRY = new Set(['sem console', 'sem título', 'switch']);
-  const retry = (o: CacheItem | undefined) => !!o && !o.entry && o.v !== RULES_V && RETRY.has(o.motivo ?? '');
+  const retry = (o: CacheItem | undefined) => !!o && !o.entry && ((o.v !== RULES_V && RETRY.has(o.motivo ?? '')) || o.motivo === 'IGDB falhou');
   const urgency = (r: GhRepo) => { const o = cache[r.full_name.toLowerCase()]; return !o || retry(o) ? 0 : 1; };
   const pick = (repos: GhRepo[]) => repos
     .filter(r => {
