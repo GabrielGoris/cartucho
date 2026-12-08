@@ -137,10 +137,17 @@ export function createRouter(deps: RouterDeps) {
   const planFor = (id: string) => planUninstall(ach.getGame(id), ach.listGames(), protectedDirs());
   return t.router({
     art: t.router({
-      get: t.procedure.input(z.object({ console: z.string(), platformName: z.string().nullish(), title: z.string() }))
-        .query(({ input }) => art.get(input.console, input.platformName, [input.title])),
-      shots: t.procedure.input(z.object({ console: z.string(), platformName: z.string().nullish(), title: z.string() }))
-        .query(({ input }) => art.shots(input.console, input.platformName, [input.title])),
+      get: t.procedure.input(z.object({ console: z.string(), platformName: z.string().nullish(), title: z.string(), catalogId: z.string().nullish() }))
+        .query(({ input }) => {
+          const a = art.get(input.console, input.platformName, [input.title]);
+          const f = a.fanart ? null : deps.info?.fanartOf(input.catalogId);
+          return f ? { ...a, fanart: f } : a;
+        }),
+      shots: t.procedure.input(z.object({ console: z.string(), platformName: z.string().nullish(), title: z.string(), catalogId: z.string().nullish() }))
+        .query(({ input }) => {
+          const s = art.shots(input.console, input.platformName, [input.title]);
+          return s.length ? s : deps.info?.shotsOf(input.catalogId) ?? [];
+        }),
       info: t.procedure.input(z.object({ console: z.string(), platformName: z.string().nullish(), title: z.string(), id: z.string().nullish(), catalogId: z.string().nullish() }))
         .query(({ input }) => {
           let g: { installDir: string; exe: string | null } | null = null;

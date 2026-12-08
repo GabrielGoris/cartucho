@@ -329,7 +329,7 @@ function Home({ c, g, row, split, st, self, clock, feedCount, catCount, primary,
 }) {
   const me = useProfile();
   const z = st.zone, i = st.idx, n = row.length;
-  const art = useArt(g?.console, g?.title ?? '', g?.platformName);
+  const art = useArt(g?.console, g?.title ?? '', g?.platformName, g?.catalog?.id);
   const bg = g ? art.fanart ?? art.cover ?? g.coverUrl : null;
   const p = useGameProgress(g);
   return (

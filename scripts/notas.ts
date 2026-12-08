@@ -35,7 +35,7 @@ async function igdbPost<T>(path: string, body: string): Promise<T> {
   }
 }
 
-const IGDB_FIELDS = 'fields id,name,aggregated_rating,aggregated_rating_count,url,platforms.name,cover.image_id';
+const IGDB_FIELDS = 'fields id,name,aggregated_rating,aggregated_rating_count,url,platforms.name,cover.image_id,screenshots.image_id,artworks.image_id';
 const quoted = (title: string) => cleanTitle(title).replace(/["\\]/g, ' ');
 const igdbSearch = (title: string) => igdbPost<IgdbGame[]>('games', `search "${quoted(title)}"; ${IGDB_FIELDS}; limit 10;`);
 const igdbExact = (title: string) => igdbPost<IgdbGame[]>('games', `${IGDB_FIELDS}; where name ~ "${quoted(title)}"; limit 10;`);
@@ -76,7 +76,8 @@ try {
 const allEntradas = [...(cat.entradas ?? []), ...extraEntradas];
 const now = Date.now(), out: Required<Notas> = { gerado: new Date(now).toISOString(), jogos: {} };
 let asked = 0, found = 0, kept = 0, failed = 0, fromIgdb = 0, ttbAsked = 0;
-const KEEP_TTB = 30 * DAY, ZV = 3, MIN_TTB_VOTES = 3;
+const KEEP_TTB = 30 * DAY, ZV = 3, MIN_TTB_VOTES = 3, IV = 1;
+let withImages = 0;
 const waitingTtb: [string, number][] = [];
 
 for (const e of allEntradas) {
@@ -86,7 +87,8 @@ for (const e of allEntradas) {
   const needScore = !old || retryIgdb || now - old.t >= (old.n ? KEEP_FOUND : KEEP_MISSING);
   const needTtb = !!token && (!old?.zt || old.zv !== ZV || now - old.zt >= (old.z ? KEEP_TTB : KEEP_MISSING));
   const needCover = !!token && !e.arte?.portada && old?.c === undefined;
-  if (!needScore && !needTtb && !needCover) { out.jogos[e.entry] = old!; kept++; continue; }
+  const needImages = !!token && (!old || old.iv !== IV || (!old.s?.length && !old.f && now - (old.it ?? 0) >= KEEP_MISSING));
+  if (!needScore && !needTtb && !needCover && !needImages) { out.jogos[e.entry] = old!; kept++; continue; }
   if (asked >= MAX || Date.now() - STARTED > BUDGET_MS) { if (old) out.jogos[e.entry] = old; continue; }
   asked++;
   const cid = toConsoleId(e.consola), platform = artPlatform(cid, e.consola_nombre ?? e.consola ?? 'Outros');
@@ -104,6 +106,15 @@ for (const e of allEntradas) {
       if (token) entry.i = 1;
       if (n) found++;
     } else kept++;
+    if (needImages) {
+      const g = matchIgdb(e.nombre, platform, await search(), true);
+      const shots = (g?.screenshots ?? []).map(x => x.image_id).filter((x): x is string => !!x).slice(0, 4);
+      const art = g?.artworks?.find(x => x.image_id)?.image_id;
+      if (shots.length) entry.s = shots; else delete entry.s;
+      if (art) entry.f = art; else delete entry.f;
+      entry.iv = IV; entry.it = now;
+      if (shots.length || art) withImages++;
+    }
     if (needTtb || needCover) {
       const g = matchIgdb(e.nombre, platform, await search());
       if (needTtb) {
@@ -137,4 +148,5 @@ for (let k = 0; k < waitingTtb.length; k += 400) {
 writeFileSync(outFile, JSON.stringify(out));
 const total = Object.keys(out.jogos).length, withScore = Object.values(out.jogos).filter(v => v.n).length;
 const totalTtb = Object.values(out.jogos).filter(v => v.z).length;
-console.log(`${total} jogos · ${withScore} com nota · ${totalTtb} com tempo para zerar · ${asked} consultados agora (${found} com nota, ${fromIgdb} pelo IGDB, ${withTtb} com tempo de ${ttbAsked}, ${failed} com erro) · ${kept} reaproveitados`);
+const totalImages = Object.values(out.jogos).filter(v => v.s?.length || v.f).length;
+console.log(`${total} jogos · ${withScore} com nota · ${totalTtb} com tempo para zerar · ${totalImages} com imagens · ${asked} consultados agora (${found} com nota, ${fromIgdb} pelo IGDB, ${withTtb} com tempo de ${ttbAsked}, ${withImages} com imagens, ${failed} com erro) · ${kept} reaproveitados`);

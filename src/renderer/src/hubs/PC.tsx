@@ -309,7 +309,7 @@ export function PCHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?: 
 }
 
 function Hero({ g }: { g: HubGame }) {
-  const art = useArt(g.console, g.title, g.platformName);
+  const art = useArt(g.console, g.title, g.platformName, g.catalog?.id);
   const bg = art.fanart ?? art.cover ?? g.coverUrl;
   const i = g.installed;
   return (

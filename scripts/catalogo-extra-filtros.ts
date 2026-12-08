@@ -348,6 +348,7 @@ export function descTitles(desc: string | null | undefined): string[] {
     if (looksLikeTitle(t) && !out.includes(t)) out.push(t);
   };
   for (const re of ofs) for (const m of s.matchAll(re)) add(m[1]);
+  for (const m of s.matchAll(new RegExp(String.raw`\(\s*([^(),]{3,70}?)\s*,\s*(?:(?:19|20)\d\d\s*,\s*)?(?:${CON})\b[^)]*\)`, 'gi'))) add(m[1]);
   const paren = new RegExp(String.raw`\((?:${CON}|${DISC})\b`, 'gi');
   const tail = new RegExp(String.raw`((?:${TC}\s+(?:(?:of|the|and|no|de|in|to|a|an|vs\.?|&|ni|wa|ga)\s+)*){0,11}${TC})\s*$`, 'u');
   for (const m of s.matchAll(paren)) add(tail.exec(s.slice(0, m.index))?.[1]);
@@ -417,7 +418,7 @@ export function titleMatches(candidate: string, official: string): boolean {
   if (titleKey(candidate) === titleKey(official)) return true;
   const a = toks(candidate), b = toks(official);
   const bset = new Set(b);
-  if (a.some(w => NUM.test(w) && !bset.has(w))) return false;
+  if (a.some(w => NUM.test(w) && !/^(?:19|20)\d\d$/.test(w) && !bset.has(w))) return false;
   const big = (l: string[]) => l.filter(w => !STOP_WORDS.has(w) && !NUM.test(w));
   const A = big(a), B = big(b);
   if (!A.length || !B.length) return false;
@@ -447,6 +448,6 @@ export function pickIgdbGame<T extends IgdbLike>(title: string, platform: RegExp
   const same = (g: T) => titleKey(g.name ?? '') === key;
   const on = (g: T) => !!platform && (g.platforms ?? []).some(p => platform.test(p.name ?? ''));
   let pool = platform ? games.filter(g => on(g) && titleMatches(title, g.name ?? '')) : [];
-  if (!pool.length) pool = games.filter(same);
+  if (!pool.length) pool = games.filter(g => same(g) && (!platform || on(g) || !g.platforms?.length));
   return [...pool].sort((x, y) => Number(same(y)) - Number(same(x)) || (y.aggregated_rating_count ?? 0) - (x.aggregated_rating_count ?? 0))[0] ?? null;
 }

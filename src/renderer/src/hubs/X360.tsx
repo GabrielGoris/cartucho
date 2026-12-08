@@ -390,7 +390,7 @@ export function X360Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?
 }
 
 function Backdrop({ g }: { g: HubGame | null }) {
-  const art = useArt(g?.console, g?.title ?? '', g?.platformName);
+  const art = useArt(g?.console, g?.title ?? '', g?.platformName, g?.catalog?.id);
   const src = g ? art.fanart ?? art.cover ?? g.coverUrl : null;
   return <div className="x3-bg">{src ? <img key={src} src={src} alt="" /> : <div className="glow" />}</div>;
 }

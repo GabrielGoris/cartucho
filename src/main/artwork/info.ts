@@ -10,7 +10,7 @@ export interface Score { value: number; by: 'Metacritic' | 'OpenCritic' | 'IGDB'
 export interface GameInfo { overview: string | null; lang: 'pt' | 'en' | null; developer: string | null; year: number | null; score: Score | null; ttb?: Ttb | null; lbPending?: boolean }
 export interface InfoInput { console: string; platformName?: string | null; title: string; installDir?: string | null; exe?: string | null; catalogId?: string | null }
 export interface Ttb { h?: number; n?: number; c?: number }
-export interface NotaJogo { n: Score | null; t: number; i?: 1; z?: Ttb | null; zt?: number; zv?: number; c?: string }
+export interface NotaJogo { n: Score | null; t: number; i?: 1; z?: Ttb | null; zt?: number; zv?: number; c?: string; s?: string[]; f?: string; iv?: number; it?: number }
 export interface Notas { gerado?: string; jogos?: Record<string, NotaJogo> }
 
 export const infoKey = (console: string, platformName: string | null | undefined, title: string) => `${artPlatform(console, platformName) ?? console}:${looseKey(title)}`;
@@ -94,7 +94,7 @@ const related = (title: string, name: string) => {
 };
 const igdbOn = (platform: string | null) => { const want = platform ? PLATFORM_LABEL[platform] : undefined; return (g: IgdbGame) => !!want && (g.platforms ?? []).some(p => want.test(p.name ?? '')); };
 
-export interface IgdbGame { id?: number; name?: string; aggregated_rating?: number; aggregated_rating_count?: number; url?: string; platforms?: { name?: string }[]; cover?: { image_id?: string } }
+export interface IgdbGame { id?: number; name?: string; aggregated_rating?: number; aggregated_rating_count?: number; url?: string; platforms?: { name?: string }[]; cover?: { image_id?: string }; screenshots?: { image_id?: string }[]; artworks?: { image_id?: string }[] }
 
 export function pickIgdb(title: string, platform: string | null, games: IgdbGame[]): Score | null {
   const want = platform ? PLATFORM_LABEL[platform] : undefined, key = looseKey(title);
@@ -113,11 +113,11 @@ export function igdbHasExact(title: string, platform: string | null, games: Igdb
   return games.some(g => looseKey(g.name ?? '') === key && (!platform || !PLATFORM_LABEL[platform] || on(g)));
 }
 
-export function matchIgdb(title: string, platform: string | null, games: IgdbGame[]): IgdbGame | null {
+export function matchIgdb(title: string, platform: string | null, games: IgdbGame[], strict = false): IgdbGame | null {
   const want = platform ? PLATFORM_LABEL[platform] : undefined, key = looseKey(title);
   const on = igdbOn(platform), plat = (g: IgdbGame) => on(g) && related(title, g.name ?? '');
   const same = (g: IgdbGame) => looseKey(g.name ?? '') === key;
-  const pool = want && games.some(plat) ? games.filter(plat) : games.filter(same);
+  const pool = want && games.some(plat) ? games.filter(plat) : games.filter(g => same(g) && (!strict || !want || on(g) || !g.platforms?.length));
   return [...pool].sort((a, b) => Number(same(b)) - Number(same(a)) || (b.aggregated_rating_count ?? 0) - (a.aggregated_rating_count ?? 0))[0] ?? null;
 }
 
@@ -186,16 +186,23 @@ export class GameInfoService {
   private notas = new Map<string, Score | null>();
   private ttb = new Map<string, Ttb>();
   private covers = new Map<string, string>();
+  private shots = new Map<string, string[]>();
+  private fanart = new Map<string, string>();
 
   constructor(private db: DB, private fetch: Fetch, private art: Artwork) {}
 
   private keyOf(i: InfoInput) { return infoKey(i.console, i.platformName, i.title); }
   coverOf(catalogId: string): string | null { return this.covers.get(catalogId) ?? null; }
+  shotsOf(catalogId: string | null | undefined): string[] { return (catalogId && this.shots.get(catalogId)) || []; }
+  fanartOf(catalogId: string | null | undefined): string | null { return (catalogId && this.fanart.get(catalogId)) || null; }
 
   setNotas(n: Notas) {
     this.notas = new Map(Object.entries(n.jogos ?? {}).map(([id, v]) => [id, v?.n ?? null]));
     this.ttb = new Map(Object.entries(n.jogos ?? {}).flatMap(([id, v]) => { const z = tidyTtb(v?.z); return z ? [[id, z] as const] : []; }));
     this.covers = new Map(Object.entries(n.jogos ?? {}).flatMap(([id, v]) => (v?.c ? [[id, `https://images.igdb.com/igdb/image/upload/t_cover_big/${v.c}.jpg`] as const] : [])));
+    const img = (size: string, id: string) => `https://images.igdb.com/igdb/image/upload/${size}/${id}.jpg`;
+    this.shots = new Map(Object.entries(n.jogos ?? {}).flatMap(([id, v]) => (Array.isArray(v?.s) && v.s.length ? [[id, v.s.filter(x => typeof x === 'string').map(x => img('t_screenshot_huge', x))] as const] : [])));
+    this.fanart = new Map(Object.entries(n.jogos ?? {}).flatMap(([id, v]) => { const f = typeof v?.f === 'string' ? v.f : Array.isArray(v?.s) && typeof v.s[0] === 'string' ? v.s[0] : null; return f ? [[id, img('t_1080p', f)] as const] : []; }));
     this.art.notify();
   }
 

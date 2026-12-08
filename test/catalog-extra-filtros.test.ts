@@ -255,6 +255,9 @@ describe('catálogo extra: conferência com o IGDB', () => {
     const games = [{ name: 'Golden Sun', platforms: [{ name: 'Game Boy Advance' }] }, { name: 'Golden Sun: Dark Dawn', platforms: [{ name: 'Nintendo DS' }] }];
     expect(pickIgdbGame('Golden Sun: The Broken Seal', IGDB_PLATFORM.gb!, games)?.name).toBe('Golden Sun');
     expect(pickIgdbGame('A Link Between Worlds', IGDB_PLATFORM['3ds']!, [{ name: 'The Legend of Zelda: A Link Between Worlds', platforms: [{ name: 'Nintendo 3DS' }] }])?.name).toBe('The Legend of Zelda: A Link Between Worlds');
+    expect(pickIgdbGame('SpeedBreaker', IGDB_PLATFORM.x360!, [{ name: 'SpeedBreaker', platforms: [{ name: 'PC (Microsoft Windows)' }] }])).toBeNull();
+    expect(descTitles('SpeedBreaker (NFS Most Wanted 2005, Xbox 360 recomp) for Linux: one AppImage')).toContain('NFS Most Wanted 2005');
+    expect(titleMatches('NFS Most Wanted 2005', 'Need for Speed: Most Wanted')).toBe(true);
     expect(pickIgdbGame('Deep Sea', IGDB_PLATFORM.gc!, [{ name: "SeaWorld Adventure Park: Shamu's Deep Sea Adventures", platforms: [{ name: 'Nintendo GameCube' }] }])).toBeNull();
   });
 

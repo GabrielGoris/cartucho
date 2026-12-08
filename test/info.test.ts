@@ -199,4 +199,22 @@ describe('tempo para zerar', () => {
     expect(svc.get({ console: 'n64', title: 'Banjo-Kazooie', catalogId: 'recomps/meu' }).ttb).toEqual({ h: 12.5, n: 18, c: 30 });
     expect(svc.get({ console: 'n64', title: 'Outro', catalogId: 'recomps/x' }).ttb).toBeNull();
   });
+
+  it('usa as imagens do IGDB do arquivo de notas quando o jogo não tem outras', () => {
+    const a = { indexReady: async () => true, info: async () => null, notify: () => {} } as unknown as Artwork;
+    const svc = new GameInfoService(openDb(':memory:'), (async () => { throw new Error('sem rede'); }) as never, a);
+    svc.setNotas({ jogos: { 'gh:a': { n: null, t: 1, s: ['s1', 's2'], f: 'f1' }, 'gh:b': { n: null, t: 1, s: ['s3'] }, 'gh:c': { n: null, t: 1 } } });
+    expect(svc.shotsOf('gh:a')).toEqual(['https://images.igdb.com/igdb/image/upload/t_screenshot_huge/s1.jpg', 'https://images.igdb.com/igdb/image/upload/t_screenshot_huge/s2.jpg']);
+    expect(svc.fanartOf('gh:a')).toBe('https://images.igdb.com/igdb/image/upload/t_1080p/f1.jpg');
+    expect(svc.fanartOf('gh:b')).toBe('https://images.igdb.com/igdb/image/upload/t_1080p/s3.jpg');
+    expect(svc.shotsOf('gh:c')).toEqual([]);
+    expect(svc.fanartOf(null)).toBeNull();
+  });
+
+  it('imagens só do jogo certo, sem pegar outro jogo de mesmo nome em outra plataforma', () => {
+    const pc = [{ id: 1, name: 'SpeedBreaker', platforms: [{ name: 'PC (Microsoft Windows)' }] }];
+    expect(matchIgdb('SpeedBreaker', 'x360', pc, true)).toBeNull();
+    expect(matchIgdb('SpeedBreaker', 'x360', pc)?.id).toBe(1);
+    expect(matchIgdb('Jogo', 'x360', [{ id: 2, name: 'Jogo' }], true)?.id).toBe(2);
+  });
 });

@@ -1,0 +1,290 @@
+diff --git a/scripts/catalogo-extra-filtros.ts b/scripts/catalogo-extra-filtros.ts
+index a85b758..6f873d9 100644
+--- a/scripts/catalogo-extra-filtros.ts
++++ b/scripts/catalogo-extra-filtros.ts
+@@ -348,6 +348,7 @@ export function descTitles(desc: string | null | undefined): string[] {
+     if (looksLikeTitle(t) && !out.includes(t)) out.push(t);
+   };
+   for (const re of ofs) for (const m of s.matchAll(re)) add(m[1]);
++  for (const m of s.matchAll(new RegExp(String.raw`\(\s*([^(),]{3,70}?)\s*,\s*(?:(?:19|20)\d\d\s*,\s*)?(?:${CON})\b[^)]*\)`, 'gi'))) add(m[1]);
+   const paren = new RegExp(String.raw`\((?:${CON}|${DISC})\b`, 'gi');
+   const tail = new RegExp(String.raw`((?:${TC}\s+(?:(?:of|the|and|no|de|in|to|a|an|vs\.?|&|ni|wa|ga)\s+)*){0,11}${TC})\s*$`, 'u');
+   for (const m of s.matchAll(paren)) add(tail.exec(s.slice(0, m.index))?.[1]);
+@@ -417,7 +418,7 @@ export function titleMatches(candidate: string, official: string): boolean {
+   if (titleKey(candidate) === titleKey(official)) return true;
+   const a = toks(candidate), b = toks(official);
+   const bset = new Set(b);
+-  if (a.some(w => NUM.test(w) && !bset.has(w))) return false;
++  if (a.some(w => NUM.test(w) && !/^(?:19|20)\d\d$/.test(w) && !bset.has(w))) return false;
+   const big = (l: string[]) => l.filter(w => !STOP_WORDS.has(w) && !NUM.test(w));
+   const A = big(a), B = big(b);
+   if (!A.length || !B.length) return false;
+@@ -447,6 +448,6 @@ export function pickIgdbGame<T extends IgdbLike>(title: string, platform: RegExp
+   const same = (g: T) => titleKey(g.name ?? '') === key;
+   const on = (g: T) => !!platform && (g.platforms ?? []).some(p => platform.test(p.name ?? ''));
+   let pool = platform ? games.filter(g => on(g) && titleMatches(title, g.name ?? '')) : [];
+-  if (!pool.length) pool = games.filter(same);
++  if (!pool.length) pool = games.filter(g => same(g) && (!platform || on(g) || !g.platforms?.length));
+   return [...pool].sort((x, y) => Number(same(y)) - Number(same(x)) || (y.aggregated_rating_count ?? 0) - (x.aggregated_rating_count ?? 0))[0] ?? null;
+ }
+diff --git a/scripts/notas.ts b/scripts/notas.ts
+index b7a91a3..7b73ee6 100644
+--- a/scripts/notas.ts
++++ b/scripts/notas.ts
+@@ -35,7 +35,7 @@ async function igdbPost<T>(path: string, body: string): Promise<T> {
+   }
+ }
+ 
+-const IGDB_FIELDS = 'fields id,name,aggregated_rating,aggregated_rating_count,url,platforms.name,cover.image_id';
++const IGDB_FIELDS = 'fields id,name,aggregated_rating,aggregated_rating_count,url,platforms.name,cover.image_id,screenshots.image_id,artworks.image_id';
+ const quoted = (title: string) => cleanTitle(title).replace(/["\\]/g, ' ');
+ const igdbSearch = (title: string) => igdbPost<IgdbGame[]>('games', `search "${quoted(title)}"; ${IGDB_FIELDS}; limit 10;`);
+ const igdbExact = (title: string) => igdbPost<IgdbGame[]>('games', `${IGDB_FIELDS}; where name ~ "${quoted(title)}"; limit 10;`);
+@@ -76,7 +76,8 @@ try {
+ const allEntradas = [...(cat.entradas ?? []), ...extraEntradas];
+ const now = Date.now(), out: Required<Notas> = { gerado: new Date(now).toISOString(), jogos: {} };
+ let asked = 0, found = 0, kept = 0, failed = 0, fromIgdb = 0, ttbAsked = 0;
+-const KEEP_TTB = 30 * DAY, ZV = 3, MIN_TTB_VOTES = 3;
++const KEEP_TTB = 30 * DAY, ZV = 3, MIN_TTB_VOTES = 3, IV = 1;
++let withImages = 0;
+ const waitingTtb: [string, number][] = [];
+ 
+ for (const e of allEntradas) {
+@@ -86,7 +87,8 @@ for (const e of allEntradas) {
+   const needScore = !old || retryIgdb || now - old.t >= (old.n ? KEEP_FOUND : KEEP_MISSING);
+   const needTtb = !!token && (!old?.zt || old.zv !== ZV || now - old.zt >= (old.z ? KEEP_TTB : KEEP_MISSING));
+   const needCover = !!token && !e.arte?.portada && old?.c === undefined;
+-  if (!needScore && !needTtb && !needCover) { out.jogos[e.entry] = old!; kept++; continue; }
++  const needImages = !!token && (!old || old.iv !== IV || (!old.s?.length && !old.f && now - (old.it ?? 0) >= KEEP_MISSING));
++  if (!needScore && !needTtb && !needCover && !needImages) { out.jogos[e.entry] = old!; kept++; continue; }
+   if (asked >= MAX || Date.now() - STARTED > BUDGET_MS) { if (old) out.jogos[e.entry] = old; continue; }
+   asked++;
+   const cid = toConsoleId(e.consola), platform = artPlatform(cid, e.consola_nombre ?? e.consola ?? 'Outros');
+@@ -104,6 +106,15 @@ for (const e of allEntradas) {
+       if (token) entry.i = 1;
+       if (n) found++;
+     } else kept++;
++    if (needImages) {
++      const g = matchIgdb(e.nombre, platform, await search(), true);
++      const shots = (g?.screenshots ?? []).map(x => x.image_id).filter((x): x is string => !!x).slice(0, 4);
++      const art = g?.artworks?.find(x => x.image_id)?.image_id;
++      if (shots.length) entry.s = shots; else delete entry.s;
++      if (art) entry.f = art; else delete entry.f;
++      entry.iv = IV; entry.it = now;
++      if (shots.length || art) withImages++;
++    }
+     if (needTtb || needCover) {
+       const g = matchIgdb(e.nombre, platform, await search());
+       if (needTtb) {
+@@ -137,4 +148,5 @@ for (let k = 0; k < waitingTtb.length; k += 400) {
+ writeFileSync(outFile, JSON.stringify(out));
+ const total = Object.keys(out.jogos).length, withScore = Object.values(out.jogos).filter(v => v.n).length;
+ const totalTtb = Object.values(out.jogos).filter(v => v.z).length;
+-console.log(`${total} jogos · ${withScore} com nota · ${totalTtb} com tempo para zerar · ${asked} consultados agora (${found} com nota, ${fromIgdb} pelo IGDB, ${withTtb} com tempo de ${ttbAsked}, ${failed} com erro) · ${kept} reaproveitados`);
++const totalImages = Object.values(out.jogos).filter(v => v.s?.length || v.f).length;
++console.log(`${total} jogos · ${withScore} com nota · ${totalTtb} com tempo para zerar · ${totalImages} com imagens · ${asked} consultados agora (${found} com nota, ${fromIgdb} pelo IGDB, ${withTtb} com tempo de ${ttbAsked}, ${withImages} com imagens, ${failed} com erro) · ${kept} reaproveitados`);
+diff --git a/src/main/artwork/info.ts b/src/main/artwork/info.ts
+index 8283f3f..145e9a3 100644
+--- a/src/main/artwork/info.ts
++++ b/src/main/artwork/info.ts
+@@ -10,7 +10,7 @@ export interface Score { value: number; by: 'Metacritic' | 'OpenCritic' | 'IGDB'
+ export interface GameInfo { overview: string | null; lang: 'pt' | 'en' | null; developer: string | null; year: number | null; score: Score | null; ttb?: Ttb | null; lbPending?: boolean }
+ export interface InfoInput { console: string; platformName?: string | null; title: string; installDir?: string | null; exe?: string | null; catalogId?: string | null }
+ export interface Ttb { h?: number; n?: number; c?: number }
+-export interface NotaJogo { n: Score | null; t: number; i?: 1; z?: Ttb | null; zt?: number; zv?: number; c?: string }
++export interface NotaJogo { n: Score | null; t: number; i?: 1; z?: Ttb | null; zt?: number; zv?: number; c?: string; s?: string[]; f?: string; iv?: number; it?: number }
+ export interface Notas { gerado?: string; jogos?: Record<string, NotaJogo> }
+ 
+ export const infoKey = (console: string, platformName: string | null | undefined, title: string) => `${artPlatform(console, platformName) ?? console}:${looseKey(title)}`;
+@@ -94,7 +94,7 @@ const related = (title: string, name: string) => {
+ };
+ const igdbOn = (platform: string | null) => { const want = platform ? PLATFORM_LABEL[platform] : undefined; return (g: IgdbGame) => !!want && (g.platforms ?? []).some(p => want.test(p.name ?? '')); };
+ 
+-export interface IgdbGame { id?: number; name?: string; aggregated_rating?: number; aggregated_rating_count?: number; url?: string; platforms?: { name?: string }[]; cover?: { image_id?: string } }
++export interface IgdbGame { id?: number; name?: string; aggregated_rating?: number; aggregated_rating_count?: number; url?: string; platforms?: { name?: string }[]; cover?: { image_id?: string }; screenshots?: { image_id?: string }[]; artworks?: { image_id?: string }[] }
+ 
+ export function pickIgdb(title: string, platform: string | null, games: IgdbGame[]): Score | null {
+   const want = platform ? PLATFORM_LABEL[platform] : undefined, key = looseKey(title);
+@@ -113,11 +113,11 @@ export function igdbHasExact(title: string, platform: string | null, games: Igdb
+   return games.some(g => looseKey(g.name ?? '') === key && (!platform || !PLATFORM_LABEL[platform] || on(g)));
+ }
+ 
+-export function matchIgdb(title: string, platform: string | null, games: IgdbGame[]): IgdbGame | null {
++export function matchIgdb(title: string, platform: string | null, games: IgdbGame[], strict = false): IgdbGame | null {
+   const want = platform ? PLATFORM_LABEL[platform] : undefined, key = looseKey(title);
+   const on = igdbOn(platform), plat = (g: IgdbGame) => on(g) && related(title, g.name ?? '');
+   const same = (g: IgdbGame) => looseKey(g.name ?? '') === key;
+-  const pool = want && games.some(plat) ? games.filter(plat) : games.filter(same);
++  const pool = want && games.some(plat) ? games.filter(plat) : games.filter(g => same(g) && (!strict || !want || on(g) || !g.platforms?.length));
+   return [...pool].sort((a, b) => Number(same(b)) - Number(same(a)) || (b.aggregated_rating_count ?? 0) - (a.aggregated_rating_count ?? 0))[0] ?? null;
+ }
+ 
+@@ -186,16 +186,23 @@ export class GameInfoService {
+   private notas = new Map<string, Score | null>();
+   private ttb = new Map<string, Ttb>();
+   private covers = new Map<string, string>();
++  private shots = new Map<string, string[]>();
++  private fanart = new Map<string, string>();
+ 
+   constructor(private db: DB, private fetch: Fetch, private art: Artwork) {}
+ 
+   private keyOf(i: InfoInput) { return infoKey(i.console, i.platformName, i.title); }
+   coverOf(catalogId: string): string | null { return this.covers.get(catalogId) ?? null; }
++  shotsOf(catalogId: string | null | undefined): string[] { return (catalogId && this.shots.get(catalogId)) || []; }
++  fanartOf(catalogId: string | null | undefined): string | null { return (catalogId && this.fanart.get(catalogId)) || null; }
+ 
+   setNotas(n: Notas) {
+     this.notas = new Map(Object.entries(n.jogos ?? {}).map(([id, v]) => [id, v?.n ?? null]));
+     this.ttb = new Map(Object.entries(n.jogos ?? {}).flatMap(([id, v]) => { const z = tidyTtb(v?.z); return z ? [[id, z] as const] : []; }));
+     this.covers = new Map(Object.entries(n.jogos ?? {}).flatMap(([id, v]) => (v?.c ? [[id, `https://images.igdb.com/igdb/image/upload/t_cover_big/${v.c}.jpg`] as const] : [])));
++    const img = (size: string, id: string) => `https://images.igdb.com/igdb/image/upload/${size}/${id}.jpg`;
++    this.shots = new Map(Object.entries(n.jogos ?? {}).flatMap(([id, v]) => (Array.isArray(v?.s) && v.s.length ? [[id, v.s.filter(x => typeof x === 'string').map(x => img('t_screenshot_huge', x))] as const] : [])));
++    this.fanart = new Map(Object.entries(n.jogos ?? {}).flatMap(([id, v]) => { const f = typeof v?.f === 'string' ? v.f : Array.isArray(v?.s) && typeof v.s[0] === 'string' ? v.s[0] : null; return f ? [[id, img('t_1080p', f)] as const] : []; }));
+     this.art.notify();
+   }
+ 
+diff --git a/src/main/router.ts b/src/main/router.ts
+index 6fabe0c..8318109 100644
+--- a/src/main/router.ts
++++ b/src/main/router.ts
+@@ -137,10 +137,17 @@ export function createRouter(deps: RouterDeps) {
+   const planFor = (id: string) => planUninstall(ach.getGame(id), ach.listGames(), protectedDirs());
+   return t.router({
+     art: t.router({
+-      get: t.procedure.input(z.object({ console: z.string(), platformName: z.string().nullish(), title: z.string() }))
+-        .query(({ input }) => art.get(input.console, input.platformName, [input.title])),
+-      shots: t.procedure.input(z.object({ console: z.string(), platformName: z.string().nullish(), title: z.string() }))
+-        .query(({ input }) => art.shots(input.console, input.platformName, [input.title])),
++      get: t.procedure.input(z.object({ console: z.string(), platformName: z.string().nullish(), title: z.string(), catalogId: z.string().nullish() }))
++        .query(({ input }) => {
++          const a = art.get(input.console, input.platformName, [input.title]);
++          const f = a.fanart ? null : deps.info?.fanartOf(input.catalogId);
++          return f ? { ...a, fanart: f } : a;
++        }),
++      shots: t.procedure.input(z.object({ console: z.string(), platformName: z.string().nullish(), title: z.string(), catalogId: z.string().nullish() }))
++        .query(({ input }) => {
++          const s = art.shots(input.console, input.platformName, [input.title]);
++          return s.length ? s : deps.info?.shotsOf(input.catalogId) ?? [];
++        }),
+       info: t.procedure.input(z.object({ console: z.string(), platformName: z.string().nullish(), title: z.string(), id: z.string().nullish(), catalogId: z.string().nullish() }))
+         .query(({ input }) => {
+           let g: { installDir: string; exe: string | null } | null = null;
+diff --git a/src/renderer/src/components/GameView.tsx b/src/renderer/src/components/GameView.tsx
+index a384ca9..ffea442 100644
+--- a/src/renderer/src/components/GameView.tsx
++++ b/src/renderer/src/components/GameView.tsx
+@@ -23,8 +23,8 @@ const MAIN = new Set(['update', 'ach', 'install', 'reinstall', 'relink', 'remove
+ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true, extra }: {
+   theme: string; g: HubGame; opts: DOpt[]; run: (k: string, g: HubGame) => void; onBack: () => void; self: boolean; logo?: boolean; extra?: ReactNode;
+ }) {
+-  const art = useArt(g.console, g.title, g.platformName);
+-  const lbShots = useShots(g.console, g.title, g.platformName);
++  const art = useArt(g.console, g.title, g.platformName, g.catalog?.id);
++  const lbShots = useShots(g.console, g.title, g.platformName, g.catalog?.id);
+   const capsQ = useQuery(useTRPC().ingame.shots.queryOptions({ title: g.title }, { enabled: !!g.installed }));
+   const caps = capsQ.data ?? [];
+   const shots = [...caps, ...lbShots];
+diff --git a/src/renderer/src/hubs/PC.tsx b/src/renderer/src/hubs/PC.tsx
+index 7978bb0..8217d3a 100644
+--- a/src/renderer/src/hubs/PC.tsx
++++ b/src/renderer/src/hubs/PC.tsx
+@@ -309,7 +309,7 @@ export function PCHub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?:
+ }
+ 
+ function Hero({ g }: { g: HubGame }) {
+-  const art = useArt(g.console, g.title, g.platformName);
++  const art = useArt(g.console, g.title, g.platformName, g.catalog?.id);
+   const bg = art.fanart ?? art.cover ?? g.coverUrl;
+   const i = g.installed;
+   return (
+diff --git a/src/renderer/src/hubs/PS5.tsx b/src/renderer/src/hubs/PS5.tsx
+index 847739e..199ea1c 100644
+--- a/src/renderer/src/hubs/PS5.tsx
++++ b/src/renderer/src/hubs/PS5.tsx
+@@ -329,7 +329,7 @@ function Home({ c, g, row, split, st, self, clock, feedCount, catCount, primary,
+ }) {
+   const me = useProfile();
+   const z = st.zone, i = st.idx, n = row.length;
+-  const art = useArt(g?.console, g?.title ?? '', g?.platformName);
++  const art = useArt(g?.console, g?.title ?? '', g?.platformName, g?.catalog?.id);
+   const bg = g ? art.fanart ?? art.cover ?? g.coverUrl : null;
+   const p = useGameProgress(g);
+   return (
+diff --git a/src/renderer/src/hubs/X360.tsx b/src/renderer/src/hubs/X360.tsx
+index 448e5d3..3f6a9ad 100644
+--- a/src/renderer/src/hubs/X360.tsx
++++ b/src/renderer/src/hubs/X360.tsx
+@@ -390,7 +390,7 @@ export function X360Hub({ id, game: game0, tab, onBack }: { id: ConsoleId; game?
+ }
+ 
+ function Backdrop({ g }: { g: HubGame | null }) {
+-  const art = useArt(g?.console, g?.title ?? '', g?.platformName);
++  const art = useArt(g?.console, g?.title ?? '', g?.platformName, g?.catalog?.id);
+   const src = g ? art.fanart ?? art.cover ?? g.coverUrl : null;
+   return <div className="x3-bg">{src ? <img key={src} src={src} alt="" /> : <div className="glow" />}</div>;
+ }
+diff --git a/src/renderer/src/lib/art.ts b/src/renderer/src/lib/art.ts
+index 0a0d4ae..7c0c6c4 100644
+--- a/src/renderer/src/lib/art.ts
++++ b/src/renderer/src/lib/art.ts
+@@ -1,15 +1,15 @@
+ import { useQuery } from '@tanstack/react-query';
+ import { useTRPC } from '../trpc';
+ 
+-export function useArt(console: string | null | undefined, title: string, platformName?: string | null) {
++export function useArt(console: string | null | undefined, title: string, platformName?: string | null, catalogId?: string | null) {
+   const trpc = useTRPC();
+-  const q = useQuery(trpc.art.get.queryOptions({ console: console ?? 'other', platformName, title }, { enabled: !!console, staleTime: Infinity }));
++  const q = useQuery(trpc.art.get.queryOptions({ console: console ?? 'other', platformName, title, catalogId }, { enabled: !!console, staleTime: Infinity }));
+   return q.data ?? {};
+ }
+ 
+-export function useShots(console: string | null | undefined, title: string, platformName?: string | null) {
++export function useShots(console: string | null | undefined, title: string, platformName?: string | null, catalogId?: string | null) {
+   const trpc = useTRPC();
+-  const q = useQuery(trpc.art.shots.queryOptions({ console: console ?? 'other', platformName, title }, { enabled: !!console && !!title, staleTime: Infinity }));
++  const q = useQuery(trpc.art.shots.queryOptions({ console: console ?? 'other', platformName, title, catalogId }, { enabled: !!console && !!title, staleTime: Infinity }));
+   return q.data ?? [];
+ }
+ 
+diff --git a/test/catalog-extra-filtros.test.ts b/test/catalog-extra-filtros.test.ts
+index f8042a7..b9de3a0 100644
+--- a/test/catalog-extra-filtros.test.ts
++++ b/test/catalog-extra-filtros.test.ts
+@@ -255,6 +255,9 @@ describe('catálogo extra: conferência com o IGDB', () => {
+     const games = [{ name: 'Golden Sun', platforms: [{ name: 'Game Boy Advance' }] }, { name: 'Golden Sun: Dark Dawn', platforms: [{ name: 'Nintendo DS' }] }];
+     expect(pickIgdbGame('Golden Sun: The Broken Seal', IGDB_PLATFORM.gb!, games)?.name).toBe('Golden Sun');
+     expect(pickIgdbGame('A Link Between Worlds', IGDB_PLATFORM['3ds']!, [{ name: 'The Legend of Zelda: A Link Between Worlds', platforms: [{ name: 'Nintendo 3DS' }] }])?.name).toBe('The Legend of Zelda: A Link Between Worlds');
++    expect(pickIgdbGame('SpeedBreaker', IGDB_PLATFORM.x360!, [{ name: 'SpeedBreaker', platforms: [{ name: 'PC (Microsoft Windows)' }] }])).toBeNull();
++    expect(descTitles('SpeedBreaker (NFS Most Wanted 2005, Xbox 360 recomp) for Linux: one AppImage')).toContain('NFS Most Wanted 2005');
++    expect(titleMatches('NFS Most Wanted 2005', 'Need for Speed: Most Wanted')).toBe(true);
+     expect(pickIgdbGame('Deep Sea', IGDB_PLATFORM.gc!, [{ name: "SeaWorld Adventure Park: Shamu's Deep Sea Adventures", platforms: [{ name: 'Nintendo GameCube' }] }])).toBeNull();
+   });
+ 
+diff --git a/test/info.test.ts b/test/info.test.ts
+index a939ad8..81ab62f 100644
+--- a/test/info.test.ts
++++ b/test/info.test.ts
+@@ -199,4 +199,22 @@ describe('tempo para zerar', () => {
+     expect(svc.get({ console: 'n64', title: 'Banjo-Kazooie', catalogId: 'recomps/meu' }).ttb).toEqual({ h: 12.5, n: 18, c: 30 });
+     expect(svc.get({ console: 'n64', title: 'Outro', catalogId: 'recomps/x' }).ttb).toBeNull();
+   });
++
++  it('usa as imagens do IGDB do arquivo de notas quando o jogo não tem outras', () => {
++    const a = { indexReady: async () => true, info: async () => null, notify: () => {} } as unknown as Artwork;
++    const svc = new GameInfoService(openDb(':memory:'), (async () => { throw new Error('sem rede'); }) as never, a);
++    svc.setNotas({ jogos: { 'gh:a': { n: null, t: 1, s: ['s1', 's2'], f: 'f1' }, 'gh:b': { n: null, t: 1, s: ['s3'] }, 'gh:c': { n: null, t: 1 } } });
++    expect(svc.shotsOf('gh:a')).toEqual(['https://images.igdb.com/igdb/image/upload/t_screenshot_huge/s1.jpg', 'https://images.igdb.com/igdb/image/upload/t_screenshot_huge/s2.jpg']);
++    expect(svc.fanartOf('gh:a')).toBe('https://images.igdb.com/igdb/image/upload/t_1080p/f1.jpg');
++    expect(svc.fanartOf('gh:b')).toBe('https://images.igdb.com/igdb/image/upload/t_1080p/s3.jpg');
++    expect(svc.shotsOf('gh:c')).toEqual([]);
++    expect(svc.fanartOf(null)).toBeNull();
++  });
++
++  it('imagens só do jogo certo, sem pegar outro jogo de mesmo nome em outra plataforma', () => {
++    const pc = [{ id: 1, name: 'SpeedBreaker', platforms: [{ name: 'PC (Microsoft Windows)' }] }];
++    expect(matchIgdb('SpeedBreaker', 'x360', pc, true)).toBeNull();
++    expect(matchIgdb('SpeedBreaker', 'x360', pc)?.id).toBe(1);
++    expect(matchIgdb('Jogo', 'x360', [{ id: 2, name: 'Jogo' }], true)?.id).toBe(2);
++  });
+ });

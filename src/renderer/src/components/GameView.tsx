@@ -23,8 +23,8 @@ const MAIN = new Set(['update', 'ach', 'install', 'reinstall', 'relink', 'remove
 export function GameView({ theme, g, opts: base, run, onBack, self, logo = true, extra }: {
   theme: string; g: HubGame; opts: DOpt[]; run: (k: string, g: HubGame) => void; onBack: () => void; self: boolean; logo?: boolean; extra?: ReactNode;
 }) {
-  const art = useArt(g.console, g.title, g.platformName);
-  const lbShots = useShots(g.console, g.title, g.platformName);
+  const art = useArt(g.console, g.title, g.platformName, g.catalog?.id);
+  const lbShots = useShots(g.console, g.title, g.platformName, g.catalog?.id);
   const capsQ = useQuery(useTRPC().ingame.shots.queryOptions({ title: g.title }, { enabled: !!g.installed }));
   const caps = capsQ.data ?? [];
   const shots = [...caps, ...lbShots];
