@@ -1,6 +1,6 @@
 {
   "formato": 1,
-  "generado": "2026-12-08T19:03:52.027Z",
+  "generado": "2026-12-08T20:54:27.843Z",
   "entradas": [
     {
       "entry": "gh:sulphurs16/regaliant",
@@ -51,7 +51,7 @@
       },
       "version": "v0.6.5",
       "fecha": "2026-12-06",
-      "estrellas": 422,
+      "estrellas": 423,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5zks.jpg"
       }
@@ -69,7 +69,7 @@
       },
       "version": "v1.4",
       "fecha": "2026-11-28",
-      "estrellas": 413,
+      "estrellas": 415,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coapbf.jpg"
       }
@@ -159,7 +159,7 @@
       },
       "version": "v0.9.6",
       "fecha": "2026-12-07",
-      "estrellas": 236,
+      "estrellas": 237,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3cwt.jpg"
       }
@@ -249,7 +249,7 @@
       },
       "version": "0.17",
       "fecha": "2026-11-28",
-      "estrellas": 156,
+      "estrellas": 157,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2098.jpg"
       }
@@ -375,7 +375,7 @@
       },
       "version": "v0.3.0-beta.1",
       "fecha": "2026-12-04",
-      "estrellas": 107,
+      "estrellas": 108,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6auw.jpg"
       }
@@ -393,7 +393,7 @@
       },
       "version": "V2",
       "fecha": "2026-11-27",
-      "estrellas": 106,
+      "estrellas": 107,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2nly.jpg"
       }
@@ -519,7 +519,7 @@
       },
       "version": "v1.4.4",
       "fecha": "2026-11-25",
-      "estrellas": 85,
+      "estrellas": 86,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1xzx.jpg"
       }
@@ -571,8 +571,8 @@
       "desc": {
         "en": "GTA 2 (PC, 2004 freeware) statically recompiled for Linux, Windows and Android - Vulkan, no game data included"
       },
-      "version": "v1.3.4",
-      "fecha": "2026-12-06",
+      "version": "v1.3.5",
+      "fecha": "2026-12-08",
       "estrellas": 74,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2lb2.jpg"
@@ -687,21 +687,6 @@
       }
     },
     {
-      "entry": "gh:zelkin1/fe-awakening-recomp",
-      "nombre": "Fire Emblem Awakening",
-      "repo": "Zelkin1/fe-awakening-recomp",
-      "consola": "other",
-      "consola_nombre": "Nintendo 3DS",
-      "desarrollador": "Zelkin1",
-      "estado": "playable",
-      "version": "v1.0.17",
-      "fecha": "2026-11-12",
-      "estrellas": 66,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobcko.jpg"
-      }
-    },
-    {
       "entry": "gh:oddtrie/motorstormpcificrift",
       "nombre": "MotorStorm: Pacific Rift",
       "repo": "OddTrie/MotorstormPCificRift",
@@ -714,9 +699,24 @@
       },
       "version": "v0.1.6",
       "fecha": "2026-12-08",
-      "estrellas": 66,
+      "estrellas": 67,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co26t6.jpg"
+      }
+    },
+    {
+      "entry": "gh:zelkin1/fe-awakening-recomp",
+      "nombre": "Fire Emblem Awakening",
+      "repo": "Zelkin1/fe-awakening-recomp",
+      "consola": "other",
+      "consola_nombre": "Nintendo 3DS",
+      "desarrollador": "Zelkin1",
+      "estado": "playable",
+      "version": "v1.0.17",
+      "fecha": "2026-11-12",
+      "estrellas": 66,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobcko.jpg"
       }
     },
     {
@@ -792,6 +792,24 @@
       }
     },
     {
+      "entry": "gh:apexjcl/automodellista-recomp",
+      "nombre": "Auto Modellista",
+      "repo": "apexJCL/automodellista-recomp",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "apexJCL",
+      "estado": "playable",
+      "desc": {
+        "en": "Auto Modellista — xbox recomp"
+      },
+      "version": "v2026.12.2",
+      "fecha": "2026-12-05",
+      "estrellas": 62,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa0oh.jpg"
+      }
+    },
+    {
       "entry": "gh:loremipsum1077/nsd3recomp",
       "nombre": "Diablo III: Eternal Collection",
       "repo": "loremipsum1077/NSD3Recomp",
@@ -802,7 +820,7 @@
       "desc": {
         "en": "Diablo III: Eternal Collection rebuilt from its decompiled source code"
       },
-      "version": "v0.4.27",
+      "version": "v0.4.30",
       "fecha": "2026-12-08",
       "estrellas": 61,
       "arte": {
@@ -843,24 +861,6 @@
       "estrellas": 61,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5tmw.jpg"
-      }
-    },
-    {
-      "entry": "gh:apexjcl/automodellista-recomp",
-      "nombre": "Auto Modellista",
-      "repo": "apexJCL/automodellista-recomp",
-      "consola": "xbox",
-      "consola_nombre": "Xbox",
-      "desarrollador": "apexJCL",
-      "estado": "playable",
-      "desc": {
-        "en": "Auto Modellista — xbox recomp"
-      },
-      "version": "v2026.12.2",
-      "fecha": "2026-12-05",
-      "estrellas": 60,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa0oh.jpg"
       }
     },
     {
@@ -945,7 +945,7 @@
       "estado": "experimental",
       "version": "v0.2",
       "fecha": "2026-12-05",
-      "estrellas": 55,
+      "estrellas": 56,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2nxe.jpg"
       }
@@ -1207,8 +1207,8 @@
       "desc": {
         "en": "House of The Dead Scarlet Dawn Pc Recomp with lots of graphic settings and full lightgun support."
       },
-      "version": "v1.0.15",
-      "fecha": "2026-12-06",
+      "version": "v1.0.16",
+      "fecha": "2026-12-08",
       "estrellas": 46,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7jzx.jpg"
@@ -1438,8 +1438,8 @@
       "desc": {
         "en": "Native PC Windows x64 port of PlayStation All-Stars Battle Royale (PS3, BCUS98472), using static recompilation and Direct3D 12."
       },
-      "version": "v0.7.3",
-      "fecha": "2026-12-06",
+      "version": "v0.7.4",
+      "fecha": "2026-12-08",
       "estrellas": 41,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2ssv.jpg"
@@ -1497,6 +1497,24 @@
       }
     },
     {
+      "entry": "gh:hk21x/50cent-recomp",
+      "nombre": "50 Cent: Bulletproof",
+      "repo": "hk21x/50cent-recomp",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "hk21x",
+      "estado": "playable",
+      "desc": {
+        "en": "Recompilation of 50 Cent Bulletproof from an Xbox/PS2 original to Native PC Port."
+      },
+      "version": "v1.0",
+      "fecha": "2026-11-24",
+      "estrellas": 39,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3hbo.jpg"
+      }
+    },
+    {
       "entry": "gh:kerokline/breathoffire3pcport",
       "nombre": "Breath of Fire III",
       "repo": "kerokline/BreathOfFire3PCPort",
@@ -1512,24 +1530,6 @@
       "estrellas": 39,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9jxg.jpg"
-      }
-    },
-    {
-      "entry": "gh:hk21x/50cent-recomp",
-      "nombre": "50 Cent: Bulletproof",
-      "repo": "hk21x/50cent-recomp",
-      "consola": "xbox",
-      "consola_nombre": "Xbox",
-      "desarrollador": "hk21x",
-      "estado": "playable",
-      "desc": {
-        "en": "Recompilation of 50 Cent Bulletproof from an Xbox/PS2 original to Native PC Port."
-      },
-      "version": "v1.0",
-      "fecha": "2026-11-24",
-      "estrellas": 38,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3hbo.jpg"
       }
     },
     {
@@ -1584,6 +1584,24 @@
       "estrellas": 37,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3dn5.jpg"
+      }
+    },
+    {
+      "entry": "gh:crow15669/star-shadow-tower-abyss-recomp",
+      "nombre": "Shadow Tower: Abyss",
+      "repo": "crow15669/STAR-Shadow-Tower-Abyss-Recomp",
+      "consola": "ps2",
+      "consola_nombre": "PlayStation 2",
+      "desarrollador": "crow15669",
+      "estado": "playable",
+      "desc": {
+        "en": "A native Windows version of Shadow Tower Abyss (PS2) by static recompilation using your own disc image"
+      },
+      "version": "v0.9.3",
+      "fecha": "2026-12-02",
+      "estrellas": 37,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39vl.jpg"
       }
     },
     {
@@ -1659,24 +1677,6 @@
       }
     },
     {
-      "entry": "gh:crow15669/star-shadow-tower-abyss-recomp",
-      "nombre": "Shadow Tower: Abyss",
-      "repo": "crow15669/STAR-Shadow-Tower-Abyss-Recomp",
-      "consola": "ps2",
-      "consola_nombre": "PlayStation 2",
-      "desarrollador": "crow15669",
-      "estado": "playable",
-      "desc": {
-        "en": "A native Windows version of Shadow Tower Abyss (PS2) by static recompilation using your own disc image"
-      },
-      "version": "v0.9.3",
-      "fecha": "2026-12-02",
-      "estrellas": 36,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39vl.jpg"
-      }
-    },
-    {
       "entry": "gh:mrpowerup82/superman_returns_recomp",
       "nombre": "Superman Returns: The Videogame",
       "repo": "MrPowerUp82/superman_returns_recomp",
@@ -1731,6 +1731,24 @@
       }
     },
     {
+      "entry": "gh:sp00nznet/kotor-recomp",
+      "nombre": "Star Wars: Knights of the Old Republic",
+      "repo": "sp00nznet/kotor-recomp",
+      "consola": "pc",
+      "consola_nombre": "PC",
+      "desarrollador": "sp00nznet",
+      "estado": "playable",
+      "desc": {
+        "en": "Static recompilation of Star Wars: Knights of the Old Republic (PC) to native C, on pcrecomp - fixing the engine's modern-PC problems in its own code"
+      },
+      "version": "v0.1.0",
+      "fecha": "2026-10-24",
+      "estrellas": 34,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1tmz.jpg"
+      }
+    },
+    {
       "entry": "gh:llamapixels/tenchurfdrecomp",
       "nombre": "Tenchu: Return From Darkness",
       "repo": "Llamapixels/TenchuRFDRecomp",
@@ -1782,24 +1800,6 @@
       "estrellas": 34,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21c4.jpg"
-      }
-    },
-    {
-      "entry": "gh:sp00nznet/kotor-recomp",
-      "nombre": "Star Wars: Knights of the Old Republic",
-      "repo": "sp00nznet/kotor-recomp",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "sp00nznet",
-      "estado": "playable",
-      "desc": {
-        "en": "Static recompilation of Star Wars: Knights of the Old Republic (PC) to native C, on pcrecomp - fixing the engine's modern-PC problems in its own code"
-      },
-      "version": "v0.1.0",
-      "fecha": "2026-10-24",
-      "estrellas": 33,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1tmz.jpg"
       }
     },
     {
@@ -3109,7 +3109,7 @@
       "desc": {
         "en": "ReSettlered II: static recompilation of The Settlers II Gold Edition (Die Siedler II) to native C with SDL3"
       },
-      "version": "v1.2.4",
+      "version": "v1.2.5",
       "fecha": "2026-12-08",
       "estrellas": 22,
       "arte": {
@@ -3885,6 +3885,24 @@
       }
     },
     {
+      "entry": "gh:thebozos/shinobido_wotn_recomp",
+      "nombre": "Shinobido: Way of the Ninja",
+      "repo": "TheBozos/Shinobido_WOTN_Recomp",
+      "consola": "ps2",
+      "consola_nombre": "PlayStation 2",
+      "desarrollador": "TheBozos",
+      "estado": "playable",
+      "desc": {
+        "en": "Native PC port of Shinobido: Way of the Ninja (PS2, SCES-53931): static recompilation on BozoEngine"
+      },
+      "version": "v0.1.7",
+      "fecha": "2026-12-07",
+      "estrellas": 17,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co490q.jpg"
+      }
+    },
+    {
       "entry": "gh:thefixinhixon/splosionmanrecomp",
       "nombre": "Splosion Man",
       "repo": "thefixinhixon/SplosionManRecomp",
@@ -4095,24 +4113,6 @@
       "estrellas": 16,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2jkp.jpg"
-      }
-    },
-    {
-      "entry": "gh:thebozos/shinobido_wotn_recomp",
-      "nombre": "Shinobido: Way of the Ninja",
-      "repo": "TheBozos/Shinobido_WOTN_Recomp",
-      "consola": "ps2",
-      "consola_nombre": "PlayStation 2",
-      "desarrollador": "TheBozos",
-      "estado": "playable",
-      "desc": {
-        "en": "Native PC port of Shinobido: Way of the Ninja (PS2, SCES-53931): static recompilation on BozoEngine"
-      },
-      "version": "v0.1.7",
-      "fecha": "2026-12-07",
-      "estrellas": 16,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co490q.jpg"
       }
     },
     {
@@ -4483,7 +4483,7 @@
       "desc": {
         "en": "AI-driven static recompilation of Castlevania: Aria of Sorrow (USA) into a native PC executable"
       },
-      "version": "v0.9.1",
+      "version": "v0.9.2",
       "fecha": "2026-12-08",
       "estrellas": 14,
       "arte": {
@@ -5934,6 +5934,24 @@
       }
     },
     {
+      "entry": "gh:agitationskeleton/legobattles-pc",
+      "nombre": "LEGO Battles",
+      "repo": "AgitationSkeleton/legobattles-pc",
+      "consola": "nds",
+      "consola_nombre": "Nintendo DS",
+      "desarrollador": "AgitationSkeleton",
+      "estado": "playable",
+      "desc": {
+        "en": "A native Windows port of LEGO Battles (Nintendo DS), recompiled from the game's own code. Bring your own ROM."
+      },
+      "version": "v0.4.30",
+      "fecha": "2026-12-02",
+      "estrellas": 9,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3c2u.jpg"
+      }
+    },
+    {
       "entry": "gh:alexbeavs-ps1-ports/martian-gothic-recomp",
       "nombre": "Martian Gothic: Unification",
       "repo": "alexbeavs-ps1-ports/martian-gothic-recomp",
@@ -6330,24 +6348,6 @@
       }
     },
     {
-      "entry": "gh:agitationskeleton/legobattles-pc",
-      "nombre": "LEGO Battles",
-      "repo": "AgitationSkeleton/legobattles-pc",
-      "consola": "nds",
-      "consola_nombre": "Nintendo DS",
-      "desarrollador": "AgitationSkeleton",
-      "estado": "playable",
-      "desc": {
-        "en": "A native Windows port of LEGO Battles (Nintendo DS), recompiled from the game's own code. Bring your own ROM."
-      },
-      "version": "v0.4.30",
-      "fecha": "2026-12-02",
-      "estrellas": 8,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3c2u.jpg"
-      }
-    },
-    {
       "entry": "gh:alexbeavs-ps1-ports/men-in-black-the-game-recomp",
       "nombre": "Men in Black: The Game",
       "repo": "alexbeavs-ps1-ports/men-in-black-the-game-recomp",
@@ -6741,24 +6741,6 @@
       "estrellas": 7,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaskv.jpg"
-      }
-    },
-    {
-      "entry": "gh:neguchads/csotn-saturn-recomp",
-      "nombre": "Castlevania: Symphony of the Night",
-      "repo": "Neguchads/csotn-saturn-recomp",
-      "consola": "other",
-      "consola_nombre": "Sega Saturn",
-      "desarrollador": "Neguchads",
-      "estado": "experimental",
-      "desc": {
-        "en": "Port experimental nativo de Castlevania Symphony of the Night Saturn: motor, recompilador, ferramentas e testes; sem arquivos do jogo."
-      },
-      "version": "v0.1.0-preview",
-      "fecha": "2026-11-22",
-      "estrellas": 7,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co53m8.jpg"
       }
     },
     {
@@ -12363,6 +12345,24 @@
       }
     },
     {
+      "entry": "gh:marikkaratist/southparkrecomp",
+      "nombre": "South Park",
+      "repo": "marikkaratist/SouthParkRecomp",
+      "consola": "n64",
+      "consola_nombre": "Nintendo 64",
+      "desarrollador": "marikkaratist",
+      "estado": "playable",
+      "desc": {
+        "en": "South Park (N64) static recompilation for PC: N64Recomp + N64ModernRuntime + RT64"
+      },
+      "version": "v0.9.2",
+      "fecha": "2026-11-24",
+      "estrellas": 2,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6vcj.jpg"
+      }
+    },
+    {
       "entry": "gh:bentley734/mario-all-stars-world-recomp",
       "nombre": "Super Mario All-Stars + Super Mario World",
       "repo": "Bentley734/Mario-All-Stars-World-Recomp",
@@ -17583,18 +17583,6 @@
       "estrellas": 0,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3ggu.jpg"
-      }
-    },
-    {
-      "entry": "gh:nsw-c4620f96ab42",
-      "nombre": "Yoshi",
-      "consola": "switch",
-      "consola_nombre": "Nintendo Switch",
-      "estado": "playable",
-      "estrellas": 0,
-      "sin_enlace": true,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6fy4.jpg"
       }
     },
     {
