@@ -15,7 +15,7 @@ concurrency:
 jobs:
   notas:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
         with:
@@ -37,6 +37,7 @@ jobs:
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
           CARTUCHO_EXTRA_CACHE: ${{ runner.temp }}/extra-cache.json
+          CARTUCHO_EXTRA_MINUTES: '45'
         run: node --no-warnings --experimental-transform-types --import ./scripts/ts.mjs scripts/catalogo-extra.ts "$RUNNER_TEMP/catalogo-extra.json"
       - name: Buscar notas no Wikidata e no IGDB
         env:

@@ -29,6 +29,9 @@ export const SEARCHES: { q: string; pages: number; full: boolean }[] = [
   ...TEXTS.map(([q, pages]) => ({ q, pages, full: FULL.has(q) })),
 ];
 const OWNER_LIMIT = 250, OWNER_PAGES = 3;
+const STARTED = Date.now(), BUDGET_MS = Number(process.env.CARTUCHO_EXTRA_MINUTES || 45) * 60_000;
+const elapsed = () => Date.now() - STARTED;
+const SEARCH_SHARE = 0.35, OWNER_SHARE = 0.6;
 const FRESH_MS = 7 * 86400_000, KEEP_MS = 30 * 86400_000, FORGET_MS = 60 * 86400_000, CORE_RESERVE = 80;
 
 interface Ajuste { nombre?: string; consola?: string; estado?: string }
@@ -217,8 +220,9 @@ async function searchPage(q: string, page: number): Promise<{ total: number; ite
   finally { await sleep(token ? 2200 : 6500); }
 }
 
-async function searchPages(q: string, pages: number, found: Map<string, GhRepo>, first?: { total: number; items: GhRepo[] }) {
+async function searchPages(q: string, pages: number, found: Map<string, GhRepo>, first?: { total: number; items: GhRepo[] }, share = SEARCH_SHARE) {
   for (let page = 1; page <= pages; page++) {
+    if (page > 1 && elapsed() > BUDGET_MS * share) return;
     const data = page === 1 && first ? first : await searchPage(q, page);
     if (!data) return;
     for (const item of data.items) found.set(item.full_name.toLowerCase(), item);
@@ -227,11 +231,12 @@ async function searchPages(q: string, pages: number, found: Map<string, GhRepo>,
 }
 
 async function searchAll(q: string, pages: number, full: boolean, found: Map<string, GhRepo>) {
+  if (elapsed() > BUDGET_MS * SEARCH_SHARE) return;
   const first = await searchPage(q, 1);
   if (!first) return;
   if (!full || first.total <= 1000) return searchPages(q, full ? 10 : pages, found, first);
   const ranges: [number, number][] = [[Date.parse('2008-01-01'), Date.now()]];
-  while (ranges.length) {
+  while (ranges.length && elapsed() < BUDGET_MS * SEARCH_SHARE) {
     const [a, b] = ranges.pop()!;
     const sliced = `${q} created:${isoDay(a)}..${isoDay(b)}`;
     const head = await searchPage(sliced, 1);
@@ -247,13 +252,17 @@ async function searchAll(q: string, pages: number, full: boolean, found: Map<str
 
 async function search(): Promise<GhRepo[]> {
   const found = new Map<string, GhRepo>();
-  for (const { q, pages, full } of SEARCHES) await searchAll(q, pages, full, found);
+  const shift = Math.floor(Date.now() / DAY) % SEARCHES.length;
+  for (const { q, pages, full } of [...SEARCHES.slice(shift), ...SEARCHES.slice(0, shift)]) await searchAll(q, pages, full, found);
   return [...found.values()];
 }
 
 async function searchOwners(owners: string[], known: Set<string>): Promise<GhRepo[]> {
   const found = new Map<string, GhRepo>();
-  for (const o of owners.slice(0, OWNER_LIMIT)) await searchPages(`user:${o}`, OWNER_PAGES, found);
+  for (const o of owners.slice(0, OWNER_LIMIT)) {
+    if (elapsed() > BUDGET_MS * OWNER_SHARE) break;
+    await searchPages(`user:${o}`, OWNER_PAGES, found, undefined, OWNER_SHARE);
+  }
   return [...found.values()].filter(r => !known.has(r.full_name.toLowerCase()));
 }
 
@@ -348,7 +357,7 @@ async function main() {
         if (old.entry) entradas.set(key, { ...old.entry, estrellas: repo.stargazers_count });
         continue;
       }
-      if (coreLeft < CORE_RESERVE) {
+      if (coreLeft < CORE_RESERVE || elapsed() > BUDGET_MS) {
         deferred++;
         if (old?.entry) { old.seen = now; entradas.set(key, old.entry); }
         continue;
@@ -366,7 +375,7 @@ async function main() {
   console.log(`Candidatos: ${first.length}`);
   await run(first);
 
-  const owners = [...new Set([...entradas.keys(), ...Object.entries(cache).filter(([, v]) => v.entry).map(([k]) => k)].map(k => k.split('/')[0]!))];
+  const owners = elapsed() > BUDGET_MS * OWNER_SHARE ? [] : [...new Set([...entradas.keys(), ...Object.entries(cache).filter(([, v]) => v.entry).map(([k]) => k)].map(k => k.split('/')[0]!))];
   const more = await searchOwners(owners, new Set(found.map(r => r.full_name.toLowerCase())));
   for (const r of spamDescriptions([...found, ...more])) spam.add(r);
   const second = pick(more);
@@ -382,7 +391,7 @@ async function main() {
   const list = [...entradas.values()].sort((a, b) => b.estrellas - a.estrellas || a.nombre.localeCompare(b.nombre));
   writeFileSync(outFile, JSON.stringify({ formato: 1, generado: new Date().toISOString(), entradas: list }, null, 2), 'utf8');
   if (cacheFile) writeFileSync(cacheFile, JSON.stringify(cache), 'utf8');
-  console.log(`Conferidos agora: ${checked}, deixados para a próxima: ${deferred}`);
+  console.log(`Conferidos agora: ${checked}, deixados para a próxima: ${deferred}, tempo: ${Math.round(elapsed() / 60_000)} min`);
   console.log(`Descartados: ${[...motivos].sort((a, b) => b[1] - a[1]).map(([m, n]) => `${m} ${n}`).join(', ')}`);
   console.log(`Catálogo extra: ${list.length} entradas salvas em ${outFile}`);
 }
