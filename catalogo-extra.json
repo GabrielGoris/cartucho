@@ -1,22 +1,7 @@
 {
   "formato": 1,
-  "generado": "2026-12-08T13:35:19.035Z",
+  "generado": "2026-12-08T15:24:53.113Z",
   "entradas": [
-    {
-      "entry": "gh:slickamogus/sh1pc",
-      "nombre": "Silent Hill 1",
-      "repo": "SlickAmogus/sh1pc",
-      "consola": "ps1",
-      "consola_nombre": "PlayStation",
-      "desarrollador": "SlickAmogus",
-      "estado": "experimental",
-      "desc": {
-        "en": "Multiplatform and Feature-rich Port based on PSX decompilation of Silent Hill 1 made with Claude and Psycross. Still in beta and is in active development."
-      },
-      "version": "xbox360-alpha-1",
-      "fecha": "2026-10-29",
-      "estrellas": 954
-    },
     {
       "entry": "gh:sulphurs16/regaliant",
       "nombre": "Demon's Souls",
@@ -73,7 +58,7 @@
     },
     {
       "entry": "gh:andrewnakas/gtav-recomp",
-      "nombre": "GTA V",
+      "nombre": "Grand Theft Auto V",
       "repo": "andrewnakas/gtav-recomp",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
@@ -84,7 +69,10 @@
       },
       "version": "v0.5.0",
       "fecha": "2026-11-28",
-      "estrellas": 412
+      "estrellas": 412,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2lbd.jpg"
+      }
     },
     {
       "entry": "gh:allenwalkered/nier-reincarnation-pc",
@@ -99,7 +87,7 @@
       },
       "version": "v1.4",
       "fecha": "2026-11-28",
-      "estrellas": 410,
+      "estrellas": 411,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coapbf.jpg"
       }
@@ -156,6 +144,24 @@
       "estrellas": 236,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3cwt.jpg"
+      }
+    },
+    {
+      "entry": "gh:dimi-sama/orbitalspcrecomp",
+      "nombre": "Orbitals",
+      "repo": "Dimi-Sama/OrbitalsPCRecomp",
+      "consola": "pc",
+      "consola_nombre": "PC",
+      "desarrollador": "Dimi-Sama",
+      "estado": "playable",
+      "desc": {
+        "en": "Liftoff — an unofficial native PC port of Orbitals (Windows, Linux, Steam Deck) by static recompilation, built on SwitchRecomp by MZ Labs. Bring your own copy."
+      },
+      "version": "v0.1.7.3",
+      "fecha": "2026-12-07",
+      "estrellas": 210,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3qns.jpg"
       }
     },
     {
@@ -285,24 +291,6 @@
       }
     },
     {
-      "entry": "gh:primetimerer/project-grand-tourer-advanced",
-      "nombre": "Gran Turismo 6",
-      "repo": "PrimeTimerer/Project-Grand-Tourer-Advanced",
-      "consola": "ps3",
-      "consola_nombre": "PlayStation 3",
-      "desarrollador": "PrimeTimerer",
-      "estado": "playable",
-      "desc": {
-        "en": "Native Windows PC port of Gran Turismo 6 (EU BCES01893, update 1.22): static recompilation and a one-click setup launcher. The game is not included."
-      },
-      "version": "v20261208-2026",
-      "fecha": "2026-12-08",
-      "estrellas": 110,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wi4.jpg"
-      }
-    },
-    {
       "entry": "gh:st4rwhx/resident-evil-4-native-port",
       "nombre": "Resident Evil 4",
       "repo": "st4rwhx/Resident-Evil-4-Native-Port",
@@ -315,9 +303,27 @@
       },
       "version": "nightly-20261204-2",
       "fecha": "2026-12-04",
-      "estrellas": 110,
+      "estrellas": 111,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2wk8.jpg"
+      }
+    },
+    {
+      "entry": "gh:primetimerer/project-grand-tourer-advanced",
+      "nombre": "Gran Turismo 6",
+      "repo": "PrimeTimerer/Project-Grand-Tourer-Advanced",
+      "consola": "ps3",
+      "consola_nombre": "PlayStation 3",
+      "desarrollador": "PrimeTimerer",
+      "estado": "playable",
+      "desc": {
+        "en": "Native Windows PC port of Gran Turismo 6 (EU BCES01893, update 1.22): static recompilation and a one-click setup launcher. The game is not included."
+      },
+      "version": "v20261208-2228",
+      "fecha": "2026-12-08",
+      "estrellas": 110,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wi4.jpg"
       }
     },
     {
@@ -339,23 +345,8 @@
       }
     },
     {
-      "entry": "gh:retrogameworld/diablo3recomp",
-      "nombre": "Diablo III",
-      "repo": "retrogameworld/Diablo3Recomp",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "retrogameworld",
-      "estado": "playable",
-      "version": "v1.3.27",
-      "fecha": "2026-12-05",
-      "estrellas": 107,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2l1u.jpg"
-      }
-    },
-    {
       "entry": "gh:tmcleroy/sf3comp",
-      "nombre": "Street Fighter III",
+      "nombre": "Street Fighter Alpha 3",
       "repo": "tmcleroy/sf3comp",
       "consola": "other",
       "consola_nombre": "Arcade",
@@ -368,7 +359,7 @@
       "fecha": "2026-12-04",
       "estrellas": 107,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7t3g.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6auw.jpg"
       }
     },
     {
@@ -391,7 +382,7 @@
     },
     {
       "entry": "gh:tyle-beep/haiku",
-      "nombre": "Fire Emblem Fates",
+      "nombre": "Fire Emblem Fates: Special Edition",
       "repo": "tyle-beep/Haiku",
       "consola": "other",
       "consola_nombre": "Nintendo 3DS",
@@ -402,7 +393,10 @@
       },
       "version": "v1.4.4",
       "fecha": "2026-12-05",
-      "estrellas": 106
+      "estrellas": 106,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coccg3.jpg"
+      }
     },
     {
       "entry": "gh:destinity13/timesplitters-2-native-recomp-windows-linux-steamdeck",
@@ -471,7 +465,7 @@
       },
       "version": "v0.1.5",
       "fecha": "2026-11-28",
-      "estrellas": 92,
+      "estrellas": 93,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4eur.jpg"
       }
@@ -528,42 +522,6 @@
       "estrellas": 84,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4ico.jpg"
-      }
-    },
-    {
-      "entry": "gh:lemonhaze420/shenmue",
-      "nombre": "Shenmue I & II",
-      "repo": "LemonHaze420/shenmue",
-      "consola": "ps4",
-      "consola_nombre": "PlayStation 4",
-      "desarrollador": "LemonHaze420",
-      "estado": "experimental",
-      "desc": {
-        "en": "Shenmue I & II C++ reimplementation/decompilation and tooling"
-      },
-      "version": "pc-00f39163786c437e808e6dcd74231dd969025ae5f28d53f03ef7e5de44ca56e1",
-      "fecha": "2026-12-08",
-      "estrellas": 83,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2e3q.jpg"
-      }
-    },
-    {
-      "entry": "gh:3dfxdev/edge",
-      "nombre": "Edge",
-      "repo": "3dfxdev/EDGE",
-      "consola": "psp",
-      "consola_nombre": "PSP",
-      "desarrollador": "3dfxdev",
-      "estado": "experimental",
-      "desc": {
-        "en": "EDGE Source Code"
-      },
-      "version": "v2.1.0-RC1",
-      "fecha": "2018-10-03",
-      "estrellas": 82,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2q16.jpg"
       }
     },
     {
@@ -900,6 +858,24 @@
       }
     },
     {
+      "entry": "gh:nacholuver1/crimson-skies-high-road-to-revenge-repo",
+      "nombre": "Crimson Skies: High Road to Revenge",
+      "repo": "nacholuver1/Crimson-Skies-High-Road-To-Revenge-Repo",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "nacholuver1",
+      "estado": "playable",
+      "desc": {
+        "en": "Native Windows port of Crimson Skies: High Road to Revenge (original Xbox) via static recompilation with Xbox XBE Recomp. 30-240 fps, launcher, FXAA. No emulator, no game data: bring your own disc."
+      },
+      "version": "v1.18.1",
+      "fecha": "2026-11-27",
+      "estrellas": 59,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2g8e.jpg"
+      }
+    },
+    {
       "entry": "gh:zexk/portable-ops-native",
       "nombre": "Metal Gear Solid: Portable Ops",
       "repo": "zexk/portable-ops-native",
@@ -933,24 +909,6 @@
       "estrellas": 59,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co909x.jpg"
-      }
-    },
-    {
-      "entry": "gh:nacholuver1/crimson-skies-high-road-to-revenge-repo",
-      "nombre": "Crimson Skies: High Road to Revenge",
-      "repo": "nacholuver1/Crimson-Skies-High-Road-To-Revenge-Repo",
-      "consola": "xbox",
-      "consola_nombre": "Xbox",
-      "desarrollador": "nacholuver1",
-      "estado": "playable",
-      "desc": {
-        "en": "Native Windows port of Crimson Skies: High Road to Revenge (original Xbox) via static recompilation with Xbox XBE Recomp. 30-240 fps, launcher, FXAA. No emulator, no game data: bring your own disc."
-      },
-      "version": "v1.18.1",
-      "fecha": "2026-11-27",
-      "estrellas": 58,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2g8e.jpg"
       }
     },
     {
@@ -1090,7 +1048,7 @@
     },
     {
       "entry": "gh:spacefarergames/ecstaticarecompiled",
-      "nombre": "Ecstatica",
+      "nombre": "Ecstatica 1",
       "repo": "spacefarergames/EcstaticaRecompiled",
       "consola": "pc",
       "consola_nombre": "PC",
@@ -1101,10 +1059,7 @@
       },
       "version": "1.0_Staging",
       "fecha": "2026-05-15",
-      "estrellas": 50,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocr9g.jpg"
-      }
+      "estrellas": 50
     },
     {
       "entry": "gh:kensaiken/tvc-stars",
@@ -1156,21 +1111,6 @@
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4gj6.jpg"
       }
-    },
-    {
-      "entry": "gh:pacetea/world-across",
-      "nombre": "A Link Between Worlds",
-      "repo": "PaceTea/world-across",
-      "consola": "other",
-      "consola_nombre": "Nintendo 3DS",
-      "desarrollador": "PaceTea",
-      "estado": "playable",
-      "desc": {
-        "en": "Native PC port of A Link Between Worlds (3DS) by static recompilation, with a GPU renderer. No game data included: bring your own dump."
-      },
-      "version": "v0.1.5",
-      "fecha": "2026-11-23",
-      "estrellas": 48
     },
     {
       "entry": "gh:pugdev3/deltaport",
@@ -1228,7 +1168,7 @@
     },
     {
       "entry": "gh:coockie1173/janus-project",
-      "nombre": "GoldenEye 007",
+      "nombre": "GoldenEye Wii",
       "repo": "Coockie1173/Janus-Project",
       "consola": "wii",
       "consola_nombre": "Wii",
@@ -1239,14 +1179,29 @@
       },
       "version": "latest",
       "fecha": "2026-12-06",
+      "estrellas": 48
+    },
+    {
+      "entry": "gh:pacetea/world-across",
+      "nombre": "The Legend of Zelda: A Link Between Worlds",
+      "repo": "PaceTea/world-across",
+      "consola": "other",
+      "consola_nombre": "Nintendo 3DS",
+      "desarrollador": "PaceTea",
+      "estado": "playable",
+      "desc": {
+        "en": "Native PC port of A Link Between Worlds (3DS) by static recompilation, with a GPU renderer. No game data included: bring your own dump."
+      },
+      "version": "v0.1.5",
+      "fecha": "2026-11-23",
       "estrellas": 48,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3dx3.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3p0j.jpg"
       }
     },
     {
       "entry": "gh:tekrantgaming/trials-revolution-collection",
-      "nombre": "Trials HD, Trials Evolution",
+      "nombre": "Trials HD",
       "repo": "TekRantGaming/Trials-ReVolution-Collection",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
@@ -1257,7 +1212,28 @@
       },
       "version": "v1.0.0",
       "fecha": "2026-10-30",
-      "estrellas": 48
+      "estrellas": 48,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co50mi.jpg"
+      }
+    },
+    {
+      "entry": "gh:jackrushante/dbz-super-saiya-densetsu-rust",
+      "nombre": "Dragon Ball Z: Super Saiya Densetsu",
+      "repo": "JackRushante/DBZ-Super-Saiya-Densetsu-Rust",
+      "consola": "snes",
+      "consola_nombre": "Super Nintendo",
+      "desarrollador": "JackRushante",
+      "estado": "experimental",
+      "desc": {
+        "en": "Dragon Ball Z: Super Saiya Densetsu (SNES) — Classic, Recompiled and HD Remastered, rewritten in Rust. Bring your own ROM."
+      },
+      "version": "v0.6.9",
+      "fecha": "2026-12-08",
+      "estrellas": 46,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4l10.jpg"
+      }
     },
     {
       "entry": "gh:anthonyp85/thesuffering-recomp",
@@ -1292,26 +1268,23 @@
       "fecha": "2026-11-21",
       "estrellas": 46,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9cru.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2604.jpg"
       }
     },
     {
-      "entry": "gh:jackrushante/dbz-super-saiya-densetsu-rust",
-      "nombre": "Dragon Ball Z: Super Saiya Densetsu",
-      "repo": "JackRushante/DBZ-Super-Saiya-Densetsu-Rust",
-      "consola": "snes",
-      "consola_nombre": "Super Nintendo",
-      "desarrollador": "JackRushante",
-      "estado": "experimental",
+      "entry": "gh:kijenp/nier-gestalt-port",
+      "nombre": "NieR Gestalt",
+      "repo": "KijenP/nier-gestalt-port",
+      "consola": "x360",
+      "consola_nombre": "Xbox 360",
+      "desarrollador": "KijenP",
+      "estado": "playable",
       "desc": {
-        "en": "Dragon Ball Z: Super Saiya Densetsu (SNES) — Classic, Recompiled and HD Remastered, rewritten in Rust. Bring your own ROM."
+        "en": "NieR Gestalt (Xbox 360) native port for PC and Android, built on ReXGlue / Renut. Bring your own disc."
       },
-      "version": "v0.6.9",
-      "fecha": "2026-12-08",
-      "estrellas": 45,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4l10.jpg"
-      }
+      "version": "v1.0.1",
+      "fecha": "2026-12-03",
+      "estrellas": 45
     },
     {
       "entry": "gh:guuzzeji/otogi-xunchain",
@@ -1368,6 +1341,24 @@
       }
     },
     {
+      "entry": "gh:davidptrssvea/hotd-scarlet-dawn-recomp",
+      "nombre": "The House of the Dead: Scarlet Dawn",
+      "repo": "davidptrssvea/HOTD-Scarlet-Dawn-recomp",
+      "consola": "other",
+      "consola_nombre": "Arcade",
+      "desarrollador": "davidptrssvea",
+      "estado": "playable",
+      "desc": {
+        "en": "House of The Dead Scarlet Dawn Pc Recomp with lots of graphic settings and full lightgun support."
+      },
+      "version": "v1.0.15",
+      "fecha": "2026-12-06",
+      "estrellas": 45,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7jzx.jpg"
+      }
+    },
+    {
       "entry": "gh:capslock4284/dodonpachi-recomp",
       "nombre": "DoDonPachi",
       "repo": "CapsLock4284/DoDonPachi-Recomp",
@@ -1401,24 +1392,6 @@
       "estrellas": 44,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2h29.jpg"
-      }
-    },
-    {
-      "entry": "gh:davidptrssvea/hotd-scarlet-dawn-recomp",
-      "nombre": "The House of the Dead: Scarlet Dawn",
-      "repo": "davidptrssvea/HOTD-Scarlet-Dawn-recomp",
-      "consola": "other",
-      "consola_nombre": "Arcade",
-      "desarrollador": "davidptrssvea",
-      "estado": "playable",
-      "desc": {
-        "en": "House of The Dead Scarlet Dawn Pc Recomp with lots of graphic settings and full lightgun support."
-      },
-      "version": "v1.0.15",
-      "fecha": "2026-12-06",
-      "estrellas": 44,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7jzx.jpg"
       }
     },
     {
@@ -1803,6 +1776,24 @@
       }
     },
     {
+      "entry": "gh:beckerd/psp_jgr_portable",
+      "nombre": "Jet Grind Radio",
+      "repo": "beckerd/psp_jgr_portable",
+      "consola": "psp",
+      "consola_nombre": "PSP",
+      "desarrollador": "beckerd",
+      "estado": "playable",
+      "desc": {
+        "en": "Jet Grind Radio for the PSP, native port with no original game assets included"
+      },
+      "version": "1.1.0",
+      "fecha": "2026-12-08",
+      "estrellas": 34,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3rjd.jpg"
+      }
+    },
+    {
       "entry": "gh:llamapixels/tenchurfdrecomp",
       "nombre": "Tenchu: Return From Darkness",
       "repo": "Llamapixels/TenchuRFDRecomp",
@@ -1854,24 +1845,6 @@
       "estrellas": 34,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21c4.jpg"
-      }
-    },
-    {
-      "entry": "gh:zdiemer/haze-recomp",
-      "nombre": "Haze",
-      "repo": "zdiemer/haze-recomp",
-      "consola": "ps3",
-      "consola_nombre": "PlayStation 3",
-      "desarrollador": "zdiemer",
-      "estado": "experimental",
-      "desc": {
-        "en": "Experimental native Windows Haze port using ps3recomp; game assets not included"
-      },
-      "version": "v0.1.19",
-      "fecha": "2026-12-08",
-      "estrellas": 33,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co28oe.jpg"
       }
     },
     {
@@ -2034,6 +2007,24 @@
       }
     },
     {
+      "entry": "gh:kerubu/hotd3-recomp",
+      "nombre": "The House of the Dead III",
+      "repo": "Kerubu/hotd3-recomp",
+      "consola": "other",
+      "consola_nombre": "Arcade",
+      "desarrollador": "Kerubu",
+      "estado": "playable",
+      "desc": {
+        "en": "A Definitive Recompilation of The House of the Dead III for Sega Chihiro"
+      },
+      "version": "v1.1.0",
+      "fecha": "2026-12-07",
+      "estrellas": 31,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8op9.jpg"
+      }
+    },
+    {
       "entry": "gh:alexbeavs-ps1-ports/dino-crisis-2-recomp",
       "nombre": "Dino Crisis 2",
       "repo": "alexbeavs-ps1-ports/dino-crisis-2-recomp",
@@ -2067,6 +2058,21 @@
       "estrellas": 30,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2hsh.jpg"
+      }
+    },
+    {
+      "entry": "gh:barthes-recompiled/hp1-recompiled",
+      "nombre": "Harry Potter",
+      "repo": "Barthes-Recompiled/HP1-Recompiled",
+      "consola": "megadrive",
+      "consola_nombre": "Mega Drive",
+      "desarrollador": "Barthes-Recompiled",
+      "estado": "playable",
+      "version": "v1.0.2",
+      "fecha": "2026-11-01",
+      "estrellas": 30,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6fze.jpg"
       }
     },
     {
@@ -2106,24 +2112,6 @@
       }
     },
     {
-      "entry": "gh:kerubu/hotd3-recomp",
-      "nombre": "The House of the Dead III",
-      "repo": "Kerubu/hotd3-recomp",
-      "consola": "other",
-      "consola_nombre": "Arcade",
-      "desarrollador": "Kerubu",
-      "estado": "playable",
-      "desc": {
-        "en": "A Definitive Recompilation of The House of the Dead III for Sega Chihiro"
-      },
-      "version": "v1.1.0",
-      "fecha": "2026-12-07",
-      "estrellas": 30,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8op9.jpg"
-      }
-    },
-    {
       "entry": "gh:imnotsharingmyname/astroplayroom",
       "nombre": "Astro's Playroom",
       "repo": "imnotsharingmyname/AstroPlayroom",
@@ -2139,24 +2127,6 @@
       "estrellas": 29,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9hb4.jpg"
-      }
-    },
-    {
-      "entry": "gh:hk21x/juiced-recomp",
-      "nombre": "Juiced",
-      "repo": "hk21x/juiced-recomp",
-      "consola": "xbox",
-      "consola_nombre": "Xbox",
-      "desarrollador": "hk21x",
-      "estado": "playable",
-      "desc": {
-        "en": "Juiced recompiliation of the Xbox game to a PC Port."
-      },
-      "version": "v1.0.1",
-      "fecha": "2026-11-20",
-      "estrellas": 29,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1ow1.jpg"
       }
     },
     {
@@ -2214,21 +2184,6 @@
       }
     },
     {
-      "entry": "gh:tmcleroy/vampire-savior-recomp",
-      "nombre": "Vampire Savior",
-      "repo": "tmcleroy/vampire-savior-recomp",
-      "consola": "other",
-      "consola_nombre": "Arcade",
-      "desarrollador": "tmcleroy",
-      "estado": "experimental",
-      "desc": {
-        "en": "Moved to tmcleroy/cps2recomp (CPS-2 Recomp). Unofficial native PC port of Vampire Savior (CPS-2 arcade) via static recompilation, with a training mode."
-      },
-      "version": "v0.1.0-beta.7",
-      "fecha": "2026-10-15",
-      "estrellas": 29
-    },
-    {
       "entry": "gh:chrisvjrooyen/drakan2pc",
       "nombre": "Drakan: The Ancients' Gates",
       "repo": "chrisvjrooyen/Drakan2PC",
@@ -2275,8 +2230,8 @@
       "desc": {
         "en": "Shining Force III Recomp: experimental native PC port for Sega Saturn Scenarios 1–3 and selected translations. Windows, Linux and Apple Silicon, with widescreen, controller and save support. Bring your own disc."
       },
-      "version": "v0.9.2",
-      "fecha": "2026-11-18",
+      "version": "builder-v0.9.3",
+      "fecha": "2026-12-08",
       "estrellas": 28,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co300x.jpg"
@@ -2355,6 +2310,21 @@
       }
     },
     {
+      "entry": "gh:thegh0sts/nhl-21-ps4-port",
+      "nombre": "EA SPORTS NHL 21",
+      "repo": "thegh0sts/NHL-21-PS4-PORT",
+      "consola": "ps4",
+      "consola_nombre": "PlayStation 4",
+      "desarrollador": "thegh0sts",
+      "estado": "playable",
+      "desc": {
+        "en": "EA SPORTS NHL 21 (PS4) native port for Windows — SacredFire/bbport runtime + shadPS4-derived Vulkan renderer"
+      },
+      "version": "v0.1.3",
+      "fecha": "2026-12-06",
+      "estrellas": 27
+    },
+    {
       "entry": "gh:katzert/neverdeth",
       "nombre": "NeverDead",
       "repo": "Katzert/Neverdeth",
@@ -2370,24 +2340,6 @@
       "estrellas": 27,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4gjl.jpg"
-      }
-    },
-    {
-      "entry": "gh:thegh0sts/nhl-21-ps4-port",
-      "nombre": "NHL 21",
-      "repo": "thegh0sts/NHL-21-PS4-PORT",
-      "consola": "ps4",
-      "consola_nombre": "PlayStation 4",
-      "desarrollador": "thegh0sts",
-      "estado": "playable",
-      "desc": {
-        "en": "EA SPORTS NHL 21 (PS4) native port for Windows — SacredFire/bbport runtime + shadPS4-derived Vulkan renderer"
-      },
-      "version": "v0.1.3",
-      "fecha": "2026-12-06",
-      "estrellas": 27,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2z9q.jpg"
       }
     },
     {
@@ -2743,7 +2695,7 @@
     },
     {
       "entry": "gh:vagenam/nexus-recomp",
-      "nombre": "Nexus",
+      "nombre": "Ratchet",
       "repo": "vagenam/nexus-recomp",
       "consola": "pc",
       "consola_nombre": "PC",
@@ -2754,10 +2706,7 @@
       },
       "version": "v0.3.1",
       "fecha": "2026-11-16",
-      "estrellas": 24,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6vue.jpg"
-      }
+      "estrellas": 24
     },
     {
       "entry": "gh:760hdz-creator/project-blacklist-360",
@@ -2829,24 +2778,6 @@
       "estrellas": 23,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co490w.jpg"
-      }
-    },
-    {
-      "entry": "gh:mustafasamer93/apocalypse-pc-native-port",
-      "nombre": "Apocalypse",
-      "repo": "MustafaSamer93/Apocalypse-PC-Native-Port",
-      "consola": "ps1",
-      "consola_nombre": "PlayStation",
-      "desarrollador": "MustafaSamer93",
-      "estado": "playable",
-      "desc": {
-        "en": "A Static Recomplation of PSX Game Apocalypse"
-      },
-      "version": "v1.1",
-      "fecha": "2026-11-18",
-      "estrellas": 23,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob4t5.jpg"
       }
     },
     {
@@ -3156,15 +3087,15 @@
       "entry": "gh:pocketlucho/mortalkombat-recomp",
       "nombre": "Mortal Kombat",
       "repo": "PocketLucho/MORTALKOMBAT-RECOMP",
-      "consola": "megadrive",
-      "consola_nombre": "Mega Drive",
+      "consola": "gb",
+      "consola_nombre": "Game Boy",
       "desarrollador": "PocketLucho",
       "estado": "playable",
       "version": "v2026.12.04",
       "fecha": "2026-12-04",
       "estrellas": 22,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co69zf.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co67mk.jpg"
       }
     },
     {
@@ -3268,11 +3199,29 @@
       "desc": {
         "en": "ReSettlered II: static recompilation of The Settlers II Gold Edition (Die Siedler II) to native C with SDL3"
       },
-      "version": "v1.2.1",
+      "version": "v1.2.3",
       "fecha": "2026-12-08",
       "estrellas": 22,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co67o6.jpg"
+      }
+    },
+    {
+      "entry": "gh:sasiraj123/uncharted-multiplayer-on-pc",
+      "nombre": "Uncharted 3: Multiplayer",
+      "repo": "Sasiraj123/Uncharted-Multiplayer-on-PC",
+      "consola": "ps3",
+      "consola_nombre": "PlayStation 3",
+      "desarrollador": "Sasiraj123",
+      "estado": "playable",
+      "desc": {
+        "en": "Uncharted 3 multiplayer is back: free community server on PC, and on PS3 with one DNS (89.168.33.77)."
+      },
+      "version": "v2026.12.04-2",
+      "fecha": "2026-12-04",
+      "estrellas": 22,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6l9b.jpg"
       }
     },
     {
@@ -3432,24 +3381,6 @@
       "estrellas": 21,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1yhz.jpg"
-      }
-    },
-    {
-      "entry": "gh:sasiraj123/uncharted-multiplayer-on-pc",
-      "nombre": "Uncharted 3: Multiplayer",
-      "repo": "Sasiraj123/Uncharted-Multiplayer-on-PC",
-      "consola": "ps3",
-      "consola_nombre": "PlayStation 3",
-      "desarrollador": "Sasiraj123",
-      "estado": "playable",
-      "desc": {
-        "en": "Uncharted 3 multiplayer is back: free community server on PC, and on PS3 with one DNS (89.168.33.77)."
-      },
-      "version": "v2026.12.04-2",
-      "fecha": "2026-12-04",
-      "estrellas": 21,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6l9b.jpg"
       }
     },
     {
@@ -3662,7 +3593,7 @@
       "fecha": "2026-11-28",
       "estrellas": 19,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2g8g.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co30f3.jpg"
       }
     },
     {
@@ -4016,25 +3947,7 @@
       "fecha": "2026-10-29",
       "estrellas": 17,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7t4l.jpg"
-      }
-    },
-    {
-      "entry": "gh:sergiomanzur/moondancer",
-      "nombre": "Moon Dancer",
-      "repo": "sergiomanzur/MoonDancer",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "sergiomanzur",
-      "estado": "experimental",
-      "desc": {
-        "en": "Moon Dancer - a from-scratch native runtime for Michael Jackson's Moonwalker (Sega System 18, 1990): FD1094 static recompilation, true widescreen, 3-player gamepad support, and a launcher with a generated synthwave soundtrack. Bring your own ROM."
-      },
-      "version": "v0.9.2b",
-      "fecha": "2026-12-01",
-      "estrellas": 17,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ljr.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co47sv.jpg"
       }
     },
     {
@@ -4107,24 +4020,6 @@
       "estrellas": 16,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ygs.jpg"
-      }
-    },
-    {
-      "entry": "gh:second-impressions/caesar2-port",
-      "nombre": "Caesar II",
-      "repo": "second-impressions/caesar2-port",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "second-impressions",
-      "estado": "playable",
-      "desc": {
-        "en": "Portable continuation of the Caesar II source reconstruction"
-      },
-      "version": "v1.0.3",
-      "fecha": "2026-09-09",
-      "estrellas": 16,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4vej.jpg"
       }
     },
     {
@@ -4360,7 +4255,7 @@
     },
     {
       "entry": "gh:jessicanataliagta/backstabrecomp",
-      "nombre": "Backstab",
+      "nombre": "Android ARMv7 version of BackStab HD",
       "repo": "jessicanataliagta/BackStabRecomp",
       "consola": "pc",
       "consola_nombre": "PC",
@@ -4371,10 +4266,7 @@
       },
       "version": "0.1",
       "fecha": "2026-07-31",
-      "estrellas": 15,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7d0x.jpg"
-      }
+      "estrellas": 15
     },
     {
       "entry": "gh:akimitsu76/lantern-recomp",
@@ -4489,7 +4381,7 @@
       "desc": {
         "en": "A PC recompilation of Sega GT Online (Original Xbox)"
       },
-      "version": "v1.59",
+      "version": "v1.61",
       "fecha": "2026-12-08",
       "estrellas": 15,
       "arte": {
@@ -4511,7 +4403,7 @@
       "fecha": "2026-11-11",
       "estrellas": 15,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod3n8.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3poa.jpg"
       }
     },
     {
@@ -4548,24 +4440,6 @@
       "estrellas": 15,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co84rb.jpg"
-      }
-    },
-    {
-      "entry": "gh:trev82usa/trialshd-recomp",
-      "nombre": "Trials HD",
-      "repo": "trev82usa/TrialsHD-Recomp",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "trev82usa",
-      "estado": "playable",
-      "desc": {
-        "en": "Xbox 360 Arcade Game Trials HD 100% AI"
-      },
-      "version": "v0.5.0",
-      "fecha": "2026-11-16",
-      "estrellas": 15,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co50mi.jpg"
       }
     },
     {
@@ -4768,7 +4642,7 @@
     },
     {
       "entry": "gh:highcmd/chinatown-wars-psp-recomp",
-      "nombre": "GTA: Chinatown Wars",
+      "nombre": "Grand Theft Auto: Chinatown Wars",
       "repo": "highcmd/chinatown-wars-psp-recomp",
       "consola": "psp",
       "consola_nombre": "PSP",
@@ -4779,7 +4653,10 @@
       },
       "version": "v0.1.5",
       "fecha": "2026-10-23",
-      "estrellas": 14
+      "estrellas": 14,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2lba.jpg"
+      }
     },
     {
       "entry": "gh:nikmantheevil/wwe-low-recomp",
@@ -4902,21 +4779,6 @@
       "estrellas": 13,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2chx.jpg"
-      }
-    },
-    {
-      "entry": "gh:johnnieb333/oracle-recompiled",
-      "nombre": "Oracle",
-      "repo": "johnnieb333/Oracle-Recompiled",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "johnnieb333",
-      "estado": "experimental",
-      "version": "v0.2.0-beta",
-      "fecha": "2026-11-04",
-      "estrellas": 13,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4gz0.jpg"
       }
     },
     {
@@ -5133,24 +4995,6 @@
       }
     },
     {
-      "entry": "gh:samioan/rac-j2me-remastered",
-      "nombre": "Ratchet & Clank: Going Mobile",
-      "repo": "samioan/rac-j2me-remastered",
-      "consola": "other",
-      "consola_nombre": "Celular",
-      "desarrollador": "samioan",
-      "estado": "playable",
-      "desc": {
-        "en": "Ratchet & Clank: Going Mobile and Clone Home, remastered for Windows. Native PC ports of the J2ME phone games with widescreen, high frame rates and gamepad support. Bring your own .jar."
-      },
-      "version": "goingmobile-v1.0.0",
-      "fecha": "2026-11-10",
-      "estrellas": 12,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co29m1.jpg"
-      }
-    },
-    {
       "entry": "gh:n64hub/rayman-2-recomp",
       "nombre": "Rayman 2: The Great Escape",
       "repo": "n64hub/rayman-2-recomp",
@@ -5206,7 +5050,7 @@
     },
     {
       "entry": "gh:kinduff/tlkrecomp",
-      "nombre": "The Lion King Legeng",
+      "nombre": "The Lion King",
       "repo": "kinduff/TLKRecomp",
       "consola": "snes",
       "consola_nombre": "Super Nintendo",
@@ -5219,7 +5063,7 @@
       "fecha": "2026-11-02",
       "estrellas": 12,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7t2w.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co63ny.jpg"
       }
     },
     {
@@ -5236,6 +5080,21 @@
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8gv6.jpg"
       }
+    },
+    {
+      "entry": "gh:guuzzeji/sneaky-whopper-recomp",
+      "nombre": "Burger King: Sneak King",
+      "repo": "Guuzzeji/sneaky-whopper-recomp",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "Guuzzeji",
+      "estado": "experimental",
+      "desc": {
+        "en": "Burger King: Sneak King (original Xbox) statically recompiled into a native Windows PC port, plus an experimental WebAssembly browser build. No emulator. Bring your own disc. For the memes."
+      },
+      "version": "angle-feebf60",
+      "fecha": "2026-11-01",
+      "estrellas": 11
     },
     {
       "entry": "gh:impulsivefun/impulse-fonv",
@@ -5307,24 +5166,6 @@
       "estrellas": 11,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2xv8.jpg"
-      }
-    },
-    {
-      "entry": "gh:suuumiii/fe-fates-se-recomp",
-      "nombre": "Fire Emblem Fates: Special Edition",
-      "repo": "Suuumiii/FE-Fates-SE-recomp",
-      "consola": "other",
-      "consola_nombre": "Nintendo 3DS",
-      "desarrollador": "Suuumiii",
-      "estado": "playable",
-      "desc": {
-        "en": "A recomp project for Fire Emblem Fates Special Edition. No game files are present, everything is built from your game files."
-      },
-      "version": "Release",
-      "fecha": "2026-11-12",
-      "estrellas": 11,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coccg3.jpg"
       }
     },
     {
@@ -5449,7 +5290,7 @@
     },
     {
       "entry": "gh:mstan/pokemonyellowrecomp",
-      "nombre": "Pokémon Yellow",
+      "nombre": "Pokémon Yellow Version: Special Pikachu Edition",
       "repo": "mstan/PokemonYellowRecomp",
       "consola": "gb",
       "consola_nombre": "Game Boy",
@@ -5460,7 +5301,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-12-06",
-      "estrellas": 11
+      "estrellas": 11,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5pih.jpg"
+      }
     },
     {
       "entry": "gh:drashi/sacred-native",
@@ -5535,39 +5379,21 @@
       }
     },
     {
-      "entry": "gh:guuzzeji/sneaky-whopper-recomp",
-      "nombre": "Sneak King",
-      "repo": "Guuzzeji/sneaky-whopper-recomp",
-      "consola": "xbox",
-      "consola_nombre": "Xbox",
-      "desarrollador": "Guuzzeji",
-      "estado": "experimental",
-      "desc": {
-        "en": "Burger King: Sneak King (original Xbox) statically recompiled into a native Windows PC port, plus an experimental WebAssembly browser build. No emulator. Bring your own disc. For the memes."
-      },
-      "version": "angle-feebf60",
-      "fecha": "2026-11-01",
-      "estrellas": 11,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4kia.jpg"
-      }
-    },
-    {
-      "entry": "gh:alexbeavs-ps1-ports/suikoden-recomp",
-      "nombre": "Suikoden",
-      "repo": "alexbeavs-ps1-ports/suikoden-recomp",
-      "consola": "ps1",
-      "consola_nombre": "PlayStation",
-      "desarrollador": "alexbeavs-ps1-ports",
+      "entry": "gh:highcmd/ssx-on-tour-psp-recomp",
+      "nombre": "SSX on Tour",
+      "repo": "highcmd/ssx-on-tour-psp-recomp",
+      "consola": "psp",
+      "consola_nombre": "PSP",
+      "desarrollador": "highcmd",
       "estado": "playable",
       "desc": {
-        "en": "suikoden: source for the standalone setup release candidate"
+        "en": "Static recompilation of SSX On Tour (PSP, ULUS-10042) to native Linux and Windows. Bring your own UMD dump; no game data included."
       },
-      "version": "v0.1.4",
-      "fecha": "2026-11-15",
+      "version": "v0.2.2",
+      "fecha": "2026-10-22",
       "estrellas": 11,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coakh1.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1p1i.jpg"
       }
     },
     {
@@ -5640,6 +5466,24 @@
       }
     },
     {
+      "entry": "gh:alexbeavs-ps1-ports/destruction-derby-raw-recomp",
+      "nombre": "Destruction Derby Raw",
+      "repo": "alexbeavs-ps1-ports/destruction-derby-raw-recomp",
+      "consola": "ps1",
+      "consola_nombre": "PlayStation",
+      "desarrollador": "alexbeavs-ps1-ports",
+      "estado": "playable",
+      "desc": {
+        "en": "Static recompilation of Destruction Derby Raw (PlayStation). Owned-input kit: you supply your own disc and BIOS."
+      },
+      "version": "v0.1.3",
+      "fecha": "2026-11-15",
+      "estrellas": 10,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7yeg.jpg"
+      }
+    },
+    {
       "entry": "gh:armducks/digimonworld3-recomp",
       "nombre": "Digimon World 3",
       "repo": "ArmDucks/DigimonWorld3-Recomp",
@@ -5677,7 +5521,7 @@
     },
     {
       "entry": "gh:kevinl50-sysadmin/f1-06-pc",
-      "nombre": "F1 06",
+      "nombre": "Formula One 06",
       "repo": "KevinL50-sysadmin/F1-06-PC",
       "consola": "ps2",
       "consola_nombre": "PlayStation 2",
@@ -5688,10 +5532,7 @@
       },
       "version": "v1.3.0",
       "fecha": "2026-12-02",
-      "estrellas": 10,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co722t.jpg"
-      }
+      "estrellas": 10
     },
     {
       "entry": "gh:josiahg2502-glitch/hexichdrecompiled",
@@ -5727,24 +5568,6 @@
       "estrellas": 10,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q9m.jpg"
-      }
-    },
-    {
-      "entry": "gh:alexbeavs-ps1-ports/koudelka-recomp",
-      "nombre": "Koudelka",
-      "repo": "alexbeavs-ps1-ports/koudelka-recomp",
-      "consola": "ps1",
-      "consola_nombre": "PlayStation",
-      "desarrollador": "alexbeavs-ps1-ports",
-      "estado": "playable",
-      "desc": {
-        "en": "Source-only Windows setup host for Koudelka; Wave 2 release draft."
-      },
-      "version": "v0.3.8",
-      "fecha": "2026-11-15",
-      "estrellas": 10,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co76rq.jpg"
       }
     },
     {
@@ -5820,42 +5643,6 @@
       }
     },
     {
-      "entry": "gh:highcmd/ssx-on-tour-psp-recomp",
-      "nombre": "SSX on Tour",
-      "repo": "highcmd/ssx-on-tour-psp-recomp",
-      "consola": "psp",
-      "consola_nombre": "PSP",
-      "desarrollador": "highcmd",
-      "estado": "playable",
-      "desc": {
-        "en": "Static recompilation of SSX On Tour (PSP, ULUS-10042) to native Linux and Windows. Bring your own UMD dump; no game data included."
-      },
-      "version": "v0.2.2",
-      "fecha": "2026-10-22",
-      "estrellas": 10,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1p1i.jpg"
-      }
-    },
-    {
-      "entry": "gh:irnutsmurt/street-alpha-3-dreamcast-recomp",
-      "nombre": "Street Fighter Alpha 3",
-      "repo": "irnutsmurt/Street-Alpha-3-Dreamcast-Recomp",
-      "consola": "other",
-      "consola_nombre": "Dreamcast",
-      "desarrollador": "irnutsmurt",
-      "estado": "experimental",
-      "desc": {
-        "en": "Native PC port (Linux/Windows) of the US Dreamcast version of Street Fighter Alpha 3 via static recompilation. Bring your own legally acquired disc; no game data included."
-      },
-      "version": "v0.2.18",
-      "fecha": "2026-11-30",
-      "estrellas": 10,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6auw.jpg"
-      }
-    },
-    {
       "entry": "gh:saftle/super-dodge-ball-recomp",
       "nombre": "Super Dodge Ball",
       "repo": "saftle/Super-Dodge-Ball-Recomp",
@@ -5875,7 +5662,7 @@
     },
     {
       "entry": "gh:naparuba-retro/tmnt-recomp",
-      "nombre": "TMNT",
+      "nombre": "Teenage Mutant Ninja Turtles III: The Manhattan",
       "repo": "naparuba-retro/tmnt-recomp",
       "consola": "nes",
       "consola_nombre": "NES",
@@ -5888,7 +5675,7 @@
       "fecha": "2026-11-25",
       "estrellas": 10,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21hd.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wou.jpg"
       }
     },
     {
@@ -5979,18 +5766,18 @@
       }
     },
     {
-      "entry": "gh:syncr0ndi/alleycat-recomp",
+      "entry": "gh:petarov/alleycat.exe",
       "nombre": "Alley Cat",
-      "repo": "Syncr0ndi/AlleyCat-Recomp",
+      "repo": "petarov/alleycat.exe",
       "consola": "pc",
       "consola_nombre": "PC",
-      "desarrollador": "Syncr0ndi",
+      "desarrollador": "petarov",
       "estado": "playable",
       "desc": {
-        "en": "Recompilation of the IBM game Alley Cat by Bill Williams."
+        "en": "x86_64 recompilation of Alley Cat - a video game by Bill Williams for Atari (1983) and IBM PC (1984)"
       },
-      "version": "v1.0",
-      "fecha": "2026-11-21",
+      "version": "1.3",
+      "fecha": "2026-10-16",
       "estrellas": 9,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7u78.jpg"
@@ -6102,24 +5889,6 @@
       }
     },
     {
-      "entry": "gh:alexbeavs-ps1-ports/destruction-derby-raw-recomp",
-      "nombre": "Destruction Derby Raw",
-      "repo": "alexbeavs-ps1-ports/destruction-derby-raw-recomp",
-      "consola": "ps1",
-      "consola_nombre": "PlayStation",
-      "desarrollador": "alexbeavs-ps1-ports",
-      "estado": "playable",
-      "desc": {
-        "en": "Static recompilation of Destruction Derby Raw (PlayStation). Owned-input kit: you supply your own disc and BIOS."
-      },
-      "version": "v0.1.3",
-      "fecha": "2026-11-15",
-      "estrellas": 9,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7yeg.jpg"
-      }
-    },
-    {
       "entry": "gh:alexbeavs-ps1-ports/diablo-recomp",
       "nombre": "Diablo",
       "repo": "alexbeavs-ps1-ports/diablo-recomp",
@@ -6134,7 +5903,7 @@
       "fecha": "2026-11-15",
       "estrellas": 9,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6kl3.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3ggo.jpg"
       }
     },
     {
@@ -6264,39 +6033,6 @@
       }
     },
     {
-      "entry": "gh:dima353/heroes_lore_decomp",
-      "nombre": "Heroes Lore: Wind of Soltia",
-      "repo": "Dima353/heroes_lore_decomp",
-      "consola": "other",
-      "consola_nombre": "Celular",
-      "desarrollador": "Dima353",
-      "estado": "playable",
-      "desc": {
-        "en": "A decompilation-based native port of the J2ME action RPG Heroes Lore: Wind of Soltia"
-      },
-      "version": "v0.9.3",
-      "fecha": "2026-11-13",
-      "estrellas": 9,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/codmey.jpg"
-      }
-    },
-    {
-      "entry": "gh:gabegm/nfshp2-recomp",
-      "nombre": "Hot Pursuit 2",
-      "repo": "gabegm/nfshp2-recomp",
-      "consola": "ps2",
-      "consola_nombre": "PlayStation 2",
-      "desarrollador": "gabegm",
-      "estado": "playable",
-      "desc": {
-        "en": "Build the PS2 edition of Hot Pursuit 2 locally from your own disc image using ps2-native-recomp. Setup and runtime patches only; no game data."
-      },
-      "version": "v0.2.0",
-      "fecha": "2026-11-15",
-      "estrellas": 9
-    },
-    {
       "entry": "gh:forkedintime/keeperfx-tux-edition",
       "nombre": "KeeperFX",
       "repo": "ForkedInTime/keeperfx-tux-edition",
@@ -6331,21 +6067,6 @@
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2en1.jpg"
       }
-    },
-    {
-      "entry": "gh:gm-0856/majin-recompile",
-      "nombre": "Majin",
-      "repo": "GM-0856/majin-recompile",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "GM-0856",
-      "estado": "experimental",
-      "desc": {
-        "en": "Unofficial Windows recompilation of Majin and the Forsaken Kingdom (Xbox 360). Experimental Alpha; provide your own supported game files."
-      },
-      "version": "v0.1.0-alpha.4",
-      "fecha": "2026-11-30",
-      "estrellas": 9
     },
     {
       "entry": "gh:alexbeavs-ps1-ports/martian-gothic-recomp",
@@ -6456,21 +6177,6 @@
       }
     },
     {
-      "entry": "gh:mflr0/arkeyan-launcher",
-      "nombre": "Skylanders",
-      "repo": "mflr0/Arkeyan-Launcher",
-      "consola": "x360",
-      "consola_nombre": "Xbox 360",
-      "desarrollador": "mflr0",
-      "estado": "experimental",
-      "desc": {
-        "en": "Play Skylanders natively on Windows PC, macOS and Linux: native ports of the Xbox 360 games, built from your own disc. No emulator."
-      },
-      "version": "v0.10.0b4",
-      "fecha": "2026-12-07",
-      "estrellas": 9
-    },
-    {
       "entry": "gh:spaced1127/spongebobrecomp",
       "nombre": "SpongeBob SquarePants: Revenge of the Flying Dutchman",
       "repo": "Spaced1127/SpongeBobRecomp",
@@ -6504,21 +6210,6 @@
       "estrellas": 9,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2nz9.jpg"
-      }
-    },
-    {
-      "entry": "gh:thewishin/tekken4recomp",
-      "nombre": "Tekken 4",
-      "repo": "TheWishin/Tekken4Recomp",
-      "consola": "ps2",
-      "consola_nombre": "PlayStation 2",
-      "desarrollador": "TheWishin",
-      "estado": "playable",
-      "version": "v0.1.6-beta",
-      "fecha": "2026-12-05",
-      "estrellas": 9,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobo9t.jpg"
       }
     },
     {
@@ -6591,6 +6282,24 @@
       "estrellas": 8,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2e6q.jpg"
+      }
+    },
+    {
+      "entry": "gh:sidekickspam/devils-third-recomp",
+      "nombre": "Devil's Third",
+      "repo": "SideKickSpam/devils-third-recomp",
+      "consola": "other",
+      "consola_nombre": "Wii U",
+      "desarrollador": "SideKickSpam",
+      "estado": "playable",
+      "desc": {
+        "en": "Native PC port of Devil's Third (Wii U) by static recompilation. Requires your own legally obtained copy of the game."
+      },
+      "version": "v0.2.1",
+      "fecha": "2026-12-08",
+      "estrellas": 8,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co25g6.jpg"
       }
     },
     {
@@ -6684,24 +6393,6 @@
       }
     },
     {
-      "entry": "gh:txukie/joyride",
-      "nombre": "Joyride",
-      "repo": "Txukie/joyride",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "Txukie",
-      "estado": "playable",
-      "desc": {
-        "en": "Static recompilation of the 1997 Windows Grand Theft Auto to portable C++ (bring your own game files)"
-      },
-      "version": "v1.0",
-      "fecha": "2026-11-26",
-      "estrellas": 8,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5g09.jpg"
-      }
-    },
-    {
       "entry": "gh:popsmokethe2nd/jurassic-the-hunted-recompiled",
       "nombre": "Jurassic: The Hunted",
       "repo": "PopSmokeThe2nd/jurassic-the-hunted-recompiled",
@@ -6735,39 +6426,6 @@
       "estrellas": 8,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3c2u.jpg"
-      }
-    },
-    {
-      "entry": "gh:tekulvw/mag-recomp",
-      "nombre": "MAG",
-      "repo": "tekulvw/mag-recomp",
-      "consola": "ps3",
-      "consola_nombre": "PlayStation 3",
-      "desarrollador": "tekulvw",
-      "estado": "playable",
-      "version": "v0.16.0",
-      "fecha": "2026-12-05",
-      "estrellas": 8,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2so1.jpg"
-      }
-    },
-    {
-      "entry": "gh:alexbeavs-ps1-ports/mdk-recomp",
-      "nombre": "MDK",
-      "repo": "alexbeavs-ps1-ports/mdk-recomp",
-      "consola": "ps1",
-      "consola_nombre": "PlayStation",
-      "desarrollador": "alexbeavs-ps1-ports",
-      "estado": "playable",
-      "desc": {
-        "en": "MDK static recompilation setup project"
-      },
-      "version": "v0.1.6",
-      "fecha": "2026-11-15",
-      "estrellas": 8,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co255x.jpg"
       }
     },
     {
@@ -6862,7 +6520,7 @@
     },
     {
       "entry": "gh:mertcnoz/scarport",
-      "nombre": "S.C.A.R",
+      "nombre": "SCAR - Squadra Corse Alfa Romeo",
       "repo": "MertCNOZ/ScarPort",
       "consola": "xbox",
       "consola_nombre": "Xbox",
@@ -6873,10 +6531,7 @@
       },
       "version": "v1.0.1",
       "fecha": "2026-11-21",
-      "estrellas": 8,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5kqm.jpg"
-      }
+      "estrellas": 8
     },
     {
       "entry": "gh:corriedivitt/shadowgreat",
@@ -7002,6 +6657,24 @@
       }
     },
     {
+      "entry": "gh:darkuni/house-of-the-dead-overkill-recomp",
+      "nombre": "The House of the Dead: Overkill",
+      "repo": "darkuni/house-of-the-dead-overkill-recomp",
+      "consola": "wii",
+      "consola_nombre": "Wii",
+      "desarrollador": "darkuni",
+      "estado": "playable",
+      "desc": {
+        "en": "A recompilation of a Wii game."
+      },
+      "version": "v0.1",
+      "fecha": "2026-11-08",
+      "estrellas": 8,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co28bb.jpg"
+      }
+    },
+    {
       "entry": "gh:vittau/top-gear-2-genesis-pc",
       "nombre": "Top Gear 2",
       "repo": "vittau/top-gear-2-genesis-pc",
@@ -7012,8 +6685,8 @@
       "desc": {
         "en": "Native PC port of Top Gear 2 (Sega Genesis) via static recompilation: widescreen, true 60 fps, music+SFX together. Bring your own ROM."
       },
-      "version": "v0.5.0",
-      "fecha": "2026-11-16",
+      "version": "v0.6.0",
+      "fecha": "2026-12-08",
       "estrellas": 8,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co63nw.jpg"
@@ -7200,24 +6873,6 @@
       }
     },
     {
-      "entry": "gh:sidekickspam/devils-third-recomp",
-      "nombre": "Devil's Third",
-      "repo": "SideKickSpam/devils-third-recomp",
-      "consola": "other",
-      "consola_nombre": "Wii U",
-      "desarrollador": "SideKickSpam",
-      "estado": "playable",
-      "desc": {
-        "en": "Native PC port of Devil's Third (Wii U) by static recompilation. Requires your own legally obtained copy of the game."
-      },
-      "version": "v0.2.1",
-      "fecha": "2026-12-08",
-      "estrellas": 7,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co25g6.jpg"
-      }
-    },
-    {
       "entry": "gh:alexbeavs-ps1-ports/dragon-ball-z-ultimate-battle-22-recomp",
       "nombre": "Dragon Ball Z: Ultimate Battle 22",
       "repo": "alexbeavs-ps1-ports/dragon-ball-z-ultimate-battle-22-recomp",
@@ -7380,24 +7035,6 @@
       }
     },
     {
-      "entry": "gh:sp00nznet/fury3",
-      "nombre": "Junkyard Fury 3",
-      "repo": "sp00nznet/fury3",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "sp00nznet",
-      "estado": "playable",
-      "desc": {
-        "en": "Static recompilation of Fury3 (1995), Microsoft's Win95 voxel flight shooter, into native C. Part of the pcrecomp family."
-      },
-      "version": "v0.1.0",
-      "fecha": "2026-12-06",
-      "estrellas": 7,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobbni.jpg"
-      }
-    },
-    {
       "entry": "gh:edgx73/kon-houkago-live-recompiled",
       "nombre": "K-ON! Houkago Live!!",
       "repo": "EDGX73/KOn-Houkago-Live-Recompiled",
@@ -7452,21 +7089,6 @@
       }
     },
     {
-      "entry": "gh:lillypad-14/rotk-recompiled",
-      "nombre": "LOTR: Return of the King",
-      "repo": "Lillypad-14/rotk-recompiled",
-      "consola": "gb",
-      "consola_nombre": "Game Boy",
-      "desarrollador": "Lillypad-14",
-      "estado": "experimental",
-      "desc": {
-        "en": "Native PC recompilation of LOTR: Return of the King (GBA) with the ROTK Expanded mod built in: GBA limits removed, HD audio and icons, 60 fps, widescreen, split-screen co-op, Two Towers hero import"
-      },
-      "version": "v0.3.3",
-      "fecha": "2026-11-09",
-      "estrellas": 7
-    },
-    {
       "entry": "gh:gamebreaker20xx/fullrumble",
       "nombre": "NASCAR Rumble",
       "repo": "GameBreaker20XX/FullRumble",
@@ -7518,24 +7140,6 @@
       "estrellas": 7,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4r26.jpg"
-      }
-    },
-    {
-      "entry": "gh:gmpranav/pop-time-run-relooped",
-      "nombre": "Prince of Persia: Time Run",
-      "repo": "GMPranav/pop-time-run-relooped",
-      "consola": "other",
-      "consola_nombre": "Celular",
-      "desarrollador": "GMPranav",
-      "estado": "playable",
-      "desc": {
-        "en": "A native engine reimplementation port of the mobile game Prince of Persia: Time Run for PC and Android."
-      },
-      "version": "v1.2",
-      "fecha": "2026-12-01",
-      "estrellas": 7,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2odj.jpg"
       }
     },
     {
@@ -7629,24 +7233,6 @@
       }
     },
     {
-      "entry": "gh:darkuni/house-of-the-dead-overkill-recomp",
-      "nombre": "The House of the Dead: Overkill",
-      "repo": "darkuni/house-of-the-dead-overkill-recomp",
-      "consola": "wii",
-      "consola_nombre": "Wii",
-      "desarrollador": "darkuni",
-      "estado": "playable",
-      "desc": {
-        "en": "A recompilation of a Wii game."
-      },
-      "version": "v0.1",
-      "fecha": "2026-11-08",
-      "estrellas": 7,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co28bb.jpg"
-      }
-    },
-    {
       "entry": "gh:omegakatana92/the-king-of-fighters-2000-recomp",
       "nombre": "The King of Fighters 2000",
       "repo": "omegakatana92/The-King-of-Fighters-2000-Recomp",
@@ -7662,6 +7248,24 @@
       "estrellas": 7,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9elj.jpg"
+      }
+    },
+    {
+      "entry": "gh:lillypad-14/rotk-recompiled",
+      "nombre": "The Lord of the Rings: The Return of the King",
+      "repo": "Lillypad-14/rotk-recompiled",
+      "consola": "gb",
+      "consola_nombre": "Game Boy",
+      "desarrollador": "Lillypad-14",
+      "estado": "experimental",
+      "desc": {
+        "en": "Native PC recompilation of LOTR: Return of the King (GBA) with the ROTK Expanded mod built in: GBA limits removed, HD audio and icons, 60 fps, widescreen, split-screen co-op, Two Towers hero import"
+      },
+      "version": "v0.3.3",
+      "fecha": "2026-11-09",
+      "estrellas": 7,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8hd8.jpg"
       }
     },
     {
@@ -7770,24 +7374,6 @@
       }
     },
     {
-      "entry": "gh:carnevil-recomp/carnevil-recomp",
-      "nombre": "CarnEvil",
-      "repo": "carnevil-recomp/carnevil-recomp",
-      "consola": "other",
-      "consola_nombre": "Arcade",
-      "desarrollador": "carnevil-recomp",
-      "estado": "playable",
-      "desc": {
-        "en": "Decompilation and port of Midway's CarnEvil"
-      },
-      "version": "v0.2.1",
-      "fecha": "2026-10-21",
-      "estrellas": 6,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2y5f.jpg"
-      }
-    },
-    {
       "entry": "gh:digows/cosmo",
       "nombre": "Cosmo's Cosmic Adventure",
       "repo": "digows/cosmo",
@@ -7875,6 +7461,24 @@
       "estrellas": 6,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7wdd.jpg"
+      }
+    },
+    {
+      "entry": "gh:piscacho/dead-space-extraction-pc",
+      "nombre": "Dead Space: Extraction",
+      "repo": "Piscacho/Dead-Space-Extraction-PC",
+      "consola": "wii",
+      "consola_nombre": "Wii",
+      "desarrollador": "Piscacho",
+      "estado": "playable",
+      "desc": {
+        "en": "Dead Space: Extraction (Wii) for Windows (static recompilation, beta). No game files included."
+      },
+      "version": "v0.9.1",
+      "fecha": "2026-11-18",
+      "estrellas": 6,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1w51.jpg"
       }
     },
     {
@@ -7983,24 +7587,6 @@
       "estrellas": 6,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6r9w.jpg"
-      }
-    },
-    {
-      "entry": "gh:alexbeavs-ps1-ports/g-police-recomp",
-      "nombre": "G-Police",
-      "repo": "alexbeavs-ps1-ports/g-police-recomp",
-      "consola": "ps1",
-      "consola_nombre": "PlayStation",
-      "desarrollador": "alexbeavs-ps1-ports",
-      "estado": "playable",
-      "desc": {
-        "en": "G-Police: source for the standalone setup release candidate"
-      },
-      "version": "v0.1.4",
-      "fecha": "2026-11-15",
-      "estrellas": 6,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coacez.jpg"
       }
     },
     {
@@ -8130,6 +7716,21 @@
       }
     },
     {
+      "entry": "gh:carnevil-recomp/carnevil-recomp",
+      "nombre": "Midway's CarnEvil",
+      "repo": "carnevil-recomp/carnevil-recomp",
+      "consola": "other",
+      "consola_nombre": "other",
+      "desarrollador": "carnevil-recomp",
+      "estado": "playable",
+      "desc": {
+        "en": "Decompilation and port of Midway's CarnEvil"
+      },
+      "version": "v0.2.1",
+      "fecha": "2026-10-21",
+      "estrellas": 6
+    },
+    {
       "entry": "gh:heromachine/nightmarecreatures-recompilation",
       "nombre": "Nightmare Creatures",
       "repo": "Heromachine/NightmareCreatures-Recompilation",
@@ -8199,24 +7800,6 @@
       "estrellas": 6,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5m40.jpg"
-      }
-    },
-    {
-      "entry": "gh:albertoha94/rust.recomp.revs",
-      "nombre": "Resident Evil Mercenaries Vs.",
-      "repo": "albertoha94/Rust.Recomp.ReVS",
-      "consola": "other",
-      "consola_nombre": "Celular",
-      "desarrollador": "albertoha94",
-      "estado": "playable",
-      "desc": {
-        "en": "Native PC port of RE: The Mercenaries VS. (iOS), recompiled from your own .ipa. No game content included."
-      },
-      "version": "v0.3.2",
-      "fecha": "2026-12-04",
-      "estrellas": 6,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3dnz.jpg"
       }
     },
     {
@@ -8519,7 +8102,7 @@
       "fecha": "2026-10-17",
       "estrellas": 5,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fty.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2krk.jpg"
       }
     },
     {
@@ -8664,26 +8247,8 @@
       }
     },
     {
-      "entry": "gh:piscacho/dead-space-extraction-pc",
-      "nombre": "Dead Space: Extraction",
-      "repo": "Piscacho/Dead-Space-Extraction-PC",
-      "consola": "wii",
-      "consola_nombre": "Wii",
-      "desarrollador": "Piscacho",
-      "estado": "playable",
-      "desc": {
-        "en": "Dead Space: Extraction (Wii) for Windows (static recompilation, beta). No game files included."
-      },
-      "version": "v0.9.1",
-      "fecha": "2026-11-18",
-      "estrellas": 5,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1w51.jpg"
-      }
-    },
-    {
       "entry": "gh:gabbycat4/dd2recomp",
-      "nombre": "Double Dragon II",
+      "nombre": "Double Dragon II: The Revenge",
       "repo": "gabbycat4/DD2Recomp",
       "consola": "nes",
       "consola_nombre": "NES",
@@ -8696,7 +8261,7 @@
       "fecha": "2026-11-21",
       "estrellas": 5,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co986a.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4wy0.jpg"
       }
     },
     {
@@ -8808,24 +8373,6 @@
       }
     },
     {
-      "entry": "gh:trev82usa/lamborghini-static-recomp",
-      "nombre": "Lamborghini",
-      "repo": "trev82usa/Lamborghini-static-recomp",
-      "consola": "xbox",
-      "consola_nombre": "Xbox",
-      "desarrollador": "trev82usa",
-      "estado": "playable",
-      "desc": {
-        "en": "Native Linux port of Rage's unreleased Xbox racer Lamborghini via static recompilation (xboxrecomp). Bring your own game files."
-      },
-      "version": "v0.2.0",
-      "fecha": "2026-11-21",
-      "estrellas": 5,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaivw.jpg"
-      }
-    },
-    {
       "entry": "gh:syncr0ndi/loht-recomp",
       "nombre": "Legend of Hero Tonma",
       "repo": "Syncr0ndi/LOHT-Recomp",
@@ -8840,7 +8387,7 @@
       "fecha": "2026-11-21",
       "estrellas": 5,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co82t0.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co96bb.jpg"
       }
     },
     {
@@ -8988,6 +8535,21 @@
       }
     },
     {
+      "entry": "gh:trev82usa/lamborghini-static-recomp",
+      "nombre": "Rage's unreleased Xbox racer Lamborghini",
+      "repo": "trev82usa/Lamborghini-static-recomp",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "trev82usa",
+      "estado": "playable",
+      "desc": {
+        "en": "Native Linux port of Rage's unreleased Xbox racer Lamborghini via static recompilation (xboxrecomp). Bring your own game files."
+      },
+      "version": "v0.2.0",
+      "fecha": "2026-11-21",
+      "estrellas": 5
+    },
+    {
       "entry": "gh:nickplexus/ratchet-gladiator-native",
       "nombre": "Ratchet: Gladiator / Deadlocked",
       "repo": "NickPlexus/ratchet-gladiator-native",
@@ -9050,25 +8612,25 @@
       "fecha": "2026-11-03",
       "estrellas": 5,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6prq.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wo8.jpg"
       }
     },
     {
-      "entry": "gh:mscrnt/sightline",
-      "nombre": "Sightline",
-      "repo": "mscrnt/Sightline",
-      "consola": "n64",
-      "consola_nombre": "Nintendo 64",
-      "desarrollador": "mscrnt",
+      "entry": "gh:matthewperiut/night100",
+      "nombre": "Scooby-Doo! Night of 100 Frights",
+      "repo": "matthewperiut/night100",
+      "consola": "ps2",
+      "consola_nombre": "PlayStation 2",
+      "desarrollador": "matthewperiut",
       "estado": "playable",
       "desc": {
-        "en": "Modernized, natively compiled engine fork of the GoldenEye 007 N64 decompilation: the full game as a native Windows build with an OpenGL renderer. No ROM included; you supply your own dump."
+        "en": "Scooby-Doo! Night of 100 Frights (PS2) recompiled to run natively, with a Nintendo Switch port"
       },
-      "version": "v0.6.0",
-      "fecha": "2026-12-08",
+      "version": "v1.0",
+      "fecha": "2026-10-16",
       "estrellas": 5,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coalny.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1ozq.jpg"
       }
     },
     {
@@ -9144,24 +8706,6 @@
       }
     },
     {
-      "entry": "gh:mao2009/psxrecompstudio",
-      "nombre": "Studio P",
-      "repo": "mao2009/PSXRecompStudio",
-      "consola": "ps1",
-      "consola_nombre": "PlayStation",
-      "desarrollador": "mao2009",
-      "estado": "experimental",
-      "desc": {
-        "en": "I'm building PSXRecompStudio, an open-source project exploring PlayStation analysis, recompilation, and native porting.  Your sponsorship supports the continued development of PSXRecompStudio and my related open-source research and development."
-      },
-      "version": "v0.0.0-alpha.2",
-      "fecha": "2026-09-26",
-      "estrellas": 5,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobbsh.jpg"
-      }
-    },
-    {
       "entry": "gh:alexbeavs-ps1-ports/syphon-filter-3-recomp",
       "nombre": "Syphon Filter 3",
       "repo": "alexbeavs-ps1-ports/syphon-filter-3-recomp",
@@ -9213,6 +8757,24 @@
       "estrellas": 5,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1p2o.jpg"
+      }
+    },
+    {
+      "entry": "gh:omegakatana92/the-legend-of-zelda-oracles-of-ages-recomp",
+      "nombre": "The Legend of Zelda: Oracle of Seasons",
+      "repo": "omegakatana92/The-Legend-of-Zelda-Oracles-of-ages-Recomp",
+      "consola": "gb",
+      "consola_nombre": "Game Boy",
+      "desarrollador": "omegakatana92",
+      "estado": "playable",
+      "desc": {
+        "en": "A fan-made recompilation of The Legend of Zelda: Oracle of Seasons for Game Boy Color. Requires the user's own legally obtained ROM. No copyrighted ROM or Nintendo assets are included. Supports fullscreen with Alt+Enter, keyboard controls, and community contributions. Switch 2 support may be considered."
+      },
+      "version": "recomp",
+      "fecha": "2026-08-28",
+      "estrellas": 5,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2tw0.jpg"
       }
     },
     {
@@ -9303,24 +8865,6 @@
       "estrellas": 5,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2zqo.jpg"
-      }
-    },
-    {
-      "entry": "gh:vvkamivv/open-catbox-project",
-      "nombre": "Umineko no Naku Koro ni Saku",
-      "repo": "vVKamiVv/Open-Catbox-Project",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "vVKamiVv",
-      "estado": "playable",
-      "desc": {
-        "en": "Native PC port of Umineko no Naku Koro ni Saku (Switch) with the Catbox English patch: an independent continuation of the shin engine, built from reverse engineering the original"
-      },
-      "version": "v1.2.1",
-      "fecha": "2026-12-04",
-      "estrellas": 5,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2znu.jpg"
       }
     },
     {
@@ -9415,7 +8959,7 @@
     },
     {
       "entry": "gh:hexporter/advanced-daisenryaku",
-      "nombre": "Advanced Daisenryaku",
+      "nombre": "Advanced Daisenryaku: Deutsch Dengeki Sakusen",
       "repo": "hexporter/advanced-daisenryaku",
       "consola": "megadrive",
       "consola_nombre": "Mega Drive",
@@ -9426,7 +8970,10 @@
       },
       "version": "v0.1.2",
       "fecha": "2026-11-30",
-      "estrellas": 4
+      "estrellas": 4,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/codim6.jpg"
+      }
     },
     {
       "entry": "gh:ampedup-2001/ampedup",
@@ -9444,6 +8991,24 @@
       "estrellas": 4,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3g92.jpg"
+      }
+    },
+    {
+      "entry": "gh:rfarrow9/apocalypserecomp",
+      "nombre": "Apocalypse",
+      "repo": "RFarrow9/ApocalypseRecomp",
+      "consola": "ps1",
+      "consola_nombre": "PlayStation",
+      "desarrollador": "RFarrow9",
+      "estado": "playable",
+      "desc": {
+        "en": "Apocalypse: Recompiled for windows"
+      },
+      "version": "v0.1.0",
+      "fecha": "2026-09-26",
+      "estrellas": 4,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob4t5.jpg"
       }
     },
     {
@@ -9660,24 +9225,6 @@
       }
     },
     {
-      "entry": "gh:kevinl50-sysadmin/f1-05-pc",
-      "nombre": "F1 05",
-      "repo": "KevinL50-sysadmin/F1-05-PC",
-      "consola": "ps2",
-      "consola_nombre": "PlayStation 2",
-      "desarrollador": "KevinL50-sysadmin",
-      "estado": "playable",
-      "desc": {
-        "en": "Native Windows port of Formula One 05 (PS2, PAL) by static recompilation. GPU rendering, available on RecompLauncher. Free fan project, not affiliated; bring your own disc."
-      },
-      "version": "v1.2.0",
-      "fecha": "2026-12-06",
-      "estrellas": 4,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9rlp.jpg"
-      }
-    },
-    {
       "entry": "gh:omegakatana92/final-fight-3-recomp",
       "nombre": "Final Fight 3",
       "repo": "omegakatana92/Final-Fight-3-Recomp",
@@ -9712,6 +9259,21 @@
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob94f.jpg"
       }
+    },
+    {
+      "entry": "gh:kevinl50-sysadmin/f1-05-pc",
+      "nombre": "Formula One 05",
+      "repo": "KevinL50-sysadmin/F1-05-PC",
+      "consola": "ps2",
+      "consola_nombre": "PlayStation 2",
+      "desarrollador": "KevinL50-sysadmin",
+      "estado": "playable",
+      "desc": {
+        "en": "Native Windows port of Formula One 05 (PS2, PAL) by static recompilation. GPU rendering, available on RecompLauncher. Free fan project, not affiliated; bring your own disc."
+      },
+      "version": "v1.2.0",
+      "fecha": "2026-12-06",
+      "estrellas": 4
     },
     {
       "entry": "gh:obesecatlord/galaxy-angel-ii-pc",
@@ -9846,24 +9408,6 @@
       "estrellas": 4,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob67a.jpg"
-      }
-    },
-    {
-      "entry": "gh:kanniganfan/kook-linux",
-      "nombre": "Kook",
-      "repo": "kanniganfan/kook-linux",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "kanniganfan",
-      "estado": "experimental",
-      "desc": {
-        "en": "KOOK 官方客户端的 Linux 原生移植版（社区植版项目）   有任何问题请及时联系我！"
-      },
-      "version": "v0.0.14",
-      "fecha": "2026-11-19",
-      "estrellas": 4,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8b7i.jpg"
       }
     },
     {
@@ -10101,18 +9645,18 @@
       }
     },
     {
-      "entry": "gh:aurelioochoa/re4mepc",
-      "nombre": "Resident Evil 4 Mobile",
-      "repo": "aurelioochoa/re4mepc",
-      "consola": "other",
-      "consola_nombre": "Celular",
-      "desarrollador": "aurelioochoa",
-      "estado": "experimental",
+      "entry": "gh:alexbeavs-ps1-ports/rival-schools-evolution-recomp",
+      "nombre": "Rival Schools: Evolution Disc",
+      "repo": "alexbeavs-ps1-ports/rival-schools-evolution-recomp",
+      "consola": "ps1",
+      "consola_nombre": "PlayStation",
+      "desarrollador": "alexbeavs-ps1-ports",
+      "estado": "playable",
       "desc": {
-        "en": "Play and preserve Resident Evil 4 Mobile with an experimental Linux PC port of the Android game, featuring keyboard and mouse controls and a desktop launcher. Bring your own APK; no game files included."
+        "en": "Static recompilation of Rival Schools: Evolution Disc (PlayStation). Owned-input kit: you supply your own disc and BIOS."
       },
-      "version": "v0.2.0-experimental.20261106",
-      "fecha": "2026-11-06",
+      "version": "v0.1.0",
+      "fecha": "2026-09-14",
       "estrellas": 4
     },
     {
@@ -10149,39 +9693,6 @@
       "estrellas": 4,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1oza.jpg"
-      }
-    },
-    {
-      "entry": "gh:poststructural/rocky-recompiled",
-      "nombre": "Rocky",
-      "repo": "poststructural/rocky-recompiled",
-      "consola": "ps2",
-      "consola_nombre": "PlayStation 2",
-      "desarrollador": "poststructural",
-      "estado": "playable",
-      "version": "v1.0.0",
-      "fecha": "2026-10-31",
-      "estrellas": 4,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1ozb.jpg"
-      }
-    },
-    {
-      "entry": "gh:yifengling0/pal-saturn-recomp",
-      "nombre": "Saturn",
-      "repo": "yifengling0/pal-saturn-recomp",
-      "consola": "other",
-      "consola_nombre": "Sega Saturn",
-      "desarrollador": "yifengling0",
-      "estado": "experimental",
-      "desc": {
-        "en": "仙剑奇侠传1 土星版 SH-2 静态重编译移植（Windows 阶段）：已渲染地图/洞窟，黑屏真因定位为 VDP2 RBG0/RBG1 旋转层未实现"
-      },
-      "version": "v0.1.0-preview.8",
-      "fecha": "2026-11-03",
-      "estrellas": 4,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co91b6.jpg"
       }
     },
     {
@@ -10269,6 +9780,24 @@
       "estrellas": 4,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8iyy.jpg"
+      }
+    },
+    {
+      "entry": "gh:asukaneo/titanium-legion",
+      "nombre": "Steel Battalion",
+      "repo": "AsukaNeo/titanium-legion",
+      "consola": "xbox",
+      "consola_nombre": "Xbox",
+      "desarrollador": "AsukaNeo",
+      "estado": "experimental",
+      "desc": {
+        "en": "Pre-alpha static recompilation of Steel Battalion (Xbox) for Windows. Not playable yet; bring your own copy."
+      },
+      "version": "v0.1.0-prealpha",
+      "fecha": "2026-11-03",
+      "estrellas": 4,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5rck.jpg"
       }
     },
     {
@@ -10521,24 +10050,6 @@
       }
     },
     {
-      "entry": "gh:tools81/the-apprentice-static-recomp",
-      "nombre": "Apprentice",
-      "repo": "tools81/the-apprentice-static-recomp",
-      "consola": "other",
-      "consola_nombre": "Philips CD-i",
-      "desarrollador": "tools81",
-      "estado": "playable",
-      "desc": {
-        "en": "Static recompilation of The Apprentice (Philips CD-i) for Windows - tools and runtime only, build from your own disc"
-      },
-      "version": "v1.0.0",
-      "fecha": "2026-11-10",
-      "estrellas": 3,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7g5n.jpg"
-      }
-    },
-    {
       "entry": "gh:omegakatana92/armored-warriors-recomp-",
       "nombre": "Armored Warriors",
       "repo": "omegakatana92/Armored-Warriors-Recomp-",
@@ -10730,7 +10241,7 @@
       "fecha": "2026-11-02",
       "estrellas": 3,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/g8gyv9qjcwptfa0ot4eh.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co84ww.jpg"
       }
     },
     {
@@ -11001,6 +10512,24 @@
       }
     },
     {
+      "entry": "gh:nostromo20/la-abadia-del-crimen",
+      "nombre": "La Abadía del Crimen",
+      "repo": "nostromo20/la-abadia-del-crimen",
+      "consola": "other",
+      "consola_nombre": "MSX",
+      "desarrollador": "nostromo20",
+      "estado": "playable",
+      "desc": {
+        "en": "La Abadía del Crimen (The Abbey of Crime, Opera Soft 1987) for the Sinclair QL: the CPC game's logic compiled for the 68008 with a hand-written 68000 renderer, QSound and beeper sound, one microdrive."
+      },
+      "version": "v1.0",
+      "fecha": "2026-10-07",
+      "estrellas": 3,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4xm1.jpg"
+      }
+    },
+    {
       "entry": "gh:spaggel/lr2",
       "nombre": "LEGO Racers 2",
       "repo": "Spaggel/lr2",
@@ -11034,39 +10563,6 @@
       "estrellas": 3,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3s6h.jpg"
-      }
-    },
-    {
-      "entry": "gh:armaatus/maplethief-port",
-      "nombre": "MapleStory Thief Edition",
-      "repo": "armaatus/maplethief-port",
-      "consola": "other",
-      "consola_nombre": "Celular",
-      "desarrollador": "armaatus",
-      "estado": "playable",
-      "desc": {
-        "en": "Native port of MapleStory Thief Edition (iOS, 2010) to macOS/Windows/iOS"
-      },
-      "version": "v0.1.0",
-      "fecha": "2026-11-07",
-      "estrellas": 3
-    },
-    {
-      "entry": "gh:maerga/mario-tennis-power-tour-recomp",
-      "nombre": "Mario Tennis: Power Tour",
-      "repo": "MaErGa/mario-tennis-power-tour-recomp",
-      "consola": "gb",
-      "consola_nombre": "Game Boy",
-      "desarrollador": "MaErGa",
-      "estado": "playable",
-      "desc": {
-        "en": "Versión nativa para PC de Mario Tennis: Power Tour (GBA, Europa) por recompilación estática con gbarecomp. Trae tu propia ROM: no incluye ROM, BIOS de Nintendo ni recursos del juego. Proyecto no oficial, sin ánimo de lucro."
-      },
-      "version": "v0.7.0",
-      "fecha": "2026-11-28",
-      "estrellas": 3,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3gme.jpg"
       }
     },
     {
@@ -11424,40 +10920,19 @@
       }
     },
     {
-      "entry": "gh:asukaneo/titanium-legion",
-      "nombre": "Steel Battalion",
-      "repo": "AsukaNeo/titanium-legion",
-      "consola": "xbox",
-      "consola_nombre": "Xbox",
-      "desarrollador": "AsukaNeo",
-      "estado": "experimental",
-      "desc": {
-        "en": "Pre-alpha static recompilation of Steel Battalion (Xbox) for Windows. Not playable yet; bring your own copy."
-      },
-      "version": "v0.1.0-prealpha",
-      "fecha": "2026-11-03",
-      "estrellas": 3,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5rck.jpg"
-      }
-    },
-    {
-      "entry": "gh:frknue/tekken-recomp",
-      "nombre": "Tekken",
-      "repo": "frknue/tekken-recomp",
+      "entry": "gh:tools81/the-apprentice-static-recomp",
+      "nombre": "The Apprentice",
+      "repo": "tools81/the-apprentice-static-recomp",
       "consola": "other",
-      "consola_nombre": "Arcade",
-      "desarrollador": "frknue",
+      "consola_nombre": "Philips CD-i",
+      "desarrollador": "tools81",
       "estado": "playable",
       "desc": {
-        "en": "Classic Tekken as native Windows x64 programs with rollback online play. No game code or data included: bring your own disc image."
+        "en": "Static recompilation of The Apprentice (Philips CD-i) for Windows - tools and runtime only, build from your own disc"
       },
-      "version": "v0.2.4",
-      "fecha": "2026-11-06",
-      "estrellas": 3,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8ax1.jpg"
-      }
+      "version": "v1.0.0",
+      "fecha": "2026-11-10",
+      "estrellas": 3
     },
     {
       "entry": "gh:sp00nznet/hotd-recomp",
@@ -11779,7 +11254,7 @@
     },
     {
       "entry": "gh:isifire/azurikrecomp",
-      "nombre": "Azurik",
+      "nombre": "Azurik: Rise of Perathia",
       "repo": "isifire/AzurikRecomp",
       "consola": "xbox",
       "consola_nombre": "Xbox",
@@ -11790,7 +11265,10 @@
       },
       "version": "v0.2.1-experimental",
       "fecha": "2026-10-27",
-      "estrellas": 2
+      "estrellas": 2,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4prf.jpg"
+      }
     },
     {
       "entry": "gh:junior-jones/battletech-c64-static-recomp",
@@ -11884,7 +11362,7 @@
     },
     {
       "entry": "gh:darkuni/burgertime-arcade-landscape-recomp",
-      "nombre": "Burger Time",
+      "nombre": "BurgerTime",
       "repo": "darkuni/burgertime-arcade-landscape-recomp",
       "consola": "other",
       "consola_nombre": "Arcade",
@@ -11897,7 +11375,7 @@
       "fecha": "2026-12-04",
       "estrellas": 2,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/codiv4.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3sj9.jpg"
       }
     },
     {
@@ -11920,7 +11398,7 @@
     },
     {
       "entry": "gh:saphiron86/castle-of-illusion-port",
-      "nombre": "Castle of Illusion",
+      "nombre": "Castle of Illusion Starring Mickey Mouse",
       "repo": "saphiron86/castle-of-illusion-port",
       "consola": "megadrive",
       "consola_nombre": "Mega Drive",
@@ -11931,7 +11409,10 @@
       },
       "version": "v0.8.0-beta",
       "fecha": "2026-12-03",
-      "estrellas": 2
+      "estrellas": 2,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1y83.jpg"
+      }
     },
     {
       "entry": "gh:junior-jones/civilization-snes-static-recomp",
@@ -11946,42 +11427,9 @@
       },
       "version": "v1.3.0",
       "fecha": "2026-09-03",
-      "estrellas": 2
-    },
-    {
-      "entry": "gh:feiyang0102sso/contract-killer-re",
-      "nombre": "Contract Killer",
-      "repo": "Feiyang0102sso/contract-killer-re",
-      "consola": "other",
-      "consola_nombre": "Celular",
-      "desarrollador": "Feiyang0102sso",
-      "estado": "playable",
-      "desc": {
-        "en": "reverse and port of contract killer ios 1.5.2, an IOS game developed by Glu games back in 2012"
-      },
-      "version": "v1.0.0",
-      "fecha": "2026-11-14",
       "estrellas": 2,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3niy.jpg"
-      }
-    },
-    {
-      "entry": "gh:feiyang0102sso/contract-killer-zombie-re",
-      "nombre": "Contract Killer: Zombies",
-      "repo": "Feiyang0102sso/contract-killer-zombie-re",
-      "consola": "other",
-      "consola_nombre": "Celular",
-      "desarrollador": "Feiyang0102sso",
-      "estado": "playable",
-      "desc": {
-        "en": "reverse and port of contract killer zombie ios 3.1.1, an IOS game developed by Glu games back in 2012"
-      },
-      "version": "v1.0.1",
-      "fecha": "2026-11-14",
-      "estrellas": 2,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1uis.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co634t.jpg"
       }
     },
     {
@@ -12018,24 +11466,6 @@
       "estrellas": 2,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7jt6.jpg"
-      }
-    },
-    {
-      "entry": "gh:2gifts/george-decomp",
-      "nombre": "Curious George",
-      "repo": "2gifts/george-decomp",
-      "consola": "ps2",
-      "consola_nombre": "PlayStation 2",
-      "desarrollador": "2gifts",
-      "estado": "playable",
-      "desc": {
-        "en": "Matching decompilation research for George of the Jungle and the Search for the Secret (USA, PS2)"
-      },
-      "version": "gcc29-windows-v1",
-      "fecha": "2026-10-06",
-      "estrellas": 2,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2pu4.jpg"
       }
     },
     {
@@ -12125,7 +11555,7 @@
       "fecha": "2026-10-31",
       "estrellas": 2,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co24p3.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2f73.jpg"
       }
     },
     {
@@ -12141,7 +11571,10 @@
       },
       "version": "v.0.90",
       "fecha": "2026-10-13",
-      "estrellas": 2
+      "estrellas": 2,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2f73.jpg"
+      }
     },
     {
       "entry": "gh:matymeatboy/dynabrocollection",
@@ -12285,6 +11718,24 @@
       }
     },
     {
+      "entry": "gh:2gifts/george-decomp",
+      "nombre": "George of the Jungle and the Search",
+      "repo": "2gifts/george-decomp",
+      "consola": "ps2",
+      "consola_nombre": "PlayStation 2",
+      "desarrollador": "2gifts",
+      "estado": "playable",
+      "desc": {
+        "en": "Matching decompilation research for George of the Jungle and the Search for the Secret (USA, PS2)"
+      },
+      "version": "gcc29-windows-v1",
+      "fecha": "2026-10-06",
+      "estrellas": 2,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2dcs.jpg"
+      }
+    },
+    {
       "entry": "gh:omegakatana92/guiltygearrecomp",
       "nombre": "Guilty Gear",
       "repo": "omegakatana92/GuiltyGearRecomp",
@@ -12304,7 +11755,7 @@
     },
     {
       "entry": "gh:guichafy/gunbound-recomp",
-      "nombre": "GunBound",
+      "nombre": "GunBound Thor's Hammer",
       "repo": "guichafy/gunbound-recomp",
       "consola": "pc",
       "consola_nombre": "PC",
@@ -12315,10 +11766,7 @@
       },
       "version": "v0.25.5",
       "fecha": "2026-11-21",
-      "estrellas": 2,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co48y9.jpg"
-      }
+      "estrellas": 2
     },
     {
       "entry": "gh:omegakatana92/gundambattleassault2recomp",
@@ -12447,6 +11895,24 @@
       }
     },
     {
+      "entry": "gh:omegakatana92/kirby-s-dream-land-2-recomp",
+      "nombre": "Kirby's Dream Land 2",
+      "repo": "omegakatana92/Kirby-s-Dream-Land-2-Recomp",
+      "consola": "gb",
+      "consola_nombre": "Game Boy",
+      "desarrollador": "omegakatana92",
+      "estado": "playable",
+      "desc": {
+        "en": "A fan-made recompilation of Kirby's Dream Land 2 for Game Boy. Work in progress. Requires the user's own legally obtained ROM. No copyrighted ROM or Nintendo assets are included. Supports fullscreen with Alt+Enter, keyboard controls, forking, and community contributions. Switch 2 support may be considered."
+      },
+      "version": "recomp",
+      "fecha": "2026-08-30",
+      "estrellas": 2,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7crs.jpg"
+      }
+    },
+    {
       "entry": "gh:waifoof/magiciansquest-recomp",
       "nombre": "Magician's Quest: Mysterious Times",
       "repo": "waifoof/MagiciansQuest-Recomp",
@@ -12462,24 +11928,6 @@
       "estrellas": 2,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4lha.jpg"
-      }
-    },
-    {
-      "entry": "gh:yuutatsubasa/marbleknightsrecompiled",
-      "nombre": "Marble Knights",
-      "repo": "YuutaTsubasa/MarbleKnightsRecompiled",
-      "consola": "other",
-      "consola_nombre": "Celular",
-      "desarrollador": "YuutaTsubasa",
-      "estado": "experimental",
-      "desc": {
-        "en": "Unofficial static recompilation of the Apple Arcade game Marble Knights (iOS, Unity IL2CPP, ARM64) into a native Windows build. Bring your own copy of the game; no game data included."
-      },
-      "version": "v0.1.0",
-      "fecha": "2026-11-05",
-      "estrellas": 2,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2tdj.jpg"
       }
     },
     {
@@ -12592,7 +12040,7 @@
     },
     {
       "entry": "gh:omegakatana92/mobile-suit-gundam-side-story-i---senritsu-no-blue-recomp",
-      "nombre": "Mobile Suit Gundam Side Story I: Senritsu no Blue",
+      "nombre": "Mobile Suit Gundam Side Story I: Sentritsu no Blue",
       "repo": "omegakatana92/Mobile-Suit-Gundam-Side-Story-I---Senritsu-no-Blue-Recomp",
       "consola": "other",
       "consola_nombre": "Sega Saturn",
@@ -12603,7 +12051,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-11-02",
-      "estrellas": 2
+      "estrellas": 2,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4l9t.jpg"
+      }
     },
     {
       "entry": "gh:aoyagi01/tutikumo",
@@ -12747,24 +12198,6 @@
       }
     },
     {
-      "entry": "gh:chanadinh/pokemon-x-decomp",
-      "nombre": "Pokémon X",
-      "repo": "chanadinh/pokemon-x-decomp",
-      "consola": "other",
-      "consola_nombre": "Nintendo 3DS",
-      "desarrollador": "chanadinh",
-      "estado": "playable",
-      "desc": {
-        "en": "Pokémon X reverse engineering and portable C reconstruction, with tested subsystems and a roadmap toward a native PC port. Early research; not playable."
-      },
-      "version": "v0.1.6",
-      "fecha": "2026-10-25",
-      "estrellas": 2,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1z8y.jpg"
-      }
-    },
-    {
       "entry": "gh:alexbeavs-ps1-ports/pro-pinball-timeshock-recomp",
       "nombre": "Pro Pinball: Timeshock!",
       "repo": "alexbeavs-ps1-ports/pro-pinball-timeshock-recomp",
@@ -12837,24 +12270,6 @@
       }
     },
     {
-      "entry": "gh:tyrannotorus/recomp-dreamcast-rez",
-      "nombre": "Rez",
-      "repo": "tyrannotorus/recomp-dreamcast-rez",
-      "consola": "other",
-      "consola_nombre": "Dreamcast",
-      "desarrollador": "tyrannotorus",
-      "estado": "playable",
-      "desc": {
-        "en": "A modern recomp of Rez for the Dreamcast"
-      },
-      "version": "v1.0.1",
-      "fecha": "2026-10-28",
-      "estrellas": 2,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobyl9.jpg"
-      }
-    },
-    {
       "entry": "gh:sp00nznet/riseofnations-recomp",
       "nombre": "Rise of Nations: Extended Edition",
       "repo": "sp00nznet/riseofnations-recomp",
@@ -12870,24 +12285,6 @@
       "estrellas": 2,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2h27.jpg"
-      }
-    },
-    {
-      "entry": "gh:eggscantfly/robox-recompiled",
-      "nombre": "Robox",
-      "repo": "Eggscantfly/robox-recompiled",
-      "consola": "wii",
-      "consola_nombre": "Wii",
-      "desarrollador": "Eggscantfly",
-      "estado": "playable",
-      "desc": {
-        "en": "Static recompilation of the WiiWare title Robox to a native PC executable. Requires a user-supplied copy of the game."
-      },
-      "version": "v0.1.8",
-      "fecha": "2026-07-30",
-      "estrellas": 2,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co99dp.jpg"
       }
     },
     {
@@ -13087,7 +12484,7 @@
     },
     {
       "entry": "gh:omegakatana92/the-king-of-fighters-99-recomp",
-      "nombre": "The King of Fighters '99",
+      "nombre": "The King of Fighters '99: Millennium Battle",
       "repo": "omegakatana92/The-King-of-Fighters-99-Recomp",
       "consola": "other",
       "consola_nombre": "Arcade",
@@ -13098,7 +12495,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-10-27",
-      "estrellas": 2
+      "estrellas": 2,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co23d4.jpg"
+      }
     },
     {
       "entry": "gh:omegakatana92/the-last-blade-2-recomp",
@@ -13297,7 +12697,7 @@
     },
     {
       "entry": "gh:donslopenberg/vf2rekomped",
-      "nombre": "VF2's 2012 edition",
+      "nombre": "Virtua Fighter 2",
       "repo": "DonSlopenberg/VF2reKOmped",
       "consola": "x360",
       "consola_nombre": "Xbox 360",
@@ -13308,7 +12708,10 @@
       },
       "version": "v1.3.4",
       "fecha": "2026-10-19",
-      "estrellas": 2
+      "estrellas": 2,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coavy0.jpg"
+      }
     },
     {
       "entry": "gh:tools81/voyeur-static-recomp",
@@ -13326,6 +12729,24 @@
       "estrellas": 2,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1osj.jpg"
+      }
+    },
+    {
+      "entry": "gh:omegakatana92/wario-land-ii-recomp",
+      "nombre": "Wario Land II",
+      "repo": "omegakatana92/Wario-Land-II-Recomp",
+      "consola": "gb",
+      "consola_nombre": "Game Boy",
+      "desarrollador": "omegakatana92",
+      "estado": "playable",
+      "desc": {
+        "en": "A fan-made recompilation of Wario Land II for Game Boy Color. Requires the user's own legally obtained ROM. No copyrighted ROM or Nintendo assets are included. Supports fullscreen with Alt+Enter, keyboard controls, and community contributions. Switch 2 support may be considered."
+      },
+      "version": "recomp",
+      "fecha": "2026-08-28",
+      "estrellas": 2,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4qfz.jpg"
       }
     },
     {
@@ -13362,24 +12783,6 @@
       "estrellas": 2,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocdbp.jpg"
-      }
-    },
-    {
-      "entry": "gh:odinong/windfall",
-      "nombre": "Windfall",
-      "repo": "odinong/windfall",
-      "consola": "other",
-      "consola_nombre": "Wii U",
-      "desarrollador": "odinong",
-      "estado": "playable",
-      "desc": {
-        "en": "Static recompilation of The Wind Waker HD (Wii U) to native Windows x64"
-      },
-      "version": "v0.2.1",
-      "fecha": "2026-10-30",
-      "estrellas": 2,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co46q0.jpg"
       }
     },
     {
@@ -13505,7 +12908,7 @@
       "fecha": "2026-10-20",
       "estrellas": 1,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8zth.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coavo0.jpg"
       }
     },
     {
@@ -13703,7 +13106,7 @@
       "fecha": "2026-10-28",
       "estrellas": 1,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8quy.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co53ge.jpg"
       }
     },
     {
@@ -13740,21 +13143,6 @@
       "estrellas": 1,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4ql6.jpg"
-      }
-    },
-    {
-      "entry": "gh:sedatb23/recomp_cartographer",
-      "nombre": "Cartographer",
-      "repo": "Sedatb23/recomp_cartographer",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "Sedatb23",
-      "estado": "playable",
-      "version": "v0.2.0",
-      "fecha": "2026-08-10",
-      "estrellas": 1,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ciw.jpg"
       }
     },
     {
@@ -13903,7 +13291,7 @@
     },
     {
       "entry": "gh:suspence00/digdug-decomp",
-      "nombre": "Dig Dug",
+      "nombre": "Dig Dug II: Trouble in Paradise",
       "repo": "Suspence00/digdug-decomp",
       "consola": "other",
       "consola_nombre": "Arcade",
@@ -13916,7 +13304,7 @@
       "fecha": "2026-10-15",
       "estrellas": 1,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5dgv.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5dg9.jpg"
       }
     },
     {
@@ -13989,6 +13377,24 @@
       }
     },
     {
+      "entry": "gh:omegakatana92/dragon-warrior-iii-recomp",
+      "nombre": "Dragon Warrior III",
+      "repo": "omegakatana92/Dragon-Warrior-III-Recomp",
+      "consola": "gb",
+      "consola_nombre": "Game Boy",
+      "desarrollador": "omegakatana92",
+      "estado": "playable",
+      "desc": {
+        "en": "A fan-made recompilation of Dragon Warrior III for Game Boy Color. Requires the user's own legally obtained ROM. No copyrighted ROM or Enix/Square Enix assets are included. Supports fullscreen with Alt+Enter, keyboard controls, and community contributions. Switch 2 support may be considered."
+      },
+      "version": "recomp",
+      "fecha": "2026-08-28",
+      "estrellas": 1,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7vct.jpg"
+      }
+    },
+    {
       "entry": "gh:alexbeavs-ps1-ports/dreams-recomp",
       "nombre": "Dreams",
       "repo": "alexbeavs-ps1-ports/dreams-recomp",
@@ -14001,7 +13407,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-11-15",
-      "estrellas": 1
+      "estrellas": 1,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co84g8.jpg"
+      }
     },
     {
       "entry": "gh:slickamogus/dukeadvance-onlinerecomp",
@@ -14058,21 +13467,6 @@
       }
     },
     {
-      "entry": "gh:luisdevgaming/echoesrecomp",
-      "nombre": "Echoes",
-      "repo": "LuisDevGaming/EchoesRecomp",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "LuisDevGaming",
-      "estado": "playable",
-      "version": "Archivos-Necesarios",
-      "fecha": "2026-11-13",
-      "estrellas": 1,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7o02.jpg"
-      }
-    },
-    {
       "entry": "gh:adamlovattdevops/elfbowling-recomp",
       "nombre": "Elf Bowling",
       "repo": "AdamLovattDevOps/elfbowling-recomp",
@@ -14109,8 +13503,41 @@
       }
     },
     {
+      "entry": "gh:omegakatana92/espgaluda-ii-and-ibara-recomp-",
+      "nombre": "Espgaluda II",
+      "repo": "omegakatana92/Espgaluda-II-and-Ibara-Recomp-",
+      "consola": "other",
+      "consola_nombre": "Arcade",
+      "desarrollador": "omegakatana92",
+      "estado": "playable",
+      "desc": {
+        "en": "A fan-made recompilation project featuring three playable CAVE arcade shooters: ESPGALUDA II, IBARA, and PINK SWEETS. Bringing together three iconic bullet-hell experiences in one community-driven project, celebrating classic arcade action and preserving these titles through recompilation please bring your own roms."
+      },
+      "version": "v1.0.0",
+      "fecha": "2026-11-20",
+      "estrellas": 1,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2q2f.jpg"
+      }
+    },
+    {
+      "entry": "gh:the-stone-and-rock/eternaldarknessboundsouls",
+      "nombre": "Eternal Darkness: Sanity's Requiem Bound Souls",
+      "repo": "The-Stone-and-Rock/EternalDarknessBoundSouls",
+      "consola": "gc",
+      "consola_nombre": "GameCube",
+      "desarrollador": "The-Stone-and-Rock",
+      "estado": "experimental",
+      "desc": {
+        "en": "Eternal Darkness: Sanity's Requiem Bound Souls. Static recompilation: Single and Two-player split-screen co-op. Includes 34 characters to choose from. Built on and appreciation to Griches’s Eternal Darkness Recomp. (DolRecomp + GXRuntime) tested only on Windows. Bring your own PAL disc."
+      },
+      "version": "v0.1.7",
+      "fecha": "2026-11-19",
+      "estrellas": 1
+    },
+    {
       "entry": "gh:ventz/falldown",
-      "nombre": "FallDown",
+      "nombre": "Fall Down",
       "repo": "ventz/falldown",
       "consola": "other",
       "consola_nombre": "Arcade",
@@ -14121,10 +13548,7 @@
       },
       "version": "v1.0.2",
       "fecha": "2026-10-18",
-      "estrellas": 1,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9t16.jpg"
-      }
+      "estrellas": 1
     },
     {
       "entry": "gh:rzrbld/recry",
@@ -14217,24 +13641,6 @@
       }
     },
     {
-      "entry": "gh:primetimerer/make-soccer-club-game-project",
-      "nombre": "Gakkou wo Tsukurou!! 2",
-      "repo": "PrimeTimerer/Make-Soccer-Club-Game-Project",
-      "consola": "ps3",
-      "consola_nombre": "PlayStation 3",
-      "desarrollador": "PrimeTimerer",
-      "estado": "playable",
-      "desc": {
-        "en": "Native PC port of Saka Tsuku: Pro Soccer Club o Tsukurou! (PS3, BLJM61064) by static recompilation. No game data included: bring your own disc."
-      },
-      "version": "v2026.11.16.2",
-      "fecha": "2026-11-16",
-      "estrellas": 1,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coacya.jpg"
-      }
-    },
-    {
       "entry": "gh:omegakatana92/golden-axe-the-revenge-of-death-adder-recomp",
       "nombre": "Golden Axe: The Revenge Of Death Adder",
       "repo": "omegakatana92/golden-axe-the-revenge-of-death-adder-Recomp",
@@ -14265,21 +13671,6 @@
       },
       "version": "v1.0.2",
       "fecha": "2026-11-11",
-      "estrellas": 1
-    },
-    {
-      "entry": "gh:zaxaerith/goldensunthebrokensealrecomp",
-      "nombre": "Golden Sun: The Broken Seal",
-      "repo": "Zaxaerith/GoldenSunTheBrokenSealRecomp",
-      "consola": "gb",
-      "consola_nombre": "Game Boy",
-      "desarrollador": "Zaxaerith",
-      "estado": "playable",
-      "desc": {
-        "en": "Static recompilation of Golden Sun: The Broken Seal (GBA) to native PC, powered by gbarecomp. Work in progress — no ROMs or copyrighted assets included."
-      },
-      "version": "v0.1.0-preview",
-      "fecha": "2026-10-14",
       "estrellas": 1
     },
     {
@@ -14315,40 +13706,7 @@
       "fecha": "2026-10-22",
       "estrellas": 1,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7fb0.jpg"
-      }
-    },
-    {
-      "entry": "gh:darkuni/gunslingers-recomp",
-      "nombre": "Gunslingers",
-      "repo": "darkuni/gunslingers-recomp",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "darkuni",
-      "estado": "playable",
-      "version": "v0.1.0",
-      "fecha": "2026-11-13",
-      "estrellas": 1,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9g4s.jpg"
-      }
-    },
-    {
-      "entry": "gh:onionmastori2/hamtaro-ngage",
-      "nombre": "Hamtaro: Ham-Ham Heartbreak",
-      "repo": "OnionMastori2/hamtaro-ngage",
-      "consola": "gb",
-      "consola_nombre": "Game Boy",
-      "desarrollador": "OnionMastori2",
-      "estado": "playable",
-      "desc": {
-        "en": "Native port of Hamtaro: Ham-Ham Heartbreak for the N-Gage. Requires a player-supplied European ROM."
-      },
-      "version": "v0.2.0",
-      "fecha": "2026-11-17",
-      "estrellas": 1,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2qao.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7fau.jpg"
       }
     },
     {
@@ -14494,7 +13852,7 @@
     },
     {
       "entry": "gh:gmaxpwnage/mappy-rust",
-      "nombre": "Mappy-Land",
+      "nombre": "Mappy",
       "repo": "gmaxpwnage/mappy-rust",
       "consola": "nes",
       "consola_nombre": "NES",
@@ -14507,22 +13865,7 @@
       "fecha": "2026-11-07",
       "estrellas": 1,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ux7.jpg"
-      }
-    },
-    {
-      "entry": "gh:zaxaerith/marioluigisuperstarsagarecomp",
-      "nombre": "Mario & Luigi: Superstar Saga",
-      "repo": "Zaxaerith/MarioLuigiSuperstarSagaRecomp",
-      "consola": "gb",
-      "consola_nombre": "Game Boy",
-      "desarrollador": "Zaxaerith",
-      "estado": "playable",
-      "version": "v0.1.1-preview",
-      "fecha": "2026-10-14",
-      "estrellas": 1,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba9f.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8w1s.jpg"
       }
     },
     {
@@ -14736,21 +14079,6 @@
       }
     },
     {
-      "entry": "gh:gabbycat4/ng2recomp",
-      "nombre": "Ninja Gaiden II",
-      "repo": "gabbycat4/NG2Recomp",
-      "consola": "nes",
-      "consola_nombre": "NES",
-      "desarrollador": "gabbycat4",
-      "estado": "playable",
-      "desc": {
-        "en": "Native PC port of Ninja Gaiden II (NES) with 240 Hz smooth motion. Bring your own ROM."
-      },
-      "version": "v1.0.0",
-      "fecha": "2026-11-15",
-      "estrellas": 1
-    },
-    {
       "entry": "gh:omegakatana92/ninja-gaiden-iii-the-ancient-ship-of-doom",
       "nombre": "Ninja Gaiden III: The Ancient Ship of Doom",
       "repo": "omegakatana92/Ninja-Gaiden-III-The-Ancient-Ship-of-Doom",
@@ -14767,6 +14095,21 @@
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ips.jpg"
       }
+    },
+    {
+      "entry": "gh:omegakatana92/f-zero-recomp",
+      "nombre": "Nintendo’s classic SNES racer F-Zero",
+      "repo": "omegakatana92/F-Zero-Recomp",
+      "consola": "snes",
+      "consola_nombre": "Super Nintendo",
+      "desarrollador": "omegakatana92",
+      "estado": "experimental",
+      "desc": {
+        "en": "A fan-made recompilation of Nintendo’s classic SNES racer F-Zero. Race futuristic tracks at high speeds while mastering turns and managing your machine’s power. Requires your own legally obtained ROM. Windows supported; Steam Deck/Linux may work through Wine or Proton."
+      },
+      "version": "Recomp",
+      "fecha": "2026-08-27",
+      "estrellas": 1
     },
     {
       "entry": "gh:shadowluigi/timberlinerecompiled",
@@ -14805,21 +14148,6 @@
       }
     },
     {
-      "entry": "gh:noalexan/pikminrecomp",
-      "nombre": "Pikmin",
-      "repo": "noalexan/PikminRecomp",
-      "consola": "wii",
-      "consola_nombre": "Wii",
-      "desarrollador": "noalexan",
-      "estado": "playable",
-      "version": "v0.2.4",
-      "fecha": "2026-11-24",
-      "estrellas": 1,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5y6o.jpg"
-      }
-    },
-    {
       "entry": "gh:xbox-games-recomp/pgr2recomp",
       "nombre": "Project Gotham Racing 4",
       "repo": "xbox-games-recomp/pgr2recomp",
@@ -14852,7 +14180,7 @@
       "fecha": "2026-11-02",
       "estrellas": 1,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc5en.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa5e6.jpg"
       }
     },
     {
@@ -14874,24 +14202,6 @@
       }
     },
     {
-      "entry": "gh:omegakatana92/rayforce-recomp",
-      "nombre": "RayForce",
-      "repo": "omegakatana92/Rayforce-Recomp",
-      "consola": "ps1",
-      "consola_nombre": "PlayStation",
-      "desarrollador": "omegakatana92",
-      "estado": "playable",
-      "desc": {
-        "en": "A fan made port using mstans psxrecomp and no assets from the game nor bios or the game itself is included."
-      },
-      "version": "v1.0.0",
-      "fecha": "2026-09-08",
-      "estrellas": 1,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa37f.jpg"
-      }
-    },
-    {
       "entry": "gh:recoi1/re-dex",
       "nombre": "RE:DEX: Pokémon X",
       "repo": "Recoi1/RE-DEX",
@@ -14908,7 +14218,7 @@
     },
     {
       "entry": "gh:edoood/realboutspecial-neocd-recreation",
-      "nombre": "Real Bout Special",
+      "nombre": "Real Bout Fatal Fury Special",
       "repo": "Edoood/RealBoutSpecial-NeoCD-Recreation",
       "consola": "other",
       "consola_nombre": "Arcade",
@@ -14919,7 +14229,10 @@
       },
       "version": "v1.0.2",
       "fecha": "2026-11-14",
-      "estrellas": 1
+      "estrellas": 1,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1w2o.jpg"
+      }
     },
     {
       "entry": "gh:rzrbld/rered_faction_duo",
@@ -14994,21 +14307,6 @@
       }
     },
     {
-      "entry": "gh:artanvergil/rivalsrecomp.github.io",
-      "nombre": "Rivals",
-      "repo": "ArtanVergil/RivalsRecomp.github.io",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "ArtanVergil",
-      "estado": "playable",
-      "version": "realease",
-      "fecha": "2026-11-08",
-      "estrellas": 1,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7kpn.jpg"
-      }
-    },
-    {
       "entry": "gh:alexbeavs-ps1-ports/rollcage-recomp",
       "nombre": "Rollcage",
       "repo": "alexbeavs-ps1-ports/rollcage-recomp",
@@ -15027,8 +14325,23 @@
       }
     },
     {
+      "entry": "gh:primetimerer/make-soccer-club-game-project",
+      "nombre": "Saka Tsuku: Pro Soccer Club o Tsukurou!",
+      "repo": "PrimeTimerer/Make-Soccer-Club-Game-Project",
+      "consola": "ps3",
+      "consola_nombre": "PlayStation 3",
+      "desarrollador": "PrimeTimerer",
+      "estado": "playable",
+      "desc": {
+        "en": "Native PC port of Saka Tsuku: Pro Soccer Club o Tsukurou! (PS3, BLJM61064) by static recompilation. No game data included: bring your own disc."
+      },
+      "version": "v2026.11.16.2",
+      "fecha": "2026-11-16",
+      "estrellas": 1
+    },
+    {
       "entry": "gh:omegakatana92/samurai-shodown-iv-recomp",
-      "nombre": "Samurai Shodown IV",
+      "nombre": "Samurai Shodown IV: Amakusa's Revenge",
       "repo": "omegakatana92/Samurai-Shodown-IV-Recomp",
       "consola": "other",
       "consola_nombre": "Arcade",
@@ -15039,7 +14352,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-10-27",
-      "estrellas": 1
+      "estrellas": 1,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co24rs.jpg"
+      }
     },
     {
       "entry": "gh:sp00nznet/shadowrun-dragonfall-recomp",
@@ -15201,21 +14517,6 @@
       }
     },
     {
-      "entry": "gh:gabo-mdev/sh-arcade-recomp",
-      "nombre": "Splatterhouse",
-      "repo": "gabo-mdev/sh-arcade-recomp",
-      "consola": "other",
-      "consola_nombre": "Arcade",
-      "desarrollador": "gabo-mdev",
-      "estado": "playable",
-      "version": "v0.1.1",
-      "fecha": "2026-11-21",
-      "estrellas": 1,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6hbl.jpg"
-      }
-    },
-    {
       "entry": "gh:therealchosen8ball/spongebob-s-truth-or-square-recomp",
       "nombre": "SpongeBob's Truth or Square",
       "repo": "TheREALChosen8ball/Spongebob-s-Truth-or-Square-Recomp",
@@ -15285,6 +14586,24 @@
       }
     },
     {
+      "entry": "gh:omegakatana92/super-robot-wars-recomp",
+      "nombre": "Super Robot Taisen",
+      "repo": "omegakatana92/Super-Robot-Wars-Recomp",
+      "consola": "gb",
+      "consola_nombre": "Game Boy",
+      "desarrollador": "omegakatana92",
+      "estado": "playable",
+      "desc": {
+        "en": "A fan-made recompilation of Super Robot Taisen for Game Boy. Work in progress. Requires the user's own legally obtained ROM. No copyrighted ROM or game assets are included. Supports fullscreen with Alt+Enter, keyboard controls, forking, and community contributions. Switch 2 support may be considered."
+      },
+      "version": "recomp",
+      "fecha": "2026-08-30",
+      "estrellas": 1,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8nw4.jpg"
+      }
+    },
+    {
       "entry": "gh:darkuni/trag-recomp",
       "nombre": "T.R.A.G.: Mission of Mercy",
       "repo": "darkuni/trag-recomp",
@@ -15297,7 +14616,10 @@
       },
       "version": "v0.1",
       "fecha": "2026-11-05",
-      "estrellas": 1
+      "estrellas": 1,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7yu6.jpg"
+      }
     },
     {
       "entry": "gh:to-recomp/tos-recomp",
@@ -15408,42 +14730,6 @@
       }
     },
     {
-      "entry": "gh:y4my4my4m/trio",
-      "nombre": "Trio",
-      "repo": "y4my4my4m/trio",
-      "consola": "snes",
-      "consola_nombre": "Super Nintendo",
-      "desarrollador": "y4my4my4m",
-      "estado": "playable",
-      "desc": {
-        "en": "Native port of three SNES action platformers, recompiled from your own ROMs"
-      },
-      "version": "v0.1.0",
-      "fecha": "2026-11-20",
-      "estrellas": 1,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7s3l.jpg"
-      }
-    },
-    {
-      "entry": "gh:joyrider3774/waternet_aka",
-      "nombre": "Waternet",
-      "repo": "joyrider3774/waternet_aka",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "joyrider3774",
-      "estado": "playable",
-      "desc": {
-        "en": "A Port of my waternet (gp2x) game for gamebuino aka"
-      },
-      "version": "v1.0.0",
-      "fecha": "2026-10-30",
-      "estrellas": 1,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8wim.jpg"
-      }
-    },
-    {
       "entry": "gh:alexbeavs-ps1-ports/wild-arms-2-recomp",
       "nombre": "Wild Arms 2",
       "repo": "alexbeavs-ps1-ports/wild-arms-2-recomp",
@@ -15463,7 +14749,7 @@
     },
     {
       "entry": "gh:vmarcelo49/wpj2-recomp",
-      "nombre": "Wonder Project J2",
+      "nombre": "Wonder Project J2: Corlo no Mori no Josette",
       "repo": "Vmarcelo49/wpj2-recomp",
       "consola": "n64",
       "consola_nombre": "Nintendo 64",
@@ -15474,7 +14760,10 @@
       },
       "version": "0.1.0-rc3",
       "fecha": "2026-11-20",
-      "estrellas": 1
+      "estrellas": 1,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2iri.jpg"
+      }
     },
     {
       "entry": "gh:alexbeavs-ps1-ports/wwf-in-your-house-recomp",
@@ -15585,21 +14874,6 @@
       }
     },
     {
-      "entry": "gh:conboiii/mary-kate-and-ashley---magical-mystery-mall---playstation-1-recomp",
-      "nombre": "A of the first PS1 Mary-Kate",
-      "repo": "conboiii/Mary-Kate-and-Ashley---Magical-Mystery-Mall---PlayStation-1-Recomp",
-      "consola": "ps1",
-      "consola_nombre": "PlayStation",
-      "desarrollador": "conboiii",
-      "estado": "playable",
-      "desc": {
-        "en": "A recompilation of the first PS1 Mary-Kate and Ashley game for windows PCs (MAKE SURE YOU INCLUDE YOUR OWN COPY OF THIS GAME!, as it isnt included, Specifically the US version)"
-      },
-      "version": "v1.0",
-      "fecha": "2026-11-03",
-      "estrellas": 0
-    },
-    {
       "entry": "gh:ryah/ata-recomp",
       "nombre": "Aero the Acro-Bat",
       "repo": "Ryah/ATA-Recomp",
@@ -15655,7 +14929,7 @@
       "nombre": "Air Traffic Controller",
       "repo": "KurdtNervanna/AirTrafficController-Port",
       "consola": "other",
-      "consola_nombre": "Atari ST",
+      "consola_nombre": "other",
       "desarrollador": "KurdtNervanna",
       "estado": "playable",
       "desc": {
@@ -15663,7 +14937,10 @@
       },
       "version": "v1.2.0",
       "fecha": "2026-11-06",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co79tt.jpg"
+      }
     },
     {
       "entry": "gh:abdullahtrees/akuji",
@@ -15703,7 +14980,7 @@
     },
     {
       "entry": "gh:alexbeavs-ps1-ports/alundra-2-recomp",
-      "nombre": "Alundra 2",
+      "nombre": "Alundra 2: A New Legend Begins",
       "repo": "alexbeavs-ps1-ports/alundra-2-recomp",
       "consola": "ps1",
       "consola_nombre": "PlayStation",
@@ -15714,7 +14991,10 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-11-15",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4py4.jpg"
+      }
     },
     {
       "entry": "gh:gabrielofavero/pixel-recompilation",
@@ -15780,24 +15060,6 @@
       }
     },
     {
-      "entry": "gh:pdromnt/blaze_decomp",
-      "nombre": "Blaze",
-      "repo": "pdromnt/blaze_decomp",
-      "consola": "other",
-      "consola_nombre": "Amiga",
-      "desarrollador": "pdromnt",
-      "estado": "playable",
-      "desc": {
-        "en": "A RE/Decomp of Blaze"
-      },
-      "version": "0.1",
-      "fecha": "2026-10-23",
-      "estrellas": 0,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8cpz.jpg"
-      }
-    },
-    {
       "entry": "gh:omegakatana92/blazing-star-recomp",
       "nombre": "Blazing Star",
       "repo": "omegakatana92/Blazing-Star-Recomp",
@@ -15852,24 +15114,6 @@
       }
     },
     {
-      "entry": "gh:guillaumemonet/breathless-java",
-      "nombre": "Breathless",
-      "repo": "guillaumemonet/breathless-java",
-      "consola": "other",
-      "consola_nombre": "Amiga",
-      "desarrollador": "guillaumemonet",
-      "estado": "playable",
-      "desc": {
-        "en": "Portage en Java / jMonkeyEngine de Breathless (Fields of Vision, 1995), FPS Amiga AGA : raycaster, IA, effets, son et menus reecrits depuis l'assembleur 68k, et verifies contre les donnees d'origine."
-      },
-      "version": "v0.2.2",
-      "fecha": "2026-11-22",
-      "estrellas": 0,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5nso.jpg"
-      }
-    },
-    {
       "entry": "gh:alexbeavs-ps1-ports/broken-sword-the-shadow-of-the-templars-recomp",
       "nombre": "Broken Sword: The Shadow of the Templars",
       "repo": "alexbeavs-ps1-ports/broken-sword-the-shadow-of-the-templars-recomp",
@@ -15885,6 +15129,18 @@
       "estrellas": 0,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7kt0.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-6a90ad5542ab",
+      "nombre": "Cadence of Hyrule: Crypt of the NecroDancer Featuring the Legend of Zelda",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob88s.jpg"
       }
     },
     {
@@ -15942,21 +15198,6 @@
       }
     },
     {
-      "entry": "gh:mstan/cdimenurecomp",
-      "nombre": "CD-i Menu",
-      "repo": "mstan/CDiMenuRecomp",
-      "consola": "other",
-      "consola_nombre": "Philips CD-i",
-      "desarrollador": "mstan",
-      "estado": "experimental",
-      "desc": {
-        "en": "CD-i Menu Recomp standalone system-menu consumer"
-      },
-      "version": "v0.2.1",
-      "fecha": "2026-12-07",
-      "estrellas": 0
-    },
-    {
       "entry": "gh:alexbeavs-ps1-ports/chase-the-express-recomp",
       "nombre": "Chase the Express",
       "repo": "alexbeavs-ps1-ports/chase-the-express-recomp",
@@ -15972,22 +15213,19 @@
       "estrellas": 0
     },
     {
-      "entry": "gh:mrpotatostealer/chosen",
-      "nombre": "Chosen",
-      "repo": "MrPotatoStealer/Chosen",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "MrPotatoStealer",
+      "entry": "gh:omegakatana92/ironclad-recomp",
+      "nombre": "Choutetsu Brikin'ger / Iron Clad",
+      "repo": "omegakatana92/Ironclad-Recomp",
+      "consola": "other",
+      "consola_nombre": "Arcade",
+      "desarrollador": "omegakatana92",
       "estado": "playable",
       "desc": {
-        "en": "Blood (1997) rebuilt in Godot: Blood's own levels, classic or enhanced with fog, weather, dynamic lights and HDR, plus Chosen Forge, a modern map editor. Needs your own copy of Blood."
+        "en": "Native static recompilation of Choutetsu Brikin'ger / Iron Clad (Neo Geo, 1996) for Windows and Steam Deck, built on neogeorecomp. 100% native 68000-to-C code, 0 verify mismatches, byte-identical frames. Game ROMs and Neo Geo BIOS are NOT included - supply your own legally obtained dumps."
       },
       "version": "v0.1.0",
-      "fecha": "2026-11-17",
-      "estrellas": 0,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob74t.jpg"
-      }
+      "fecha": "2026-10-26",
+      "estrellas": 0
     },
     {
       "entry": "gh:guillaumemonet/citadel-java",
@@ -16004,7 +15242,7 @@
       "fecha": "2026-10-19",
       "estrellas": 0,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob7d1.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3gse.jpg"
       }
     },
     {
@@ -16170,6 +15408,24 @@
       }
     },
     {
+      "entry": "gh:omegakatana92/dragon-warrior-i-ii-recomp",
+      "nombre": "Dragon Warrior I & II",
+      "repo": "omegakatana92/Dragon-Warrior-I-II-Recomp",
+      "consola": "gb",
+      "consola_nombre": "Game Boy",
+      "desarrollador": "omegakatana92",
+      "estado": "playable",
+      "desc": {
+        "en": "A fan-made recompilation of Dragon Warrior I & II for Game Boy Color. Requires the user's own legally obtained ROM. No copyrighted ROM or Enix/Square Enix assets are included. Supports fullscreen with Alt+Enter, keyboard controls, and community contributions. Switch 2 support may be considered."
+      },
+      "version": "recomp",
+      "fecha": "2026-08-28",
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6s79.jpg"
+      }
+    },
+    {
       "entry": "gh:alexbeavs-ps1-ports/duke-nukem-total-meltdown-recomp",
       "nombre": "Duke Nukem: Total Meltdown",
       "repo": "alexbeavs-ps1-ports/duke-nukem-total-meltdown-recomp",
@@ -16207,7 +15463,7 @@
     },
     {
       "entry": "gh:omegakatana92/dungeons-and-dragons-shadow-over-mystara-recomp",
-      "nombre": "Dungeons & Dragons: Shadow over Mystara",
+      "nombre": "Dungeons",
       "repo": "omegakatana92/Dungeons-and-Dragons-Shadow-over-Mystara-Recomp",
       "consola": "other",
       "consola_nombre": "Arcade",
@@ -16220,7 +15476,7 @@
       "fecha": "2026-10-23",
       "estrellas": 0,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc7nb.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2flp.jpg"
       }
     },
     {
@@ -16275,24 +15531,6 @@
       "estrellas": 0,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4hhf.jpg"
-      }
-    },
-    {
-      "entry": "gh:guillaumemonet/fears-java",
-      "nombre": "Fears",
-      "repo": "guillaumemonet/fears-java",
-      "consola": "other",
-      "consola_nombre": "Amiga",
-      "desarrollador": "guillaumemonet",
-      "estado": "playable",
-      "desc": {
-        "en": "Portage Java / jMonkeyEngine 3.9 de Fears (Amiga AGA, 1995) : moteur réécrit depuis l'assembleur 68k, rendu 3D, données extraites des disquettes d'origine"
-      },
-      "version": "v0.1.1",
-      "fecha": "2026-11-26",
-      "estrellas": 0,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3gp9.jpg"
       }
     },
     {
@@ -16422,6 +15660,42 @@
       }
     },
     {
+      "entry": "gh:nsw-525691dba511",
+      "nombre": "Fire Emblem Engage",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc5d3.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-7eed762b9992",
+      "nombre": "Fire Emblem Warriors",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co24h8.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-545d9e56a8a4",
+      "nombre": "Fire Emblem: Three Houses",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "experimental",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1n8t.jpg"
+      }
+    },
+    {
       "entry": "gh:madix3/fnfever-frenzy-recomp",
       "nombre": "Friday Night Fever: Frenzy",
       "repo": "MadiX3/FNFever-Frenzy-Recomp",
@@ -16491,24 +15765,6 @@
       "estrellas": 0
     },
     {
-      "entry": "gh:m-abdul-kareem/genesisrecomp",
-      "nombre": "Genesis",
-      "repo": "M-Abdul-Kareem/GenesisRecomp",
-      "consola": "megadrive",
-      "consola_nombre": "Mega Drive",
-      "desarrollador": "M-Abdul-Kareem",
-      "estado": "playable",
-      "desc": {
-        "en": "Mega Drive game player that translates the game’s CPU code to native code. Bring your own games."
-      },
-      "version": "v0.1.0",
-      "fecha": "2026-11-07",
-      "estrellas": 0,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1uqr.jpg"
-      }
-    },
-    {
       "entry": "gh:omegakatana92/gigawing-recomp-",
       "nombre": "Giga Wing",
       "repo": "omegakatana92/Gigawing-Recomp-",
@@ -16527,19 +15783,22 @@
       }
     },
     {
-      "entry": "gh:samioan/blood-plus-remastered",
-      "nombre": "Glu Mobile's J2ME phone game based",
-      "repo": "samioan/blood-plus-remastered",
+      "entry": "gh:voodatari/gods-atari-recomp",
+      "nombre": "Gods",
+      "repo": "voodatari/Gods-Atari-Recomp",
       "consola": "other",
-      "consola_nombre": "Celular",
-      "desarrollador": "samioan",
+      "consola_nombre": "Atari ST",
+      "desarrollador": "voodatari",
       "estado": "playable",
       "desc": {
-        "en": "Blood+, remastered for Windows. A native PC port of Glu Mobile's J2ME phone game based on the anime, with widescreen, high frame rates and gamepad support. Bring your own .jar."
+        "en": "Native Windows and Linux port of Gods (Atari ST), statically recompiled from 68000 to C: widened 16:9 view, smooth 60 fps, Atari ST or Amiga sound and graphics, save states, gamepad. Needs your own game disks."
       },
       "version": "v1.0.0",
       "fecha": "2026-12-08",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa6vh.jpg"
+      }
     },
     {
       "entry": "gh:br1anelsnow/guitar-hero-metallica-recomp",
@@ -16641,21 +15900,6 @@
       }
     },
     {
-      "entry": "gh:9je/hollow-knight-melee",
-      "nombre": "Hollow Knight",
-      "repo": "9je/hollow-knight-melee",
-      "consola": "other",
-      "consola_nombre": "other",
-      "desarrollador": "9je",
-      "estado": "experimental",
-      "desc": {
-        "en": "Play Hollow Knight as Super Smash Bros. Melee characters, running Melee's own recompiled code"
-      },
-      "version": "v0.2.56",
-      "fecha": "2026-10-19",
-      "estrellas": 0
-    },
-    {
       "entry": "gh:raidouxiv1/hot-wheel-s-turbo-racing-pc",
       "nombre": "Hot Wheels Turbo Racing",
       "repo": "RaidouXIV1/Hot-Wheel-s-Turbo-Racing-PC",
@@ -16674,21 +15918,18 @@
       }
     },
     {
-      "entry": "gh:omegakatana92/ironclad-recomp",
-      "nombre": "Ironclad",
-      "repo": "omegakatana92/Ironclad-Recomp",
-      "consola": "other",
-      "consola_nombre": "Arcade",
-      "desarrollador": "omegakatana92",
-      "estado": "playable",
-      "desc": {
-        "en": "Native static recompilation of Choutetsu Brikin'ger / Iron Clad (Neo Geo, 1996) for Windows and Steam Deck, built on neogeorecomp. 100% native 68000-to-C code, 0 verify mismatches, byte-identical frames. Game ROMs and Neo Geo BIOS are NOT included - supply your own legally obtained dumps."
-      },
-      "version": "v0.1.0",
-      "fecha": "2026-10-26",
+      "entry": "gh:2002-source/inazumaelevenrecomp",
+      "nombre": "Inazuma Eleven",
+      "repo": "2002-source/InazumaElevenRecomp",
+      "consola": "nds",
+      "consola_nombre": "Nintendo DS",
+      "desarrollador": "2002-source",
+      "estado": "experimental",
+      "version": "v2.0.1-alpha",
+      "fecha": "2026-12-01",
       "estrellas": 0,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co91oi.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2ukm.jpg"
       }
     },
     {
@@ -16711,7 +15952,7 @@
     },
     {
       "entry": "gh:sp00nznet/johnny-recomp",
-      "nombre": "Johnny",
+      "nombre": "Johnny Castaway",
       "repo": "sp00nznet/johnny-recomp",
       "consola": "pc",
       "consola_nombre": "PC",
@@ -16722,10 +15963,7 @@
       },
       "version": "v0.1.0",
       "fecha": "2026-11-21",
-      "estrellas": 0,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/knahx0os2mhnuye2zbqy.jpg"
-      }
+      "estrellas": 0
     },
     {
       "entry": "gh:screambl00dyg0re/eoh-pc-releases",
@@ -16760,7 +15998,7 @@
       "fecha": "2026-11-11",
       "estrellas": 0,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8hai.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3sjc.jpg"
       }
     },
     {
@@ -16779,6 +16017,42 @@
       "estrellas": 0,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6wpd.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-e21f972436ad",
+      "nombre": "Kid Icarus: Uprising",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9me.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-0f96db7a1efd",
+      "nombre": "Kirby Star Allies",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8ezz.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-f2802a77aaeb",
+      "nombre": "Kirby's Dream Land",
+      "consola": "switch2",
+      "consola_nombre": "Nintendo Switch 2",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3ffy.jpg"
       }
     },
     {
@@ -16833,24 +16107,6 @@
       "estrellas": 0
     },
     {
-      "entry": "gh:liezy/recomp-library",
-      "nombre": "Library",
-      "repo": "Liezy/recomp-library",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "Liezy",
-      "estado": "playable",
-      "desc": {
-        "en": "Biblioteca pessoal de jogos para Windows, feita com Python e PySide6."
-      },
-      "version": "v0.1.0",
-      "fecha": "2026-11-17",
-      "estrellas": 0,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co26qd.jpg"
-      }
-    },
-    {
       "entry": "gh:aitorcachero/lufia-i-recomp",
       "nombre": "Lufia & the Fortress of Doom",
       "repo": "aitorcachero/Lufia-I-Recomp",
@@ -16866,6 +16122,36 @@
       "estrellas": 0,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobu07.jpg"
+      }
+    },
+    {
+      "entry": "gh:omegakatana92/lufia-the-legend-returns-recomp",
+      "nombre": "Lufia: The Legend Returns",
+      "repo": "omegakatana92/Lufia-The-Legend-Returns-Recomp",
+      "consola": "gb",
+      "consola_nombre": "Game Boy",
+      "desarrollador": "omegakatana92",
+      "estado": "playable",
+      "desc": {
+        "en": "A fan-made recompilation of Lufia: The Legend Returns for Game Boy Color. Requires the user's own legally obtained ROM. No copyrighted ROM or game assets are included. Supports fullscreen with Alt+Enter, keyboard controls, and community contributions. Switch 2 support may be considered."
+      },
+      "version": "recomp",
+      "fecha": "2026-08-26",
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2mkb.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-054350c5664a",
+      "nombre": "Luigi's Mansion 2 HD",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod4g7.jpg"
       }
     },
     {
@@ -16917,6 +16203,18 @@
       "estrellas": 0
     },
     {
+      "entry": "gh:nsw-812893552002",
+      "nombre": "Mario Strikers: Battle League",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "experimental",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co83vf.jpg"
+      }
+    },
+    {
       "entry": "gh:vrildox-coluan/warofthegemsrecomp",
       "nombre": "Marvel Super Heroes in War of the Gems",
       "repo": "VrilDox-Coluan/WarOfTheGemsRecomp",
@@ -16932,6 +16230,24 @@
       "estrellas": 0,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3b7l.jpg"
+      }
+    },
+    {
+      "entry": "gh:conboiii/mary-kate-and-ashley---magical-mystery-mall---playstation-1-recomp",
+      "nombre": "Mary-Kate & Ashley: Crush Course",
+      "repo": "conboiii/Mary-Kate-and-Ashley---Magical-Mystery-Mall---PlayStation-1-Recomp",
+      "consola": "ps1",
+      "consola_nombre": "PlayStation",
+      "desarrollador": "conboiii",
+      "estado": "playable",
+      "desc": {
+        "en": "A recompilation of the first PS1 Mary-Kate and Ashley game for windows PCs (MAKE SURE YOU INCLUDE YOUR OWN COPY OF THIS GAME!, as it isnt included, Specifically the US version)"
+      },
+      "version": "v1.0",
+      "fecha": "2026-11-03",
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/codki1.jpg"
       }
     },
     {
@@ -17019,7 +16335,10 @@
       },
       "version": "v0.3.4",
       "fecha": "2026-11-19",
-      "estrellas": 0
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/codq2h.jpg"
+      }
     },
     {
       "entry": "gh:omegakatana92/mobile-suit-gundam---version-2.0-recomp",
@@ -17058,6 +16377,21 @@
       }
     },
     {
+      "entry": "gh:guillaumemonet/fears-java",
+      "nombre": "MonkeyEngine 3.9 de Fears",
+      "repo": "guillaumemonet/fears-java",
+      "consola": "other",
+      "consola_nombre": "Amiga",
+      "desarrollador": "guillaumemonet",
+      "estado": "playable",
+      "desc": {
+        "en": "Portage Java / jMonkeyEngine 3.9 de Fears (Amiga AGA, 1995) : moteur réécrit depuis l'assembleur 68k, rendu 3D, données extraites des disquettes d'origine"
+      },
+      "version": "v0.1.1",
+      "fecha": "2026-11-26",
+      "estrellas": 0
+    },
+    {
       "entry": "gh:musicman3569/monuments-of-mars-sdl",
       "nombre": "Monuments of Mars",
       "repo": "musicman3569/monuments-of-mars-sdl",
@@ -17076,39 +16410,15 @@
       }
     },
     {
-      "entry": "gh:ihor-ihorevych/hp2ps2recomp",
-      "nombre": "Native",
-      "repo": "Ihor-Ihorevych/hp2ps2recomp",
-      "consola": "other",
-      "consola_nombre": "Atari Jaguar",
-      "desarrollador": "Ihor-Ihorevych",
+      "entry": "gh:nsw-0ad4c62f80ff",
+      "nombre": "Moon Dancer",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
       "estado": "experimental",
-      "desc": {
-        "en": "Read the repo name xD"
-      },
-      "version": "toolchain-llvm20.1.8-ndk28.2",
-      "fecha": "2026-11-19",
       "estrellas": 0,
+      "sin_enlace": true,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co76r3.jpg"
-      }
-    },
-    {
-      "entry": "gh:justakidman99-glitch/nba2k7-recomp-",
-      "nombre": "NBA 2K7",
-      "repo": "justakidman99-glitch/nba2k7-recomp-",
-      "consola": "ps2",
-      "consola_nombre": "PlayStation 2",
-      "desarrollador": "justakidman99-glitch",
-      "estado": "playable",
-      "desc": {
-        "en": "i made this recomp with ai its a ps2 game for nba2k7 with the 2026 roster "
-      },
-      "version": "2k",
-      "fecha": "2026-11-01",
-      "estrellas": 0,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6sy3.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ljr.jpg"
       }
     },
     {
@@ -17130,19 +16440,16 @@
       }
     },
     {
-      "entry": "gh:vanartechlab/high-speed-4",
-      "nombre": "NFS High Stakes",
-      "repo": "VanarTechlab/High-Speed-4",
-      "consola": "ps1",
-      "consola_nombre": "PlayStation",
-      "desarrollador": "VanarTechlab",
+      "entry": "gh:nsw-ac0dcc42daf7",
+      "nombre": "New Pokémon Snap",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
       "estado": "playable",
-      "desc": {
-        "en": "High Speed 4: port nativo para PC de NFS High Stakes (PS1) con PSXRecomp. Necesitas tu propio disco."
-      },
-      "version": "v0.8",
-      "fecha": "2026-11-18",
-      "estrellas": 0
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2oil.jpg"
+      }
     },
     {
       "entry": "gh:guillaumemonet/nibbynibble-java",
@@ -17161,7 +16468,7 @@
     },
     {
       "entry": "gh:omegakatana92/ninja-masters-recomp",
-      "nombre": "Ninja Masters",
+      "nombre": "Ninja Master's: Haou Ninpou-ko",
       "repo": "omegakatana92/Ninja-Masters-Recomp",
       "consola": "other",
       "consola_nombre": "Arcade",
@@ -17174,22 +16481,43 @@
       "fecha": "2026-10-27",
       "estrellas": 0,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobt2b.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobsrv.jpg"
       }
     },
     {
-      "entry": "gh:zaxaerith/pilotwingsrecomp",
-      "nombre": "Pilotwings",
-      "repo": "Zaxaerith/PilotwingsRecomp",
-      "consola": "snes",
-      "consola_nombre": "Super Nintendo",
-      "desarrollador": "Zaxaerith",
-      "estado": "experimental",
-      "version": "v0.1.0-preview",
-      "fecha": "2026-10-25",
+      "entry": "gh:nsw-6cda8d751a3f",
+      "nombre": "Paper Mario: The Origami King",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
       "estrellas": 0,
+      "sin_enlace": true,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5iq5.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob89j.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-57201773e911",
+      "nombre": "Paper Mario: The Thousand-Year Door",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "experimental",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9xy.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-9ba8418d3b60",
+      "nombre": "Pikmin 4",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba9h.jpg"
       }
     },
     {
@@ -17206,6 +16534,18 @@
       "version": "v0.1.2",
       "fecha": "2026-11-21",
       "estrellas": 0
+    },
+    {
+      "entry": "gh:nsw-e030b1d014cc",
+      "nombre": "Pokémon Legends: Arceus",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3d03.jpg"
+      }
     },
     {
       "entry": "gh:omegakatana92/-power-instinct-matrimelee-recomp",
@@ -17241,24 +16581,6 @@
       "estrellas": 0,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4u08.jpg"
-      }
-    },
-    {
-      "entry": "gh:samioan/pop-sot-j2me-remastered",
-      "nombre": "Prince of Persia: The Sands of Time",
-      "repo": "samioan/pop-sot-j2me-remastered",
-      "consola": "other",
-      "consola_nombre": "Celular",
-      "desarrollador": "samioan",
-      "estado": "playable",
-      "desc": {
-        "en": "Prince of Persia: The Sands of Time, remastered for Windows. A native PC port of the 2003 J2ME phone game with widescreen, high frame rates and gamepad support. Bring your own .jar."
-      },
-      "version": "v1.0.0",
-      "fecha": "2026-11-19",
-      "estrellas": 0,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4t8l.jpg"
       }
     },
     {
@@ -17438,7 +16760,7 @@
       "fecha": "2026-10-26",
       "estrellas": 0,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coakx1.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1w2m.jpg"
       }
     },
     {
@@ -17550,24 +16872,6 @@
       }
     },
     {
-      "entry": "gh:joyrider3774/rubido_aka",
-      "nombre": "Rubido",
-      "repo": "joyrider3774/rubido_aka",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "joyrider3774",
-      "estado": "playable",
-      "desc": {
-        "en": "A little chinese checkers or solitaire game with four difficulties for gamebuino aka, ported from the gp2x version"
-      },
-      "version": "v1.0.0",
-      "fecha": "2026-10-30",
-      "estrellas": 0,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8wiy.jpg"
-      }
-    },
-    {
       "entry": "gh:dwindles/sr4re",
       "nombre": "Saints Row IV",
       "repo": "dwindles/sr4re",
@@ -17658,6 +16962,18 @@
       }
     },
     {
+      "entry": "gh:nsw-45ea13d1b0bc",
+      "nombre": "Shadow Fight 2",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8732.jpg"
+      }
+    },
+    {
       "entry": "gh:acgnnsj/shin-hayarigami-recomp",
       "nombre": "Shin Hayarigami",
       "repo": "ACGNnsj/shin-hayarigami-recomp",
@@ -17709,24 +17025,6 @@
       }
     },
     {
-      "entry": "gh:samioan/soul-of-darkness-remastered",
-      "nombre": "Soul of Darkness",
-      "repo": "samioan/soul-of-darkness-remastered",
-      "consola": "other",
-      "consola_nombre": "Celular",
-      "desarrollador": "samioan",
-      "estado": "playable",
-      "desc": {
-        "en": "Soul of Darkness, remastered for Windows. A native PC port of Gameloft's 2010 J2ME action platformer, decompiled and verified against the original bytecode, with widescreen, high frame rates, gamepad support and levelled music. Bring your own game file."
-      },
-      "version": "v1.0.1",
-      "fecha": "2026-11-18",
-      "estrellas": 0,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/ttk93kp1vrnbznt7cuxn.jpg"
-      }
-    },
-    {
       "entry": "gh:sp00nznet/spacebucks-recomp",
       "nombre": "Space Bucks",
       "repo": "sp00nznet/spacebucks-recomp",
@@ -17746,7 +17044,7 @@
     },
     {
       "entry": "gh:sp00nznet/sq1-recomp",
-      "nombre": "Space Quest 1+2+3",
+      "nombre": "Space Quest I: Roger Wilco in the Sarien Encounter",
       "repo": "sp00nznet/sq1-recomp",
       "consola": "pc",
       "consola_nombre": "PC",
@@ -17759,7 +17057,7 @@
       "fecha": "2026-12-05",
       "estrellas": 0,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5v6x.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5vat.jpg"
       }
     },
     {
@@ -17811,6 +17109,30 @@
       }
     },
     {
+      "entry": "gh:nsw-0ce80a0b14a8",
+      "nombre": "Super Mario 3D World + Bowser's Fury",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobb2d.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-6d0fa8367298",
+      "nombre": "Super Mario RPG",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba9n.jpg"
+      }
+    },
+    {
       "entry": "gh:alexbeavs-ps1-ports/super-pang-collection-recomp",
       "nombre": "Super Pang Collection",
       "repo": "alexbeavs-ps1-ports/super-pang-collection-recomp",
@@ -17824,6 +17146,24 @@
       "version": "v0.1.0",
       "fecha": "2026-11-15",
       "estrellas": 0
+    },
+    {
+      "entry": "gh:omegakatana92/super-robot-pinball-recomp",
+      "nombre": "Super Robot Pinball",
+      "repo": "omegakatana92/Super-Robot-Pinball-Recomp",
+      "consola": "gb",
+      "consola_nombre": "Game Boy",
+      "desarrollador": "omegakatana92",
+      "estado": "playable",
+      "desc": {
+        "en": "A fan-made recompilation of Super Robot Pinball for Game Boy Color. Requires the user's own legally obtained ROM. No copyrighted ROM or game assets are included. Supports fullscreen with Alt+Enter, keyboard controls, and community contributions. Switch 2 support may be considered where possible."
+      },
+      "version": "recomp",
+      "fecha": "2026-08-26",
+      "estrellas": 0,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6s6d.jpg"
+      }
     },
     {
       "entry": "gh:deivid22srk/swat4_android",
@@ -17856,24 +17196,6 @@
       "estrellas": 0,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9rd3.jpg"
-      }
-    },
-    {
-      "entry": "gh:omegakatana92/teleroboxer-recomp",
-      "nombre": "Teleroboxer",
-      "repo": "omegakatana92/Teleroboxer-Recomp",
-      "consola": "other",
-      "consola_nombre": "Virtual Boy",
-      "desarrollador": "omegakatana92",
-      "estado": "experimental",
-      "desc": {
-        "en": "This is a fan made port for the game Teleroboxer for the vb console and users must supply with their own rom and iso."
-      },
-      "version": "v1.0.0",
-      "fecha": "2026-09-15",
-      "estrellas": 0,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9djs.jpg"
       }
     },
     {
@@ -18000,6 +17322,30 @@
       }
     },
     {
+      "entry": "gh:nsw-a210fc9dcf0a",
+      "nombre": "The Legend of Zelda: Ocarina of Time",
+      "consola": "switch2",
+      "consola_nombre": "Nintendo Switch 2",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv5r.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-2d559a52177c",
+      "nombre": "The Legend of Zelda: Tears of the Kingdom - Nintendo Switch 2 Edition",
+      "consola": "switch2",
+      "consola_nombre": "Nintendo Switch 2",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coav5n.jpg"
+      }
+    },
+    {
       "entry": "gh:brandongillespie17-jpg/third-age-pc-recomp",
       "nombre": "The Lord of the Rings: The Third Age",
       "repo": "brandongillespie17-jpg/third-age-pc-recomp",
@@ -18086,7 +17432,7 @@
       "fecha": "2026-11-22",
       "estrellas": 0,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co55oy.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/p5vuom2po4kkcqimwj9k.jpg"
       }
     },
     {
@@ -18105,6 +17451,18 @@
       "estrellas": 0,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9gcs.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-4ae5493759b1",
+      "nombre": "Tokyo Mirage Sessions #FE Encore",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "experimental",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob89u.jpg"
       }
     },
     {
@@ -18177,24 +17535,6 @@
       "estrellas": 0,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7yel.jpg"
-      }
-    },
-    {
-      "entry": "gh:ivicktor1/v8-challenge-recomp",
-      "nombre": "V8 Challenge",
-      "repo": "IVicktor1/V8-Challenge-Recomp",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "IVicktor1",
-      "estado": "experimental",
-      "desc": {
-        "en": "I am uncertain whether this is strictly considered a recompilation; however, I created an executable via Claude that removes the requirement to mount the .ISO and run standard installation."
-      },
-      "version": "V0.1",
-      "fecha": "2026-10-30",
-      "estrellas": 0,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/codkip.jpg"
       }
     },
     {
@@ -18303,24 +17643,6 @@
       }
     },
     {
-      "entry": "gh:littckerqiu/witchspringr-ios",
-      "nombre": "WitchSpring R",
-      "repo": "littckerQiu/witchspringr-ios",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "littckerQiu",
-      "estado": "playable",
-      "desc": {
-        "en": "WitchSpring R (Switch) native port to iOS: game profile, notes, CI pipeline"
-      },
-      "version": "data",
-      "fecha": "2026-10-21",
-      "estrellas": 0,
-      "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co62ot.jpg"
-      }
-    },
-    {
       "entry": "gh:omegakatana92/wolffangrecomp",
       "nombre": "Wolf Fang",
       "repo": "omegakatana92/WolfFangRecomp",
@@ -18393,21 +17715,51 @@
       }
     },
     {
-      "entry": "gh:juancecu26-afk/xenorecomp",
-      "nombre": "Xeno",
-      "repo": "juancecu26-afk/XenoRecomp",
-      "consola": "pc",
-      "consola_nombre": "PC",
-      "desarrollador": "juancecu26-afk",
-      "estado": "experimental",
-      "desc": {
-        "en": "Cedeño Chronicles – Aplicación independiente para Linux y SteamOS, preparada para Steam Deck."
-      },
-      "version": "v1.0.0",
-      "fecha": "2026-10-30",
+      "entry": "gh:nsw-ff259d8c1fff",
+      "nombre": "Xenoblade Chronicles 2: Torna - The Golden Country",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
       "estrellas": 0,
+      "sin_enlace": true,
       "arte": {
-        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co80p9.jpg"
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob8r1.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-1e0319c7b0cd",
+      "nombre": "Xenoblade Chronicles 3",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4ocq.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-ede11b4fb931",
+      "nombre": "Xenoblade Chronicles: Definitive Edition",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob8r4.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-e2067e65a01b",
+      "nombre": "Xenoblade Chronicles: Definitive Edition - Nintendo Switch 2 Edition",
+      "consola": "switch2",
+      "consola_nombre": "Nintendo Switch 2",
+      "estado": "experimental",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc7me.jpg"
       }
     },
     {
@@ -18426,6 +17778,18 @@
       "estrellas": 0,
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3ggu.jpg"
+      }
+    },
+    {
+      "entry": "gh:nsw-c4620f96ab42",
+      "nombre": "Yoshi",
+      "consola": "switch",
+      "consola_nombre": "Nintendo Switch",
+      "estado": "playable",
+      "estrellas": 0,
+      "sin_enlace": true,
+      "arte": {
+        "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6fy4.jpg"
       }
     },
     {
@@ -18463,21 +17827,6 @@
       "arte": {
         "portada": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7yb0.jpg"
       }
-    },
-    {
-      "entry": "gh:despical/oot3d-pc",
-      "nombre": "Zelda: Ocarina of Time 3D",
-      "repo": "Despical/OoT3D-PC",
-      "consola": "other",
-      "consola_nombre": "Nintendo 3DS",
-      "desarrollador": "Despical",
-      "estado": "experimental",
-      "desc": {
-        "en": "Play the 3DS version of Zelda: Ocarina of Time 3D natively on PC with TriAevum v0.6.0-alpha.2b + TopScreen 2.1.1, a setup that works on AMD Radeon GPUs."
-      },
-      "version": "topscreen-2.1.1",
-      "fecha": "2026-11-13",
-      "estrellas": 0
     },
     {
       "entry": "gh:sp00nznet/zork-recomp",
