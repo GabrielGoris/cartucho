@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { badAssetName, consoleFromIgdb, hasGameSignal, inferConsole, outOfScope, riskReason, spamDescriptions, switchOnlyOnIgdb, type RepoInfo } from '../scripts/catalogo-extra-filtros';
+import { badAssetName, bestTitle, cleanName, consoleFromIgdb, dedupe, descTitles, hasGameSignal, inferConsole, outOfScope, riskReason, spamDescriptions, switchOnlyOnIgdb, type RepoInfo } from '../scripts/catalogo-extra-filtros';
 
 const repo = (full: string, description: string | null, extra: Partial<RepoInfo> = {}): RepoInfo =>
   ({ full_name: full, name: full.split('/')[1]!, description, topics: [], stargazers_count: 20, created_at: '2025-01-01T00:00:00Z', owner: { login: full.split('/')[0] }, ...extra });
@@ -94,5 +94,86 @@ describe('catálogo extra: em qualquer língua', () => {
     expect(consoleFromIgdb([{ name: 'PC (Microsoft Windows)' }, { name: 'Xbox 360' }], 'FIFA 10 recomp')).toBe('x360');
     expect(consoleFromIgdb([{ name: 'PC (Microsoft Windows)' }, { name: 'PlayStation' }], 'Crazy Taxi (PC, 2002) recompiled')).toBe('pc');
     expect(consoleFromIgdb([{ name: 'Nintendo Switch' }, { name: 'iOS' }], 'x')).toBeNull();
+  });
+});
+
+describe('catálogo extra: nome do jogo', () => {
+  it('tira recomp, port, console e frases da descrição', () => {
+    expect(cleanName("Disney's Aladdin (SNES")).toBe("Disney's Aladdin");
+    expect(cleanName('Stunt Race FX — Static')).toBe('Stunt Race FX');
+    expect(cleanName('Hagane: The Final Conflict — SNESRecomp Native Port')).toBe('Hagane: The Final Conflict');
+    expect(cleanName('Battle Hunter, Recompiled')).toBe('Battle Hunter');
+    expect(cleanName('Torneko: The Last Hope - native recompilation')).toBe('Torneko: The Last Hope');
+    expect(cleanName('Armored Core: Project Phantasma PSX Recomp')).toBe('Armored Core: Project Phantasma');
+    expect(cleanName('the Japanese version of Super Mario All-Stars')).toBe('Super Mario All-Stars');
+    expect(cleanName('Native PC-Port von Micro Maniacs')).toBe('Micro Maniacs');
+    expect(cleanName('Port nativo para PC de The Grim Adventures of Billy & Mandy')).toBe('The Grim Adventures of Billy & Mandy');
+    expect(cleanName('⚡ It\'s Morphin Time!')).toBe("It's Morphin Time!");
+    expect(cleanName('Jurassic Park: Operation Genesis — Static Recompilation')).toBe('Jurassic Park: Operation Genesis');
+  });
+
+  it('separa nome de repositório grudado', () => {
+    expect(cleanName('SuperMarioWorld2YoshisIslandRecomp', true)).toBe('Super Mario World 2 Yoshis Island');
+    expect(cleanName('ToyStory2Recomp', true)).toBe('Toy Story 2');
+    expect(cleanName('legend-of-legaia-re', true)).toBe('Legend Of Legaia');
+    expect(cleanName('Blackthorne-SNES-Recomp', true)).toBe('Blackthorne');
+  });
+
+  it('acha o jogo no meio da descrição', () => {
+    expect(descTitles("Static recompilation of the SNES game Magical Pop'n into a native Windows game, built from your own ROM")[0]).toBe("Magical Pop'n");
+    expect(descTitles('Midnight Club Street Racing PS2 Recomp built using ps2-native-recomp')[0]).toBe('Midnight Club Street Racing');
+    expect(descTitles('Native PC port of Super Smash Bros. Brawl (static recompilation)')[0]).toBe('Super Smash Bros. Brawl');
+    expect(descTitles('Recompilación nativa de Mario Bros. (1983) para Windows mediante NESRecomp.')[0]).toBe('Mario Bros.');
+    expect(descTitles('WhiteRecomp: builds FINAL FANTASY XIII from your Steam copy')[0]).toBe('FINAL FANTASY XIII');
+  });
+
+  it('prefere o nome que bate com o repositório e recusa frase solta', () => {
+    expect(bestTitle(['Multiplatform', 'Silent Hill 1'], 'sh1pc')).toBe('Silent Hill 1');
+    expect(bestTitle(['Experimental PS2-to-Windows'], 'x')).toBeNull();
+    expect(bestTitle([], 'SuperMarioKartRecomp')).toBe('Super Mario Kart');
+  });
+
+  it('junta o mesmo jogo de repositórios diferentes e o que já está no Recompendium', () => {
+    const e = (nombre: string, estrellas: number, consola = 'ps1') => ({ nombre, estrellas, consola });
+    expect(dedupe([e('Team Buddies', 3), e('Team Buddies', 9), e('Metal Slug X', 1, 'other')], new Set(['other:metalslugx'])))
+      .toEqual([e('Team Buddies', 9)]);
+  });
+});
+
+describe('catálogo extra: o que não é um jogo para PC', () => {
+  it('port feito para console, navegador ou portátil', () => {
+    expect(outOfScope(repo('jajdp/dkc1-xbox', 'Run the DKC1Recomp static recompilation of Donkey Kong Country on an Xbox Series in Developer Mode'))).toBe('fora do pc');
+    expect(outOfScope(repo('a/b', 'Need for Speed: Underground (Xbox), statically recompiled for PS5.'))).toBe('fora do pc');
+    expect(outOfScope(repo('cmyksoda/Bird-and-Beans-GX', 'Native Wii port of Bird & Beans / Pyoro (DSiWare)'))).toBe('fora do pc');
+    expect(outOfScope(repo('lamb2k/re4dc', 'Work-in-progress Resident Evil 4 port for Sega Dreamcast'))).toBe('fora do pc');
+    expect(outOfScope(repo('itzzace/gta4-web', 'GTA IV (Xbox 360) in the browser: recompiled to WebAssembly'))).toBe('fora do pc');
+    expect(outOfScope(repo('a/sfiii-native', 'Shining Force III Recomp: experimental native PC port for Sega Saturn Scenarios 1-3'))).toBeNull();
+    expect(outOfScope(repo('a/everybodys-golf-ps4-pc-port', "Everybody's Golf PS4 port for Windows PC, playable"))).toBeNull();
+  });
+
+  it('ferramentas, conversores genéricos e mods de outro recomp', () => {
+    expect(outOfScope(repo('N64Recomp/N64Recomp', 'Tool to statically recompile N64 games into native executables'))).toBe('ferramenta');
+    expect(outOfScope(repo('plaught-armor/ps-recomp', 'Play PS1 and PS2 discs as native programs or in a browser tab'))).toBe('ferramenta');
+    expect(outOfScope(repo('Bloxybeans/SNES-Recompiler-Project', 'i do not have the mental capacity to fix this'))).toBe('ferramenta');
+    expect(outOfScope(repo('jajdp/sfex2p-es', 'Spanish menus for Street Fighter EX2 Plus on PSXRecomp'))).toBe('mod');
+    expect(outOfScope(repo('MadeinTaly/gen1recomp-groovy-palette-frames', 'Thirty more COLORS palettes for Gen1Recomp'))).toBe('mod');
+    expect(outOfScope(repo('a/Shadow-Hearts-Nocturne', 'Native PS1/PS2 static recompilation. Runs from your legally owned disc.iso backups.'))).toBeNull();
+    expect(outOfScope(repo('a/JSRF-PAL-Recomp', 'Unofficial native Windows port of Jet Set Radio Future (Xbox) — XDK 4134 support for Xbox XBE Recomp.'))).toBeNull();
+    expect(riskReason(repo('bloodbornepcport/BloodBorne-PC', 'BloodBorne PC port runs native CUSA03173 x86-64 code'), NOW)).toBe('golpe');
+  });
+
+  it('console certo: o que aparece primeiro na descrição, sem confundir Genesis nem XBLA', () => {
+    expect(inferConsole(repo('SlickAmogus/sh1pc', 'Port based on PSX decompilation of Silent Hill 1', { topics: ['n64'] }))).toBe('ps1');
+    expect(inferConsole(repo('cpressland/jpog-recomp', 'Jurassic Park: Operation Genesis Recomp'))).toBeNull();
+    expect(inferConsole(repo('a/b', 'The Fancy Pants Adventures (Xbox Live Arcade) recompiled'))).toBe('x360');
+    expect(inferConsole(repo('a/b', 'The original Xbox 360 version of Lollipop Chainsaw, recompiled'))).toBe('x360');
+    expect(inferConsole(repo('alexbeavs-ps1-ports/diablo-recomp', 'Diablo static recompilation setup project'))).toBe('ps1');
+  });
+
+  it('pelo IGDB, fica com a plataforma do lançamento original', () => {
+    const y = (n: number) => Date.UTC(n, 5, 1) / 1000;
+    expect(consoleFromIgdb([{ name: 'PlayStation 3' }, { name: 'PlayStation' }], 'Spyro', [{ date: y(2009), platform: { name: 'PlayStation 3' } }, { date: y(1998), platform: { name: 'PlayStation' } }])).toBe('ps1');
+    expect(consoleFromIgdb([{ name: 'PlayStation 3' }, { name: 'PlayStation' }], 'Spyro')).toBe('ps1');
+    expect(consoleFromIgdb([], 'Doom', [{ date: y(1993), platform: { name: 'PC (Microsoft Windows)' } }, { date: y(1994), platform: { name: 'Sega 32X' } }])).toBe('pc');
   });
 });

@@ -9,6 +9,7 @@ const CATALOG = process.env.CARTUCHO_CATALOG_URL || 'https://recompendium.com/un
 const UA = 'Cartucho/1.0 (https://github.com/GabrielGoris/cartucho)';
 const DAY = 86400_000, KEEP_FOUND = 30 * DAY, KEEP_MISSING = 7 * DAY;
 const MAX = Number(process.env.NOTAS_MAX || 3000), PAUSE = Number(process.env.NOTAS_PAUSE ?? 150);
+const STARTED = Date.now(), BUDGET_MS = Number(process.env.NOTAS_MINUTES || 40) * 60_000;
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const TWITCH_ID = process.env.TWITCH_CLIENT_ID ?? '', TWITCH_SECRET = process.env.TWITCH_CLIENT_SECRET ?? '';
@@ -86,7 +87,7 @@ for (const e of allEntradas) {
   const needTtb = !!token && (!old?.zt || old.zv !== ZV || now - old.zt >= (old.z ? KEEP_TTB : KEEP_MISSING));
   const needCover = !!token && !e.arte?.portada && old?.c === undefined;
   if (!needScore && !needTtb && !needCover) { out.jogos[e.entry] = old!; kept++; continue; }
-  if (asked >= MAX) { if (old) out.jogos[e.entry] = old; continue; }
+  if (asked >= MAX || Date.now() - STARTED > BUDGET_MS) { if (old) out.jogos[e.entry] = old; continue; }
   asked++;
   const cid = toConsoleId(e.consola), platform = artPlatform(cid, e.consola_nombre ?? e.consola ?? 'Outros');
   try {

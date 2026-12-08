@@ -22,7 +22,17 @@
     "tsubami8/MHGU-Type5",
     "nicoSWD/psyq-sdk",
     "StreamItAllGit/reCart",
-    "DuarttBR/RGARAGE-HUB-Releases"
+    "DuarttBR/RGARAGE-HUB-Releases",
+    "nour9264/Cosmic-Recomp-work",
+    "MiniLangProject/MiniDoom",
+    "OpenRBX-org/RBXDecomp",
+    "2003scape/rsc-c",
+    "nvd123-YT/3DSClassicsRecompiled",
+    "thebabyhippo303/nimbus-recompilation-project",
+    "Frontlier/GravityPort",
+    "blackerking/UrbanRecomp",
+    "IamMrUnemployed/sonic-the-hedgehog-didj-recomp",
+    "Samoe97/ACGC-Desktop"
   ],
   "ajustes": {
     "kelvynzucco/majistic-recomp": {
@@ -36,6 +46,210 @@
     "Buyukcaglar/NFSSE": {
       "nombre": "The Need for Speed: Special Edition",
       "consola": "pc"
+    },
+    "AH64-dll/DeepSea": {
+      "nombre": "The Legend of Zelda: The Wind Waker",
+      "consola": "gc"
+    },
+    "thefixinhixon/RageRecomp": {
+      "nombre": "Primal Rage",
+      "consola": "arcade"
+    },
+    "ch1ppyone/shuffle-recomp": {
+      "nombre": "Sonic Shuffle",
+      "consola": "dreamcast"
+    },
+    "K11MCH1/badman_recompiled": {
+      "nombre": "Holy Invasion of Privacy, Badman! What Did I Do to Deserve This?",
+      "consola": "psp"
+    },
+    "digows/cosmo": {
+      "nombre": "Cosmo's Cosmic Adventure",
+      "consola": "pc"
+    },
+    "AndreKfm/Edict": {
+      "nombre": "Quake",
+      "consola": "pc"
+    },
+    "OMKR/DuckTales-The-Quest-for-Gold-Dos-Recompilation": {
+      "nombre": "DuckTales: The Quest for Gold",
+      "consola": "pc"
+    },
+    "OMKR/DuckTales-The-Quest-for-Gold-Amiga-Recompilation": {
+      "nombre": "DuckTales: The Quest for Gold",
+      "consola": "amiga"
+    },
+    "sp00nznet/jazz-recomp": {
+      "nombre": "Jazz Jackrabbit",
+      "consola": "pc"
+    },
+    "darkuni/chocobo-dungeon-recomp": {
+      "nombre": "Final Fantasy Fables: Chocobo's Dungeon",
+      "consola": "wii"
+    },
+    "arieco57/bo3-recomp": {
+      "nombre": "Call of Duty: Black Ops III",
+      "consola": "x360"
+    },
+    "GenryTheFox0/Project-2099": {
+      "nombre": "Spider-Man: Edge of Time",
+      "consola": "x360"
+    },
+    "PanosK92/sega_gt_online_recompilation": {
+      "nombre": "Sega GT Online",
+      "consola": "xbox"
+    },
+    "hk21x/fightnight2-recomp": {
+      "nombre": "Fight Night Round 2",
+      "consola": "xbox"
+    },
+    "Spaced1127/RPBB-Static-Recomp": {
+      "nombre": "Rocket Power: Beach Bandits",
+      "consola": "gc"
+    },
+    "aoxzh/DigimonBattleChronicleRecomp": {
+      "nombre": "Digimon Rumble Arena 2",
+      "consola": "gc"
+    },
+    "MatyMeatBoy/DynaBroCollection": {
+      "nombre": "Dyna Brothers",
+      "consola": "megadrive"
+    },
+    "cpressland/jpog-recomp": {
+      "nombre": "Jurassic Park: Operation Genesis",
+      "consola": "pc"
+    },
+    "gabbycat4/WarriorsOfTheEternalSunRecomp": {
+      "nombre": "Warriors of the Eternal Sun",
+      "consola": "megadrive"
+    },
+    "Tiptup300/TheNewT64risRecomp": {
+      "nombre": "The New Tetris",
+      "consola": "n64"
+    },
+    "Neguchads/csotn-saturn-recomp": {
+      "nombre": "Castlevania: Symphony of the Night",
+      "consola": "saturn"
+    },
+    "BTr-RJ/SuperMonacoDuo-Remix_Recomp": {
+      "nombre": "Super Monaco GP",
+      "consola": "megadrive"
+    },
+    "artemnikonov/hpengine": {
+      "nombre": "Harry Potter and the Philosopher's Stone",
+      "consola": "pc"
+    },
+    "Andrew-2435/Mega-Man-Zero-1-4-native-recompilation": {
+      "nombre": "Mega Man Zero",
+      "consola": "gb"
+    },
+    "Francesco149/OpenSummoners": {
+      "nombre": "Fortune Summoners",
+      "consola": "pc"
+    },
+    "Francesco149/openrecet": {
+      "nombre": "Recettear: An Item Shop's Tale",
+      "consola": "pc"
+    },
+    "jermspeaks/Persona2Recomp": {
+      "nombre": "Persona 2: Innocent Sin",
+      "consola": "ps1"
+    },
+    "darkuni/trag-recomp": {
+      "nombre": "T.R.A.G.: Mission of Mercy",
+      "consola": "ps1"
+    },
+    "shicharp/nascar-re-rumble": {
+      "nombre": "NASCAR Rumble",
+      "consola": "ps1"
+    },
+    "ZloiKILLER/nfshp2-port-win": {
+      "nombre": "Need for Speed: Hot Pursuit 2",
+      "consola": "ps2"
+    },
+    "lcsmcm/re-adventures-billy-mandy": {
+      "nombre": "The Grim Adventures of Billy & Mandy",
+      "consola": "ps2"
+    },
+    "jcoker85/SR2Recomp": {
+      "nombre": "Smuggler's Run 2: Hostile Territory",
+      "consola": "ps2"
+    },
+    "demonlorddio/Asuras_wrath_recomp": {
+      "nombre": "Asura's Wrath",
+      "consola": "ps3"
+    },
+    "Sifayne/last-raven-recomp": {
+      "nombre": "Armored Core: Last Raven Portable",
+      "consola": "psp"
+    },
+    "guimaraf/haga-sn-recomp": {
+      "nombre": "Hagane: The Final Conflict",
+      "consola": "snes"
+    },
+    "emanuelcnjunior/Mighty-Morphin-Power-Rangers---The-Movie-Recomp": {
+      "nombre": "Mighty Morphin Power Rangers: The Movie",
+      "consola": "snes"
+    },
+    "rages4calm/LagoonSNESRecomp": {
+      "nombre": "Lagoon",
+      "consola": "snes"
+    },
+    "Zaxaerith/SuperMarioWorld2YoshisIslandRecomp": {
+      "nombre": "Super Mario World 2: Yoshi's Island",
+      "consola": "snes"
+    },
+    "guimaraf/yo-Island-snes-recomp": {
+      "nombre": "Super Mario World 2: Yoshi's Island",
+      "consola": "snes"
+    },
+    "BrenninhoTools/Super-Mario-Bros": {
+      "nombre": "Super Mario Bros.",
+      "consola": "nes"
+    },
+    "fabiangreffrath/intenseflow": {
+      "nombre": "Wolfenstein 3D",
+      "consola": "pc"
+    },
+    "G30vamv/MH3U-NativePC": {
+      "nombre": "Monster Hunter 3 Ultimate",
+      "consola": "wiiu"
+    },
+    "kensaiken/TvC-Stars": {
+      "nombre": "Tatsunoko vs. Capcom: Ultimate All-Stars",
+      "consola": "wii"
+    },
+    "JuggyMcNutty/port-ex-machina": {
+      "nombre": "Deus Ex",
+      "consola": "pc"
+    },
+    "Sergey004/FNAF1-Recomp-proj": {
+      "nombre": "Five Nights at Freddy's",
+      "consola": "pc"
+    },
+    "CyberLifeYT/mw2-crossplay": {
+      "nombre": "Call of Duty: Modern Warfare 2",
+      "consola": "x360"
+    },
+    "5C8/sk83_na_m": {
+      "nombre": "Skate 3 (Milestone)",
+      "consola": "x360"
+    },
+    "danny199012/StreetFighter-X-Tekken-Recomp": {
+      "nombre": "Street Fighter X Tekken",
+      "consola": "x360"
+    },
+    "thegh0sts/bourne-conspiracy-x360-recomp": {
+      "nombre": "Robert Ludlum's The Bourne Conspiracy",
+      "consola": "x360"
+    },
+    "AlexXT/Half-Life-2-Xbox-Recomp": {
+      "nombre": "Half-Life 2",
+      "consola": "xbox"
+    },
+    "r2bir2/scda-recomp": {
+      "nombre": "Tom Clancy's Splinter Cell: Double Agent",
+      "consola": "xbox"
     }
   }
 }
