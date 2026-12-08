@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { badAssetName, bestTitle, cleanName, consoleFromIgdb, dedupe, descTitles, hasGameSignal, inferConsole, outOfScope, riskReason, spamDescriptions, switchOnlyOnIgdb, type RepoInfo } from '../scripts/catalogo-extra-filtros';
+import { badAssetName, bestTitle, cleanName, consoleFromIgdb, covers, dedupe, descTitles, nameVariants, hasGameSignal, inferConsole, outOfScope, riskReason, spamDescriptions, switchOnlyOnIgdb, type RepoInfo } from '../scripts/catalogo-extra-filtros';
 
 const repo = (full: string, description: string | null, extra: Partial<RepoInfo> = {}): RepoInfo =>
   ({ full_name: full, name: full.split('/')[1]!, description, topics: [], stargazers_count: 20, created_at: '2025-01-01T00:00:00Z', owner: { login: full.split('/')[0] }, ...extra });
@@ -127,10 +127,11 @@ describe('catálogo extra: nome do jogo', () => {
     expect(descTitles('WhiteRecomp: builds FINAL FANTASY XIII from your Steam copy')[0]).toBe('FINAL FANTASY XIII');
   });
 
-  it('prefere o nome que bate com o repositório e recusa frase solta', () => {
-    expect(bestTitle(['Multiplatform', 'Silent Hill 1'], 'sh1pc')).toBe('Silent Hill 1');
-    expect(bestTitle(['Experimental PS2-to-Windows'], 'x')).toBeNull();
-    expect(bestTitle([], 'SuperMarioKartRecomp')).toBe('Super Mario Kart');
+  it('recusa frase solta e não inventa nome a partir do repositório', () => {
+    expect(bestTitle(['Multiplatform', 'Silent Hill 1'])).toBe('Silent Hill 1');
+    expect(bestTitle(['Experimental PS2-to-Windows'])).toBeNull();
+    expect(bestTitle(['A complete and playable'])).toBeNull();
+    expect(bestTitle([])).toBeNull();
   });
 
   it('junta o mesmo jogo de repositórios diferentes e o que já está no Recompendium', () => {
@@ -175,5 +176,40 @@ describe('catálogo extra: o que não é um jogo para PC', () => {
     expect(consoleFromIgdb([{ name: 'PlayStation 3' }, { name: 'PlayStation' }], 'Spyro', [{ date: y(2009), platform: { name: 'PlayStation 3' } }, { date: y(1998), platform: { name: 'PlayStation' } }])).toBe('ps1');
     expect(consoleFromIgdb([{ name: 'PlayStation 3' }, { name: 'PlayStation' }], 'Spyro')).toBe('ps1');
     expect(consoleFromIgdb([], 'Doom', [{ date: y(1993), platform: { name: 'PC (Microsoft Windows)' } }, { date: y(1994), platform: { name: 'Sega 32X' } }])).toBe('pc');
+  });
+});
+
+describe('catálogo extra: nome confiável', () => {
+  it('acha o jogo antes do console entre parênteses, em "recomp for" e em "builds of"', () => {
+    expect(descTitles('DoDonPachi DaiOuJou (PS2): Byte-Matching Decompilation & PC Port')[0]).toBe('DoDonPachi DaiOuJou');
+    expect(descTitles('Monster Hunter Portable 2nd G (ULJM-05500) native Windows port by static recompilation')[0]).toBe('Monster Hunter Portable 2nd G');
+    expect(descTitles('An unofficial Windows / Linux Recomp for Wacky Races Starring: Dastardly & Muttley built on stuff')[0]).toBe('Wacky Races Starring: Dastardly & Muttley');
+    expect(descTitles('Ready-to-play builds of the Harvest Moon: Back to Nature native port for Windows x64')[0]).toBe('Harvest Moon: Back to Nature');
+    expect(descTitles('TvC Stars: port nativo para PC de Tatsunoko vs. Capcom (Wii) por recompilación')[0]).toBe('Tatsunoko vs. Capcom');
+    expect(descTitles('Native Java version of the Amiga game Nibby Nibble (1993), rewritten')[0]).toBe('Nibby Nibble');
+    expect(descTitles('A recompilation of an Xbox 360 game')).toEqual([]);
+  });
+
+  it('recusa frase que não é nome', () => {
+    expect(bestTitle(['A complete and playable', 'Ready-to-play builds of the Harvest Moon', 'Android game'])).toBeNull();
+  });
+
+  it('variações para o IGDB e conferência do nome oficial', () => {
+    expect(nameVariants('Final Fantasy 7').map(v => v.query)).toContain('Final Fantasy VII');
+    expect(nameVariants('Nba2k7').map(v => v.query)).toContain('Nba 2k7');
+    expect(nameVariants('Eternal Darkness: Bound Souls')).toContainEqual({ query: 'Eternal Darkness', check: 'Eternal Darkness: Bound Souls' });
+    expect(covers('Deep Sea', "SeaWorld Adventure Park: Shamu's Deep Sea Adventures")).toBe(false);
+    expect(covers('LOTR: Return of the King', 'The Lord of the Rings: The Return of the King')).toBe(true);
+  });
+
+  it('ferramentas, servidores, conversores e emuladores ficam de fora', () => {
+    expect(outOfScope(repo('otavix010/otx-motor-ps2', 'Motor de recompilação de PS2 dos ports de PC'))).toBe('ferramenta');
+    expect(outOfScope(repo('emerdg/Recomp-Buoy', 'A complete and interactive script that does everything to recompile any PS1 game'))).toBe('ferramenta');
+    expect(outOfScope(repo('a/dracula-x-pc', 'Emulador dedicado de Akumajou Dracula X (Sega Saturn) para Linux'))).toBe('ferramenta');
+    expect(outOfScope(repo('a/nfsmw-save-converter', 'Experimental NFS Most Wanted Xbox 360 save converter'))).toBe('não é jogo');
+    expect(outOfScope(repo('a/b', 'Static Windows recomp of Beautiful Katamari (Xbox 360). Screen has common emulator glitches fixed'))).toBeNull();
+    expect(outOfScope(repo('a/LagoonSNESRecomp', 'Lagoon Companion: native SNES port for Windows. Bring your own games.'))).toBeNull();
+    expect(outOfScope(repo('a/1vs100', '1 vs 100 Xbox 360 game, ported to PC (windows, linux, mac) and xbox one/series in dev mode'))).toBeNull();
+    expect(riskReason(repo('a/forza', 'Forza Horizon 5 Hack 2026 Mexico Garage Toolkit'), NOW)).toBe('golpe');
   });
 });

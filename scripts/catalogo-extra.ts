@@ -5,7 +5,7 @@ import { CONSOLE_NAME, toConsoleId } from '../src/shared/consoles';
 import { type Asset, githubToken, guessAsset } from '../src/main/ports/github';
 import { artPlatform } from '../src/main/artwork/service';
 import { type IgdbGame, matchIgdb } from '../src/main/artwork/info';
-import { type IgdbRelease, PLATFORM_NAMES, SWITCH_TITLES, badAssetName, bestTitle, cleanName, consoleFromIgdb, dedupe, descTitles, hasGameSignal, inferConsole, looksLikeTitle, outOfScope, riskReason, spamDescriptions, switchOnlyOnIgdb, titleKey } from './catalogo-extra-filtros';
+import { type IgdbRelease, PLATFORM_NAMES, SWITCH_TITLES, badAssetName, bestTitle, cleanName, consoleFromIgdb, covers, dedupe, descTitles, hasGameSignal, inferConsole, looksLikeTitle, nameVariants, outOfScope, riskReason, spamDescriptions, switchOnlyOnIgdb, titleKey } from './catalogo-extra-filtros';
 
 const outFile = process.argv[2] || 'catalogo-extra.json';
 const cacheFile = process.env.CARTUCHO_EXTRA_CACHE || process.argv[3] || '';
@@ -32,7 +32,7 @@ const OWNER_LIMIT = 250, OWNER_PAGES = 3;
 const STARTED = Date.now(), BUDGET_MS = Number(process.env.CARTUCHO_EXTRA_MINUTES || 45) * 60_000;
 const elapsed = () => Date.now() - STARTED;
 const SEARCH_SHARE = 0.35, OWNER_SHARE = 0.6;
-const RULES_V = 2;
+const RULES_V = 3;
 const FRESH_MS = 7 * 86400_000, KEEP_MS = 30 * 86400_000, FORGET_MS = 60 * 86400_000, CORE_RESERVE = 80;
 
 interface Ajuste { nombre?: string; consola?: string; estado?: string }
@@ -107,12 +107,12 @@ async function getIgdbToken() {
 
 type IgdbHit = IgdbGame & { release_dates?: IgdbRelease[] };
 
-async function resolveIgdbGame(title: string, platform: string | null): Promise<IgdbHit | null> {
+async function resolveIgdbGame(title: string, platform: string | null, query = title): Promise<IgdbHit | null> {
   if (!igdbTok) return null;
   const wait = igdbAt + 300 - Date.now();
   if (wait > 0) await sleep(wait);
   igdbAt = Date.now();
-  const q = title.replace(/["\\]/g, ' ').trim();
+  const q = query.replace(/["\\]/g, ' ').trim();
   if (!q) return null;
   try {
     const r = await fetch(`${IGDB}/games`, {
@@ -262,34 +262,29 @@ async function describe(repo: GhRepo, key: string, rel: RelInfo, hint?: string):
     if (out) return { entry: null, motivo: out };
   }
   let consola = aj?.consola ?? inferConsole(repo);
-  const descs = descTitles(repo.description);
-  const fromName = cleanName(repo.name, true);
+  const strong = descTitles(repo.description);
+  const rawReadme = await readmeTitle(repo.full_name);
+  if (!aj && rawReadme && /\b(?:web|browser)\s*$/i.test(rawReadme)) return { entry: null, motivo: 'fora do pc' };
+  const readme = rawReadme ? cleanName(rawReadme, !/\s/.test(rawReadme.trim())) : null;
+  const weak = [readme, cleanName(repo.name, true)];
   let nombre: string | null = aj?.nombre ?? null;
-  let readme: string | null | undefined;
   let portada: string | undefined;
   if (igdbTok) {
     const plat = consola ? artPlatform(toConsoleId(consola), CONSOLE_NAME[toConsoleId(consola)] ?? PLATFORM_NAMES[consola] ?? consola) : null;
-    const tryNames = async (names: (string | null | undefined)[]) => {
-      for (const n of [...new Set(names.filter((x): x is string => !!x && x.length >= 2))]) {
-        const m = await resolveIgdbGame(n, plat);
-        if (m?.name) return m;
-      }
-      return null;
-    };
-    let matched = await tryNames(aj?.nombre ? [aj.nombre] : [...descs.slice(0, 2), fromName]);
-    if (!matched && !aj?.nombre) {
-      readme = await readmeTitle(repo.full_name);
-      if (readme && !descs.includes(readme) && readme !== fromName) matched = await tryNames([readme]);
+    const names = aj?.nombre ? [aj.nombre] : [...strong.slice(0, 3), ...weak];
+    const tries = [...new Map(names.filter((x): x is string => !!x && x.length >= 2).flatMap(nameVariants).map(v => [v.query, v])).values()].slice(0, 7);
+    let matched: IgdbHit | null = null;
+    for (const v of tries) {
+      matched = await resolveIgdbGame(v.check, plat, v.query);
+      if (matched?.name && !covers(v.check, matched.name)) matched = null;
+      if (matched?.name) break;
     }
     if (!aj && switchOnlyOnIgdb(matched?.platforms)) return { entry: null, motivo: 'switch' };
     consola ??= consoleFromIgdb(matched?.platforms, `${repo.name} ${repo.description ?? ''}`, matched?.release_dates) ?? hint ?? null;
     if (!nombre && matched?.name) nombre = matched.name;
     if (matched?.cover?.image_id) portada = `https://images.igdb.com/igdb/image/upload/t_cover_big/${matched.cover.image_id}.jpg`;
   }
-  if (!nombre) {
-    if (readme === undefined && !descs.length) readme = await readmeTitle(repo.full_name);
-    nombre = bestTitle([...descs, readme], repo.name);
-  }
+  if (!nombre) nombre = bestTitle(strong, repo.name);
   consola ??= hint ?? null;
   if (!nombre) return { entry: null, motivo: 'sem título' };
   if (!consola) return { entry: null, motivo: 'sem console' };
@@ -322,11 +317,15 @@ const relOf = (e: Entrada): RelInfo => ({ tag: e.version, date: e.fecha, wip: e.
 
 function tidyLocal(e: Entrada): Entrada | null {
   const repo = asRepo(e);
-  if (ajustes.has(e.repo.toLowerCase())) return e;
+  const aj = ajustes.get(e.repo.toLowerCase());
+  if (aj) {
+    const consola = aj.consola ?? e.consola, cid = toConsoleId(consola);
+    return { ...e, nombre: aj.nombre ?? e.nombre, consola: cid, consola_nombre: cid === 'other' ? PLATFORM_NAMES[consola] ?? e.consola_nombre : CONSOLE_NAME[cid] ?? consola, estado: aj.estado ?? e.estado };
+  }
   if (outOfScope(repo) || riskReason({ ...repo, created_at: undefined })) return null;
   if ((e.consola === 'ps4' || e.consola === 'ps5') && e.estrellas < 20) return null;
   if (e.arte) { const t = cleanName(e.nombre); return looksLikeTitle(t) && t !== e.nombre ? { ...e, nombre: t } : e; }
-  const nombre = bestTitle([...descTitles(repo.description), cleanName(e.nombre), cleanName(e.nombre, true)], repo.name);
+  const nombre = bestTitle(descTitles(repo.description), repo.name);
   return nombre ? { ...e, nombre } : null;
 }
 
@@ -368,7 +367,7 @@ async function main() {
   let redone = 0;
   const redo = async (key: string, item: CacheItem, repo: GhRepo) => {
     const prev = item.entry;
-    if (!prev || item.v === RULES_V || elapsed() > BUDGET_MS) return;
+    if (!prev || item.v === RULES_V || !igdbTok || elapsed() > BUDGET_MS) return;
     try {
       const rel = item.rel ?? relOf(prev);
       const r = await describe(repo, key, rel, prev.consola);
@@ -399,7 +398,7 @@ async function main() {
       try {
         const r = await check(repo, key, old);
         checked++;
-        cache[key] = { pushed: repo.pushed_at ?? '', at: now, seen: now, entry: r.entry, v: RULES_V, ...(r.motivo ? { motivo: r.motivo } : {}), ...(r.etag ? { etag: r.etag } : {}), ...(r.rel !== undefined ? { rel: r.rel } : {}) };
+        cache[key] = { pushed: repo.pushed_at ?? '', at: now, seen: now, entry: r.entry, ...(igdbTok || r.entry ? { v: RULES_V } : {}), ...(r.motivo ? { motivo: r.motivo } : {}), ...(r.etag ? { etag: r.etag } : {}), ...(r.rel !== undefined ? { rel: r.rel } : {}) };
         if (r.entry) entradas.set(key, r.entry); else skip(r.motivo ?? 'outro');
       } catch (e) { console.log(`${repo.full_name}: ${(e as Error).message}`); }
     }

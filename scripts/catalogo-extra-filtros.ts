@@ -19,7 +19,7 @@ const GAME_SIGNAL = new RegExp([
 export const hasGameSignal = (r: Pick<RepoInfo, 'name' | 'description' | 'topics'>) => GAME_SIGNAL.test(text(r));
 
 const SCAM = [
-  /\bgta\s*-?\s*(?:6|vi)\b/i, /\bgtavi\b/i, /\bgta6\b/i, /kytyps5/i, /\bblood\s*borne\b/i,
+  /\bgta\s*-?\s*(?:6|vi)\b/i, /\bgtavi\b/i, /\bgta6\b/i, /kytyps5/i, /\bblood\s*borne\b/i, /\bhack\s+20\d\d\b/i, /\bforza\s+horizon\s+[45]\b/i,
   /\b(?:crack(?:ed)?|keygen|serial\s*key|license\s*key|activator|warez|torrent|free\s+download|full\s+version\s+free)\b/i,
   /\b(?:executor|injector|spoofer|aimbot|wallhack|esp\s+hack|mod\s*menu|cheat\s+(?:engine|menu|tool)|hack\s+tool|trainer|stealer|license\s+bypass)\b/i,
 ];
@@ -52,13 +52,13 @@ const OTHER_TARGET = [
   /(?<!\b(?:pc|windows|linux)\s)\bport\s+for\s+(?:the\s+)?(?:sega\s+)?(?:dreamcast|saturn|n?3ds|wii|psp|ps4|ps5|gamecube)\b/i,
   /\b(?:ported|port)\s+(?:of\s+.{1,60}?\s+)?to\s+(?:the\s+)?(?:new\s+)?(?:nintendo\s+)?(?:playstation\s+vita|ps\s*vita|vita|3ds|wii|saturn|dreamcast|ps4|ps5|psp|xbox\s+series|xbox\s+one|xbox\s*360|r36s|analogue\s+pocket)\b/i,
   /\b(?:for|on)\s+(?:the\s+|an?\s+)?(?:ps5|playstation\s+5|xbox\s+series|xbox\s+one|new\s+nintendo\s+3ds|nintendo\s+3ds|3ds|analogue\s+pocket|r36s)\b/i,
-  /\b(?:openorbis|developer\s+mode|analogue\s+pocket|openfpga|yaul|libogc)\b/i,
+  /\b(?:openorbis|developer\s+mode|dev\s+mode|analogue\s+pocket|openfpga|yaul|libogc)\b/i,
 ];
 const OTHER_TARGET_NAME = /[-_](?:ps5|ps4|xbox|3ds|wii|gx|psp|vita|dc|saturn|360|switch|nx|ps|android|web)[-_]?$/i;
 
 const ADDON = /\b(?:palettes?|menus|mods?|mode|patch|textures?|borders|reloaded|translation|hack)\b[^.]{0,60}\b(?:for|on)\s+(?:[A-Z][\w'!:-]*\s+){0,5}(?:[A-Z]\w*)?Recomp\b|\b(?:mode\s+for|online\s+(?:co-op|lobby|multiplayer)\s+for|online\s+lobby|match\s+relay|performance\s+patch|spanish\s+menus|real\s+16:9|widescreen\s+(?:patch|hack)\s+for)\b|^\W*(?:thirty|\d+)\s+more\b|^\W*online\s+(?:co-op|lobby|multiplayer)\b/i;
-const ADDON_NAME = /(?:^|[-_])(?:mods?|addons?|patch|palette|frames|textures?|widescreen|es|ptbr|pt-br)(?:[-_]|$)|^[a-z0-9]+recomp[-_](?!pc$|port$|native$|linux$|windows$|releases?$)/i;
-const RUNTIME = /^\W*(?:an?\s+)?(?:\S+\s+){0,4}(?:tool|tools|toolkit|toolchain|ide|framework|library|recompiler|decompiler|sdk)\b|^(?:\S+\s+){0,3}(?:games|titles)\s+(?:statically\s+)?recompiled\b|\b(?:runs?|play|turns?)\s+(?!(?:from|your|on|in|it|the\s+game)\b)(?:\S+\s+){0,5}(?:games|titles|discs|disc\s+images?)\b(?!\s+(?:of|from)\b)|\brom-to-c\b/i;
+const ADDON_NAME = /(?:^|[-_])(?:mods?|addons?|patch|palette|frames|textures?|widescreen|es|ptbr|pt-br|server|save-?convert(?:er)?|presence|randomizer|discord)(?:[-_]|$)|^[a-z0-9]+recomp[-_](?!pc$|port$|native$|linux$|windows$|releases?$)/i;
+const RUNTIME = /^\W*(?:an?\s+)?(?:\S+\s+){0,4}(?:tool|tools|toolkit|toolchain|ide|framework|library|recompiler|decompiler|sdk)\b|^(?:\S+\s+){0,3}(?:games|titles)\s+(?:statically\s+)?recompiled\b|\b(?:runs?|play|turns?)\s+(?!(?:from|your|on|in|it|the\s+game)\b)(?:\S+\s+){0,5}(?:games|titles|discs|disc\s+images?)\b(?!\s+(?:of|from)\b)|\brom-to-c\b|\bany\s+(?:\S+\s+){0,2}games?\b|\b(?:your|all)\s+(?!own\b)(?:\S+\s+){0,3}games\b|\bcollection\s+of\s+(?:\S+\s+){0,2}games\b|^\W*motor\s+de\b|\bper-game\s+profiles\b|^\W*(?:an?\s+)?(?:\S+\s+){0,4}script\b|\bresearch\s+(?:project|baseline)\b|\b(?:recompilation|native-port|port)\s+front[\s-]?end\b|\bfrontend\s+and\s+native\s+pc\s+runtime\b|\bservers?\s+(?:closed|shut)|\bcartridge\s+module\b/i;
 const RUNTIME_NAME = /recompiler|^(?:n64|gba?|gbc|nes|snes|ps[1-3x]|psx|xenon|ps2-native|dol|sat|saturn|cps[12]|neogeo)[-_]?recomp(?:iled)?(?:[-_](?:clang|x|tools?|runtime|sdk))?$/i;
 
 const MAC_ONLY = (d: string) => /\b(?:apple\s+silicon|macs?|macos)\b/i.test(d) && !/\b(?:windows|linux|pc\s+port|steam\s*deck|win64|x64)\b/i.test(d);
@@ -69,7 +69,7 @@ const PRODUCT_IS = /^\W*(?:fan\s+)?(?:community\s+)?(?:fixes\s+and\s+)?(?:tradu[
 const TOOL = /\b(?:static\s+recompiler|recompiler\s+for|(?:recomp(?:ilation)?|static\s+recompilation)\s+(?:runtime|librar(?:y|ies)|toolkit|framework)|runtime\s+librar(?:y|ies)|toolchain|\bsdk\b|compiler\s+and\s+linker|decompiler|disassembler|mod\s*(?:loader|platform|database)|mods\s+for|content\s+editor|save\s+editor|desktop\s+icons|(?:translation|tradu[cç][aã]o)\s+(?:patch|mod)|language\s+pack|pacote\s+de\s+idioma|dublagem\s+(?:pt-br\s+)?para|xdelta|release\s+tracker|awesome[-\s]list|curated\s+list|index\s+of|agent\s+skill|claude\s+code\s+skill|save\s*sync|cloud\s+(?:save|alternative)|re\s+toolkit)\b/i;
 const HUB = /\bfront\s*-?\s*end\s+for\b|\bgame\s+launcher\s+for\b|\bproject\s+hub\b|^(?:[^:—–-]{0,40}[:—–-]\s*)?(?:an?\s+|the\s+|uma?\s+|o\s+|el\s+|un\s+)?(?:(?:personal|shared|free|gratuito|cross-platform|windows|full-screen|offline|portable|portátil)\s+)*(?:game\s+)?(?:launcher|store|hub|dashboard|frontend)\b|\b(?:launcher|store|hub)\s+(?:for|para|em|e\s+instalador)\s+(?:all|your|the|native|pc|recomp|os|los|jogos|ports)|\b(?:all\s+in\s+one\s+place|num\s+lugar\s+s[oó]|um\s+lugar\s+s[oó])(?!\w)|\binstaller\s+for\s+a\s+\w+\s+recomp\b/i;
 
-const NON_GAME = /\b(?:encarta|wallpaper|wii\s+menu|debug\s+watch|redis|in-memory\s+database|web\s+server|music\s+player|video\s+player|ip\s+cameras?|loudspeaker|film\s+(?:lab|stocks?)|input\s+method|输入法|网盘|kernel|firmware|router|(?:mouse|keyboard|gpu|usb)\s+(?:driver|configurator)|configurator\s+for|humanoid|reinforcement\s+learning|windows\s+(?:95|98(?:\s+se)?|xp|nt\s+4\.0|nt|2000|me)['’]?s?\s+own\s+userland|userland\s+statically|templeos|napster|flash\s+mx|borland|sambar|retail\s+plus|periodic\s+table|amazingmidi|power\s+goo|speech\s+synthesi[sz]er|stem\s+playback|damage\s+estimator|portable\s+builder)\b/i;
+const NON_GAME = /\b(?:discord|rich\s+presence|save\s+(?:file\s+)?converter|randomizer|program\s+manager|code\s+api|terminal\s+emulator|download\s+manager|aria2|ghostty|(?:desktop|whale)\s+pet|encarta|wallpaper|wii\s+menu|debug\s+watch|redis|in-memory\s+database|web\s+server|music\s+player|video\s+player|ip\s+cameras?|loudspeaker|film\s+(?:lab|stocks?)|input\s+method|输入法|网盘|kernel|firmware|router|(?:mouse|keyboard|gpu|usb)\s+(?:driver|configurator)|configurator\s+for|humanoid|reinforcement\s+learning|windows\s+(?:95|98(?:\s+se)?|xp|nt\s+4\.0|nt|2000|me)['’]?s?\s+own\s+userland|userland\s+statically|templeos|napster|flash\s+mx|borland|sambar|retail\s+plus|periodic\s+table|amazingmidi|power\s+goo|speech\s+synthesi[sz]er|stem\s+playback|damage\s+estimator|portable\s+builder)\b/i;
 
 export function riskReason(r: RepoInfo, now = Date.now()): string | null {
   const t = text(r);
@@ -80,11 +80,14 @@ export function riskReason(r: RepoInfo, now = Date.now()): string | null {
   return null;
 }
 
+const EMULATOR = (d: string) => /^\W*(?:\S+\s+){0,5}(?:emulator|emulador|emulateur)\b/i.test(d) && !/\b(?:no|not|without|sem|sin|não|nao|non|instead\s+of|rather\s+than|unlike)\s+(?:an?\s+|any\s+|um\s+|un\s+)?(?:\S+\s+)?emulat/i.test(d);
+
 export function outOfScope(r: Pick<RepoInfo, 'name' | 'description' | 'topics'>): string | null {
   const t = text(r), d = r.description ?? '';
   if (SWITCH_WORDS.test(t) || SWITCH_TITLES.test(t)) return 'switch';
-  if (OUT_OF_SCOPE.some(re => re.test(d)) || ANDROID_ONLY(d) || MAC_ONLY(d) || OTHER_TARGET.some(re => re.test(d)) || (OTHER_TARGET_NAME.test(r.name) && !/\b(?:pc|windows|linux)\b/i.test(d))) return 'fora do pc';
+  if (OUT_OF_SCOPE.some(re => re.test(d)) || ANDROID_ONLY(d) || MAC_ONLY(d) || (OTHER_TARGET.some(re => re.test(d)) && !/\b(?:to|for|on)\s+(?:the\s+)?(?:pc|windows|linux)\b/i.test(d)) || (/\b(?:portmaster|linux\s+handhelds?)\b/i.test(d) && !/\bwindows\b/i.test(d)) || (OTHER_TARGET_NAME.test(r.name) && !/\b(?:pc|windows|linux)\b/i.test(d))) return 'fora do pc';
   if (NON_GAME.test(d)) return 'não é jogo';
+  if (EMULATOR(d)) return 'ferramenta';
   if (PRODUCT_IS.test(d) || TOOL.test(d) || HUB.test(d) || RUNTIME.test(d) || RUNTIME_NAME.test(r.name)) return 'ferramenta';
   if (ADDON.test(d) || ADDON_NAME.test(r.name)) return 'mod';
   return null;
@@ -211,14 +214,14 @@ export function consoleFromIgdb(platforms: { name?: string }[] | undefined, repo
   return consoles[0] ?? (pc ? 'pc' : null);
 }
 
-const CON = String.raw`(?:snes|super\s+nintendo|super\s+famicom|nes|famicom|n64|nintendo\s+64|psx|ps1|ps2|ps3|ps4|ps5|psp|playstation(?:\s*[1-5])?|xbox\s*360|x360|xbla|xbox\s+live\s+arcade|original\s+xbox|og\s+xbox|xbox|xbe|wii\s*u|wii(?:ware)?|gamecube|gc|gba|gbc|game\s*boy(?:\s+(?:advance|color))?|gb|nds|nintendo\s+ds|ds|3ds|nintendo\s+3ds|dreamcast|saturn|sega\s+saturn|sega\s+cd|mega\s*drive|sega\s+genesis|sega\s+32x|32x|arcade|neo\s*geo|cps-?[123]|dos|ms-dos|pc|windows(?:\s+(?:10|11|x64))?|linux|steam\s*deck|macos|android|j2me|virtual\s*boy)`;
-const CON_LEAD = String.raw`(?:snes|n64|psx|ps1|ps2|ps3|ps4|psp|xbox\s*360|x360|xbla|original\s+xbox|og\s+xbox|xbox|gba|gamecube|dreamcast|dos|pc)`;
-const CON_TAIL = String.raw`(?:snes|super\s+nintendo|super\s+famicom|nes|famicom|n64|nintendo\s+64|psx|ps1|ps2|ps3|ps4|ps5|xbox\s*360|x360|xbla|original\s+xbox|og\s+xbox|xbox|xbe|gamecube|dreamcast|sega\s+saturn|mega\s*drive|sega\s+genesis|3ds|nintendo\s+3ds|gba|wii\s*u|dos|ms-dos|pc|windows(?:\s+(?:10|11|x64))?|linux|steam\s*deck|macos|android|j2me|virtual\s*boy)`;
-const NOISE = String.raw`(?:early|prototype|local|static|native|unofficial|fan[- ]made|experimental|enhanced|portable|community|standalone|faithful|beta|alpha|wip|work-in-progress|eur|usa|jpn|pal|ntsc)`;
-const KIND = String.raw`(?:re-?comp(?:iled|ilation|ile)?s?|decomp(?:iled|ilation)?|re-?compilado|recompilaci[oó]n|recompila[cç][aã]o|rekompilierung|ports?|ported|port\s+nativo|native\s+port|pc[- ]port|reconstruction|reimplementation|rewrite|launcher|setup|builder|build|candidate|releases?|project|runtime|workspace|reverse\s+engineering|source\s+port|re)`;
+const CON = String.raw`(?:snes|super\s+nintendo|super\s+famicom|nes|famicom|n64|nintendo\s+64|psx|ps1|ps2|ps3|ps4|ps5|psp|playstation(?:\s*[1-5])?|xbox\s*360|x360|xbla|xbox\s+live\s+arcade|original\s+xbox|og\s+xbox|xbox|xbe|wii\s*u|wii(?:ware)?|gamecube|gc|gba|gbc|game\s*boy(?:\s+(?:advance|color))?|gb|nds|nintendo\s+ds|ds|3ds|nintendo\s+3ds|dreamcast|saturn|sega\s+saturn|sega\s+cd|mega\s*drive|sega\s+genesis|sega\s+32x|32x|arcade|neo\s*geo|cps-?[123]|dos|ms-dos|pc|windows(?:\s+(?:10|11|x64))?|linux|steam\s*deck|macos|android|j2me|virtual\s*boy|wonder\s*swan(?:\s+colou?r)?|game\s+gear|neo\s*geo\s+pocket(?:\s+colou?r)?|pc\s*engine|turbografx(?:-16)?|ps\s*vita|vita|amiga(?:\s+aga)?|cd-i|philips\s+cd-i|atari\s*st|msx|c64|commodore\s*64)`;
+const CON_LEAD = String.raw`(?:game\s*boy(?:\s+(?:advance|colou?r))?|wonder\s*swan(?:\s+colou?r)?|game\s+gear|snes|n64|psx|ps1|ps2|ps3|ps4|psp|xbox\s*360|x360|xbla|original\s+xbox|og\s+xbox|xbox|gba|gamecube|dreamcast|dos|pc)`;
+const CON_TAIL = String.raw`(?:snes|super\s+nintendo|super\s+famicom|nes|famicom|n64|nintendo\s+64|psx|ps1|ps2|ps3|ps4|ps5|xbox\s*360|x360|xbla|original\s+xbox|og\s+xbox|xbox|xbe|gamecube|dreamcast|sega\s+saturn|mega\s*drive|sega\s+genesis|3ds|nintendo\s+3ds|gba|wii\s*u|psp|ps\s*vita|neo\s*-?\s*geo\s*cd|neocd|multi-platform|multiplatform|cross-platform|dos|ms-dos|pc|windows(?:\s+(?:10|11|x64))?|linux|steam\s*deck|macos|android|j2me|virtual\s*boy)`;
+const NOISE = String.raw`(?:retail|early|prototype|local|static|native|unofficial|fan[- ]made|experimental|enhanced|portable|community|standalone|faithful|beta|alpha|wip|work-in-progress|eur|usa|jpn|pal|ntsc)`;
+const KIND = String.raw`(?:re-?comp(?:iled|ilation|ile)?s?|decomp(?:iled|ilation)?|re-?compilado|recompilaci[oó]n|recompila[cç][aã]o|rekompilierung|ports?|ported|port\s+nativo|native\s+port|pc[- ]port|reconstruction|reimplementation|rewrite|launcher|setup|builder|build|candidate|releases?|project|runtime|workspace|reverse\s+engineering|reverse|recreation|source\s+port|re)`;
 
 const LEAD = [
-  new RegExp(String.raw`^(?:the\s+)?(?:(?:japanese|japan|us|usa|european|europe|eur|pal|ntsc(?:-[uj])?|original|${CON})\s+)*(?:version|edition|release|port)s?\s+of\s+`, 'i'),
+  new RegExp(String.raw`^(?:the\s+)?(?:(?:japanese|japan|japanese-exclusive|japan-only|exclusive|unreleased|us|usa|european|europe|eur|pal|ntsc(?:-[uj])?|original|${CON})\s+)*(?:version|edition|release|port)s?\s+of\s+`, 'i'),
   new RegExp(String.raw`^(?:the\s+)?(?:(?:${CON}|mobile|phone|j2me|\d{4})\s+)+(?:game|title)s?\s+`, 'i'),
   /^(?:native\s+)?pc-?port\s+von\s+/i,
   /^(?:port|porte|versi[oó]n|vers[aã]o|recompilaci[oó]n|recompila[cç][aã]o)\s+(?:nativ[oa]\s+)?(?:(?:para|a|pro)\s+(?:pc|windows)(?:\s+x64)?\s+)?(?:de|do|da|of)\s+/i,
@@ -227,6 +230,9 @@ const LEAD = [
   new RegExp(String.raw`^(?:${NOISE}\s+)+`, 'i'),
   new RegExp(String.raw`^(?:${CON_LEAD})\s+(?=\S)`, 'i'),
   /^['"‘“]+/,
+  /^the\s+(?=\S)/,
+  new RegExp(String.raw`^original\s+(?=${CON}\b)`, 'i'),
+  /^(?:the\s+)?(?:japanese-exclusive|japan-only|unreleased)\s+/i,
 ];
 
 const TAIL = [
@@ -241,6 +247,8 @@ const TAIL = [
   new RegExp(String.raw`\s+(?:${CON}\s+)+(?:game|title|version)s?$`, 'i'),
   new RegExp(String.raw`(?:[\s,:]+|\s+-\s+)(?:${NOISE}|${CON_TAIL})$`, 'i'),
   /\s+(?:statically|natively|fully|locally)$/i,
+  /\s+nativ[oa]\s+(?:en|em|para|no|na)\b.*$/i,
+  /\s+(?:rexglue|xenonrecomp|psxrecomp|snesrecomp|nesrecomp|n64recomp|gbarecomp|ps2recomp|ps3recomp|satrecomp)$/i,
   /\s+(?:java|go|rust|c\+\+|c#)$/i,
   /[\s,:]+(?:an?|the|to|for|of|on|from|with|and|by|in)$/i,
   /\s+v?\d+(?:\.\d+){1,3}$/,
@@ -270,7 +278,7 @@ export function cleanName(raw: string | null | undefined, fromRepo = false): str
   let t = (raw ?? '').normalize('NFC');
   if (fromRepo) t = humanize(t);
   t = t.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
-  t = t.replace(new RegExp(String.raw`\s*\([^)]*\b(?:${CON}|19\d\d|20\d\d|usa|europe|japan|eu|us|jp|pal|ntsc|beta|wip|v?\d+(?:\.\d+)+)\b[^)]*\)`, 'gi'), ' ');
+  t = t.replace(new RegExp(String.raw`\s*\([^)]*\b(?:${CON}|19\d\d|20\d\d|usa|europe|japan|eu|us|jp|pal|ntsc|dmg|cgb|beta|wip|v?\d+(?:\.\d+)+)\b[^)]*\)`, 'gi'), ' ');
   t = t.replace(/\b(?:re-?comp(?:iled)?|recompilation)\b(?=\s+\S)/gi, ' ').replace(/\s+/g, ' ').trim();
   for (let i = 0; i < 8; i++) {
     const before = t;
@@ -285,30 +293,38 @@ export function cleanName(raw: string | null | undefined, fromRepo = false): str
 
 export function looksLikeTitle(t: string): boolean {
   if (t.length < 2 || t.length > 70 || GENERIC.test(t)) return false;
-  if (!/\p{L}{2}/u.test(t) || /^[a-z](?![A-Z])/.test(t) || /^(?:x86|x64)\b/i.test(t) || /^an?\s+(?:new|native|static|fan|faithful|small|simple|modern|very|unofficial|experimental|open|community|port|recomp|full)\b/i.test(t) || /[a-z]\/[a-z]|_/i.test(t)) return false;
-  if (/https?:|^video\b|^(?:this|that|my|our)\b|^(?:need|desktop|small|barebones|owned-input|simply|cosmic|beavis)$/i.test(t)) return false;
-  if (t.split(/\s+/).length > 9 || new RegExp(String.raw`^(?:${CON})$`, 'i').test(t)) return false;
+  if (!/\p{L}{2}/u.test(t) || /^[a-z](?![A-Z])/.test(t) || /^(?:x86|x64)\b/i.test(t) || /^an?\s+(?:new|native|static|fan|faithful|small|simple|modern|very|unofficial|experimental|open|community|port|recomp|full|complete)\b/i.test(t) || /[a-z]\/[a-z]|_/.test(t)) return false;
+  const ws = t.split(/\s+/);
+  if (ws.length >= 3 && ws.slice(1).every(w => !/^[\p{Lu}\d]/u.test(w))) return false;
+  if (/\?$|\b(?:game|games|title)$|^what\s+is\b|https?:|^video\b|^(?:this|that|my|our)\b|^(?:need|desktop|small|barebones|owned-input|simply|cosmic|beavis)$/i.test(t)) return false;
+  if (t.split(/\s+/).length > 12 || new RegExp(String.raw`^(?:${CON})$`, 'i').test(t)) return false;
   if (/recomp|decomp|\b(?:fuck\w*|shit|xd{2,})\b/i.test(t) || /^(?=\S{13,}$)(?:.*[a-z][A-Z]){2}/.test(t)) return false;
-  return !/\b(?:port(?:ed)?|native|windows|linux|launcher|setup|workspace|using|via|built|into|static|executable|program|reborn|locally|harness|vulkan|raylib|moved|engine|open[- ]source|multiplatform|feature-rich|work-in-progress)\b/i.test(t);
+  return !/\b(?:port(?:ed)?|native|windows|linux|launcher|setup|workspace|using|via|built|into|static|executable|program|reborn|locally|harness|vulkan|raylib|moved|engine|builds|clean-room|open[- ]source|multiplatform|feature-rich|work-in-progress)\b/i.test(t);
 }
 
 const ABBR = String.raw`(?<!\b(?:bros|mr|mrs|dr|vs|st|jr|sr|vol|no|ver|inc|co|ltd|lt|sgt|capt|prof|mt|ft))`;
-const OF_KIND = String.raw`(?:(?:re-?comp(?:ilation|ile)?|recompila[cç][aã]o|recompilaci[oó]n|ports?|portage|portierung|version|remaster|reimplementation|decompilation|reconstruction|rewrite|recreation)(?:\s+(?:nativ[ao]|est[aá]tica|native|static))*(?:\s+(?:para|a|pro)\s+(?:pc|windows)(?:\s+x64)?)?\s+(?:\([^)]*\)\s*)?(?:of|de|do|da|von)|engine\s+for)`;
+const OF_KIND = String.raw`(?:(?:re-?comp(?:ilation|ile)?|recompila[cç][aã]o|recompilaci[oó]n|ports?|portage|portierung|version|edition|remaster|reimplementation|decompilation|reconstruction|rewrite|recreation|builds?)(?:\s+(?:nativ[ao]|est[aá]tica|native|static))*(?:\s+(?:para|a|pro)\s+(?:pc|windows)(?:\s+x64)?)?\s+(?:\([^)]*\)\s*)?(?:of|de|do|da|von)|engine\s+for)`;
 
 export function descTitles(desc: string | null | undefined): string[] {
   if (!desc) return [];
   const s = desc.replace(/\s+/g, ' ').replace(/^[^\p{L}\p{N}]+/u, '').trim();
   const end = String.raw`(?=${ABBR}\.\s|[;?]|\s*[(—–]|,\s|\s+(?:for|into|via|using|with|built|from|that|made|powered|para|für)\s|\s+on\s+(?:pc|windows|linux|the|an?|modern|steam|psxrecomp)\b|\s+to\s+(?:pc|windows|linux|native|modern|run|work|c|x86|rust|go)\b|\s+as\s+(?:an?|native)\b|\s+by\s+(?:static|recomp|\w+ing)\b|$)`;
+  const DISC = String.raw`(?:[A-Z]{4}[-_ ]?\d{5}|G[A-Z0-9]{2}[EPJ][0-9A-Z]{2})`;
+  const TC = String.raw`[\p{Lu}\d][\p{L}\d'’:!.&×+/-]*`;
   const ofs = [
     new RegExp(String.raw`\b${OF_KIND}\s+(.+?)${end}`, 'gi'),
+    new RegExp(String.raw`[Rr]e-?comp(?:ilation)?\s+for\s+(?=\p{Lu})(.+?)${end}`, 'gu'),
+    new RegExp(String.raw`\bports?\s+for\s+(?!(?:the\s+)?(?:sega\s+)?${CON}\b)(?=[A-Z])(.+?)${end}`, 'gi'),
     new RegExp(String.raw`\bbuilds?\s+(?:your\s+own\s+copy\s+of\s+)?(.+?)\s+(?:from|into)\b`, 'gi'),
     new RegExp(String.raw`^(?:play|run)\s+(?:and\s+preserve\s+)?(.+?)\s+(?:natively|on|with|as)\b`, 'gi'),
   ];
   const heads = [
+    new RegExp(String.raw`^(.{2,60}?)\s+(?:for|on)\s+(?:the\s+)?(?:${CON})\b`, 'i'),
+    new RegExp(String.raw`^(.{2,60}?)\s+(?:on\s+your\s+pc|para\s+(?:pc|windows)|nativ[oa]\s+(?:en|em|para|no)\b)`, 'i'),
     new RegExp(String.raw`^(.{2,80}?)\s*[:—–]\s+(?:an?\s+)?(?:${NOISE}\s+)*(?:(?:pc|windows|linux)\s+)*(?:native\s+)?(?:${KIND})\b`, 'i'),
     new RegExp(String.raw`^(.{2,80}?)\s*(?:\([^)]*\)\s*)?(?:,\s*|\s+)(?:(?:statically|natively|fully)\s+)?(?:recompiled|remastered|reconstructed|decompiled|ported|rebuilt)\b`, 'i'),
     new RegExp(String.raw`^(.{2,80}?)\s*(?:\([^)]*\)\s*)?\s+(?:as\s+an?\s+native|natively\s+on|on\s+(?:pc|windows|linux)|running\s+natively)\b`, 'i'),
-    new RegExp(String.raw`^(.{2,80}?)\s+(?:(?:${CON})\s+)*(?:static\s+)?(?:recomp(?:ilation)?|port)\b`, 'i'),
+    new RegExp(String.raw`^(.{2,80}?)\s+(?:(?:${CON})\s+)*(?:static\s+)?(?:recomp(?:ilation)?|port|recreation|remaster)\b`, 'i'),
   ];
   const out: string[] = [];
   const add = (m: string | undefined) => {
@@ -318,22 +334,40 @@ export function descTitles(desc: string | null | undefined): string[] {
     if (looksLikeTitle(t) && !out.includes(t)) out.push(t);
   };
   for (const re of ofs) for (const m of s.matchAll(re)) add(m[1]);
+  const paren = new RegExp(String.raw`\((?:${CON}|${DISC})\b`, 'gi');
+  const tail = new RegExp(String.raw`((?:${TC}\s+(?:(?:of|the|and|no|de|in|to|a|an|vs\.?|&|ni|wa|ga)\s+)*){0,11}${TC})\s*$`, 'u');
+  for (const m of s.matchAll(paren)) add(tail.exec(s.slice(0, m.index))?.[1]);
   for (const re of heads) add(re.exec(s)?.[1]);
   return out;
 }
 
 export const extractTitleFromDesc = (desc: string | null | undefined): string | null => descTitles(desc)[0] ?? null;
 
-const words = (t: string) => new Set(t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !['the', 'and', 'recomp', 'port', 'native'].includes(w)));
+export const words = (t: string) => new Set(t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !['the', 'and', 'recomp', 'port', 'native'].includes(w)));
 
-export function bestTitle(candidates: (string | null | undefined)[], repoName: string): string | null {
-  const repo = words(humanize(repoName));
-  const ok = [...new Set(candidates.filter((c): c is string => !!c && looksLikeTitle(c)))];
-  const score = (c: string) => [...words(c)].filter(w => repo.has(w)).length;
-  return ok.map((c, i) => ({ c, s: Math.min(score(c), 1) * 100 - i })).sort((a, b) => b.s - a.s)[0]?.c ?? cleanFallback(repoName);
+export function bestTitle(candidates: (string | null | undefined)[], _repoName?: string): string | null {
+  return candidates.find((c): c is string => !!c && looksLikeTitle(c)) ?? null;
 }
 
-const cleanFallback = (repoName: string) => { const t = cleanName(repoName, true); return looksLikeTitle(t) ? t : null; };
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI'];
+
+export function covers(candidate: string, official: string): boolean {
+  const a = words(candidate), b = [...words(official)];
+  return !b.length || b.filter(w => a.has(w)).length / b.length >= 0.5;
+}
+
+export function nameVariants(t: string): { query: string; check: string }[] {
+  const out: { query: string; check: string }[] = [{ query: t, check: t }];
+  const add = (q: string, c = q) => { if (q.length >= 2 && !out.some(o => o.query === q)) out.push({ query: q, check: c }); };
+  const n = /^(.*\S)\s+(\d{1,2})$/.exec(t);
+  if (n && +n[2]! > 1 && +n[2]! < ROMAN.length) add(`${n[1]} ${ROMAN[+n[2]!]}`);
+  const r = /^(.*\S)\s+([IVX]{2,5})$/.exec(t);
+  if (r && ROMAN.indexOf(r[2]!) > 1) add(`${r[1]} ${ROMAN.indexOf(r[2]!)}`);
+  add(t.replace(/([a-z]{2,})(?=\d)/gi, '$1 '));
+  const parts = t.split(/\s*[:–—]\s+/);
+  if (parts.length > 1) { add(parts[0]!, t); add(parts.slice(1).join(' '), t); }
+  return out;
+}
 
 export const titleKey = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/&/g, ' and ').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
