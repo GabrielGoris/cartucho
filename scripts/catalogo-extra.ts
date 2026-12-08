@@ -1,10 +1,15 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { createWriteStream, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CONSOLE_NAME, toConsoleId } from '../src/shared/consoles';
 import { type Asset, githubToken, guessAsset } from '../src/main/ports/github';
 import { type IgdbGame } from '../src/main/artwork/info';
+import { type LaunchBoxIndex, PLATFORMS as LB_PLATFORMS, readDatabase } from '../src/main/artwork/launchbox';
+import { looseKey } from '../src/main/artwork/service';
 import { IGDB_PLATFORM, type IgdbRelease, pickIgdbGame, PLATFORM_NAMES, SWITCH_TITLES, isSwitch, switchHint, badAssetName, bestTitle, cleanName, consoleFromIgdb, dedupe, descTitles, hasGameSignal, inferConsole, looksLikeTitle, nameVariants, outOfScope, riskReason, spamDescriptions, switchOnlyOnIgdb, titleKey } from './catalogo-extra-filtros';
 
 const outFile = process.argv[2] || 'catalogo-extra.json';
@@ -127,6 +132,40 @@ async function igdbQuery(body: string): Promise<IgdbHit[]> {
   }
   igdbErrors++;
   return [];
+}
+
+const LB_URL = process.env.LAUNCHBOX_METADATA_URL || 'https://gamesdb.launchbox-app.com/Metadata.zip';
+const LB_IMAGES = 'https://images.launchbox-app.com';
+const LB_OF: Record<string, string[]> = { gb: ['gb', 'gbc', 'gba'], sms: ['mastersystem'], '32x': [], segacd: [] };
+let lbIndex: Promise<LaunchBoxIndex | null> | null = null, lbCovers = 0, parentCovers = 0;
+
+const launchBox = () => lbIndex ??= (async () => {
+  const file = join(tmpdir(), 'cartucho-launchbox-metadata.zip');
+  const r = await fetch(LB_URL, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(300_000) });
+  if (!r.ok || !r.body) throw new Error(`HTTP ${r.status}`);
+  await pipeline(Readable.fromWeb(r.body as never), createWriteStream(file));
+  const idx = await readDatabase(file, looseKey);
+  console.log(`LaunchBox: ${Object.values(idx.names).reduce((n, t) => n + Object.keys(t).length, 0)} nomes`);
+  return idx;
+})().catch(e => { console.log(`LaunchBox indisponível: ${(e as Error).message}`); return null; });
+
+async function launchBoxCover(names: string[], consola: string | null): Promise<{ cover: string; name: string } | null> {
+  if (!consola) return null;
+  const plats = (LB_OF[consola] ?? [consola]).map(p => LB_PLATFORMS[p]).filter((p): p is string => !!p);
+  if (!plats.length) return null;
+  const idx = await launchBox();
+  if (!idx) return null;
+  for (const name of names) {
+    for (const q of nameVariants(name).map(v => v.query).filter(q => q === name || q.trim().split(/\s+/).length >= 2)) {
+      const k = looseKey(q);
+      for (const p of plats) {
+        const id = idx.names[p]?.[k]?.[0];
+        const img = id ? idx.images[p]?.[id]?.cover?.[0] : undefined;
+        if (img) return { cover: `${LB_IMAGES}/${img}`, name };
+      }
+    }
+  }
+  return null;
 }
 
 const IGDB_FIELDS = 'fields id,name,aggregated_rating_count,platforms.name,cover.image_id,release_dates.date,release_dates.platform.name';
@@ -300,6 +339,24 @@ async function describe(repo: GhRepo, key: string, rel: RelInfo, hint?: string):
     if (matched?.cover?.image_id) portada = `https://images.igdb.com/igdb/image/upload/t_cover_big/${matched.cover.image_id}.jpg`;
   }
   if (!nombre) nombre = bestTitle(strong, repo.name);
+  if (!portada && igdbTok) {
+    const named = [...new Set([aj?.nombre, nombre, ...strong, ...weak].filter((n): n is string => !!n))];
+    const lb = await launchBoxCover(named, consola);
+    if (lb && (nombre || looksLikeTitle(lb.name))) {
+      portada = lb.cover;
+      lbCovers++;
+      nombre ??= lb.name;
+    }
+  }
+  if (!portada && igdbTok && !aj && nombre && strong.includes(nombre) && /:\s/.test(nombre)) {
+    const parent = nombre.split(/:\s+/)[0]!;
+    const plat = consola ? IGDB_PLATFORM[consola] ?? null : null;
+    const hit = plat && parent.split(/\s+/).length >= 2 ? await resolveIgdbGame(parent, plat) : null;
+    if (hit?.cover?.image_id && titleKey(hit.name ?? '').startsWith(titleKey(parent))) {
+      portada = `https://images.igdb.com/igdb/image/upload/t_cover_big/${hit.cover.image_id}.jpg`;
+      parentCovers++;
+    }
+  }
   consola ??= hint ?? null;
   if (!nombre) return { entry: null, motivo: 'sem título' };
   if (!consola) return { entry: null, motivo: 'sem console' };
@@ -452,7 +509,7 @@ async function main() {
   writeFileSync(outFile, JSON.stringify({ formato: 1, generado: new Date().toISOString(), entradas: list }, null, 2), 'utf8');
   if (cacheFile) writeFileSync(cacheFile, JSON.stringify(cache), 'utf8');
   console.log(`Conferidos agora: ${checked}, refeitos com as regras novas: ${redone}, deixados para a próxima: ${deferred}, tempo: ${Math.round(elapsed() / 60_000)} min`);
-  console.log(`IGDB: ${igdbErrors} consultas falharam`);
+  console.log(`IGDB: ${igdbErrors} consultas falharam · capas do LaunchBox: ${lbCovers} · capa do jogo principal (disco extra, DLC): ${parentCovers}`);
   console.log(`Limpeza final: ${entradas.size - tidy.length} fora, ${tidy.length - list.length} repetidos`);
   console.log(`Descartados: ${[...motivos].sort((a, b) => b[1] - a[1]).map(([m, n]) => `${m} ${n}`).join(', ')}`);
   console.log(`Catálogo extra: ${list.length} entradas salvas em ${outFile}`);

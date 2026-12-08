@@ -121,6 +121,8 @@ export const switchOnlyOnIgdb = (platforms: { name?: string }[] | undefined) =>
 const CODE_RULES: [string, RegExp][] = [
   ['switch', /\b0100[0-9A-Fa-f]{12}\b/],
   ['ps3', /\b(?:BLUS|BLES|BCUS|BCES|BLJS|BLJM|BCJS|BCAS|BLAS|NPUB|NPEB|NPJB)[-_ ]?\d{5}\b/],
+  ['ps2', /\b(?:SLUS|SLES|SCUS|SCES|SLPS|SLPM|SCPS|SLKA)[-_ ]?(?:[256]\d{4}|97\d{3})\b/],
+  ['ps1', /\b(?:SLUS|SLES|SCUS|SCES|SLPS|SLPM|SCPS)[-_ ]?\d{5}\b/],
   ['ps4', /\bCUSA[-_ ]?\d{5}\b/],
   ['ps5', /\bPPSA[-_ ]?\d{5}\b/],
   ['psp', /\b(?:ULUS|ULES|UCUS|UCES|ULJS|ULJM|UCJS|NPUH|NPEH|NPJH)[-_ ]?\d{5}\b/],

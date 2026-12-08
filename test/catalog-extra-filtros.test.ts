@@ -85,6 +85,9 @@ describe('catálogo extra: em qualquer língua', () => {
     expect(inferConsole(repo('wwesun2000/PN03-WinPort', 'Native Windows x64 static recompilation port of P.N.03 (GPNE08): Vulkan'))).toBe('gc');
     expect(inferConsole(repo('a/bleach', 'A static recompilation of Bleach: Soul Resurrección (PS3, BLUS30769) for Windows.'))).toBe('ps3');
     expect(inferConsole(repo('a/tf3', 'Static recompilation of Yu-Gi-Oh! GX Tag Force 3 (ULES-01183)'))).toBe('psp');
+    expect(inferConsole(repo('a/kula', 'Static recompilation of Kula World (PAL, SCES-01000) to native Linux'))).toBe('ps1');
+    expect(inferConsole(repo('a/dc', 'Dark Cloud (NTSC-U, SCUS-97111) static recompilation'))).toBe('ps2');
+    expect(inferConsole(repo('a/jc2', 'Jade Cocoon 2 (NTSC-U, SLUS-20309): a native PC port'))).toBe('ps2');
     expect(inferConsole(repo('w1284603830/WebBug2', 'Spider-Man 2 (Xbox) native Windows port'))).toBe('xbox');
     expect(inferConsole(repo('a/pulse', 'Pulseman (Mega Drive, 1994, Game Freak) rodando nativo no Windows'))).toBe('megadrive');
     expect(inferConsole(repo('a/dos', 'Port nativo dos jogos clássicos'))).toBeNull();
