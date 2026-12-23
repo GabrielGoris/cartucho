@@ -32,11 +32,8 @@ const GAME_SQL = `SELECT g.*, c.cover_url, c.platform_name, c.repo catalog_repo,
   FROM installed_game g LEFT JOIN catalog_game c ON c.id = g.catalog_id`;
 const imgType = (b: Uint8Array) => (b[0] === 0xff && b[1] === 0xd8 ? 'image/jpeg' : b[0] === 0x47 && b[1] === 0x49 ? 'image/gif' : b[0] === 0x52 && b[1] === 0x49 ? 'image/webp' : 'image/png');
 export const FEED_DAYS = 14;
-/** Conquistas que só se conhece pelo desbloqueio (sem a lista do jogo) ficam com sort a partir daqui. */
 const AUTO_SORT = 100_000;
-/** Nomes de .exe comuns demais para reconhecer um jogo sozinhos. */
 const GENERIC_EXE = /^(game|launcher|start|play|setup|unins\d*|unitycrashhandler(32|64)?|crashreportclient|ue4prereqsetup.*|dxsetup|vc_?redist.*|notification_helper)\.exe$/i;
-/** Jeitos de reconhecer o mesmo jogo numa pasta nova: appid da Steam (legítimo ou de crack), id da GOG, nome do .exe. */
 export function matchKeys(dir: string, exe: string | null): string[] {
   const out: string[] = [];
   try { const a = steamManifest(dir, exe)?.appid ?? scanCrack(dir)?.appid; if (a) out.push(`steam:${a}`); } catch { }
@@ -46,7 +43,6 @@ export function matchKeys(dir: string, exe: string | null): string[] {
   return out;
 }
 const keysOf = (r: { match_keys?: string | null }) => { try { return JSON.parse(r.match_keys ?? '[]') as string[]; } catch { return []; } };
-/** Sem os arquivos do jogo: a pasta sumiu, ou foi desinstalado e o programa não está mais lá (o Cartucho deixa saves na pasta). */
 const isGone = (r: { install_dir: string; exe: string | null; uninstalled_at?: number | null }) => !existsSync(r.install_dir) || (!!r.uninstalled_at && (!r.exe || !existsSync(r.exe)));
 const msg = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
@@ -72,7 +68,6 @@ export class AchievementService {
       (SELECT COUNT(*) FROM achievement_def WHERE game_id = ? AND sort < ?) listed,
       (SELECT COUNT(*) FROM achievement_def d WHERE d.game_id = ? AND EXISTS (SELECT 1 FROM achievement_unlock u WHERE u.game_id = d.game_id AND u.ach_id = d.ach_id)) got`)
       .get(r.id, r.id, r.id, AUTO_SORT, r.id) as { total: number; unlocked: number; listed: number; got: number } : null;
-    // 100% = cada conquista da lista desbloqueada, e só com a lista de verdade: quando só se conhecem as já vistas, "todas" seria mentira.
     const counts = c ? { total: c.total, unlocked: c.unlocked, complete: c.listed > 0 && c.total > 0 && c.got >= c.total } : null;
     return {
       id: r.id, title: r.title, console: r.console as ConsoleId, platformName: r.platform_name ?? null, installDir: r.install_dir, adapter: r.adapter, adapterLabel: adapter?.label ?? null,
@@ -135,7 +130,6 @@ export class AchievementService {
     const keys = [...new Set([...matchKeys(dir, exe), ...keysOf(r)])];
     this.db.prepare('UPDATE installed_game SET install_dir = ?, exe = ?, uninstalled_at = NULL, hidden_at = NULL, match_keys = ? WHERE id = ?').run(dir, exe, JSON.stringify(keys), id);
     if (p.managed !== undefined) this.db.prepare('UPDATE installed_game SET managed = ? WHERE id = ?').run(p.managed ? 1 : 0, id);
-    // Voltou depois de desinstalado: o crack pode ser outro, então confere de novo qual leitor de conquistas serve.
     const found = back ? this.pickAdapter(dir, r.source_repo ?? r.catalog_repo ?? null) : null;
     if (found && found.id !== r.adapter) this.db.prepare('UPDATE installed_game SET adapter = ? WHERE id = ?').run(found.id, id);
     this.patchGame(id, { ...(p.release !== undefined ? { release: p.release } : {}), ...(p.manifest !== undefined ? { manifest: p.manifest } : {}) });
@@ -158,7 +152,6 @@ export class AchievementService {
     if (dup) return this.db.prepare('SELECT 1 FROM installed_game WHERE id = ? AND (uninstalled_at IS NOT NULL OR hidden_at IS NOT NULL)').get(dup.id) ? this.relocate(dup.id, dir, again) : this.toGame(this.row(dup.id));
     const lost = extra.catalogId ? (this.db.prepare('SELECT id, install_dir, exe, uninstalled_at, hidden_at FROM installed_game WHERE catalog_id = ?').all(extra.catalogId) as GameRow[]).find(x => isGone(x) || !!x.hidden_at) : undefined;
     if (lost) return this.relocate(lost.id, dir, again);
-    // Reinstalado (ou achado em outra pasta): reconhece pelo appid, id da GOG ou nome do .exe e continua de onde parou.
     let exe0 = extra.exe ?? null;
     if (!exe0) try { exe0 = findGameExe(dir); } catch { }
     const keys = new Set(matchKeys(dir, exe0));
@@ -173,13 +166,12 @@ export class AchievementService {
       : adapter ? this.matchCatalog(adapter, dir) : null;
     let exe = extra.exe ?? null;
     if (!exe) try { exe = findGameExe(dir) ?? guessProgram(dir, extra.sourceRepo ?? cat?.repo ?? null); } catch { exe = null; }
-    // O índice de conquistas manda quando o projeto está nele (e nenhum leitor específico reconheceu a pasta).
     if ((!adapter || adapter.id === 'recomp-local') && entradaDo(extra.sourceRepo ?? cat?.repo)) adapter = indiceAdapter;
     const id = randomUUID();
     const keyList = matchKeys(dir, exe);
     this.db.prepare(`INSERT INTO installed_game (id, catalog_id, title, console, install_dir, adapter, added_at, exe, source_repo, release_json, version, managed, manifest_json)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
-      id, cat?.id ?? null, extra.title ?? cat?.title ?? adapter?.label ?? steamManifest(dir, exe)?.name ?? basename(dir),
+      id, cat?.id ?? null, extra.title ?? cat?.title ?? (adapter && ADAPTER_CONSOLE[adapter.id] ? adapter.label : null) ?? steamManifest(dir, exe)?.name ?? basename(dir),
       extra.console ?? cat?.console ?? (adapter ? ADAPTER_CONSOLE[adapter.id] : 'other') ?? 'other', dir, adapter?.id ?? null, Date.now(),
       exe, extra.sourceRepo ?? cat?.repo ?? null, extra.release ? JSON.stringify(extra.release) : null, extra.release?.tag ?? null,
       extra.managed ? 1 : 0, extra.manifest ? JSON.stringify(extra.manifest) : null);
@@ -199,26 +191,22 @@ export class AchievementService {
     return a;
   }
 
-  /** Anota como reconhecer o jogo depois (chamar antes de apagar os arquivos: o appid some junto com eles). */
   rememberKeys(id: string) {
     const r = this.row(id);
     const keys = [...new Set([...keysOf(r), ...(existsSync(r.install_dir) ? matchKeys(r.install_dir, r.exe) : [])])];
     this.db.prepare('UPDATE installed_game SET match_keys = ? WHERE id = ?').run(keys.length ? JSON.stringify(keys) : null, id);
   }
-  /** Desinstalado: sai do disco mas fica na biblioteca, com tempo de jogo e conquistas. */
   markUninstalled(id: string) {
     this.unwatch(id);
     this.db.prepare('UPDATE installed_game SET uninstalled_at = ? WHERE id = ?').run(Date.now(), id);
     this.events.emit('changed', id);
   }
-  /** Some da biblioteca guardando tudo; volta com o histórico se o jogo for instalado (ou adicionado) de novo. */
   hideGame(id: string) {
     this.rememberKeys(id);
     this.unwatch(id);
     this.db.prepare('UPDATE installed_game SET hidden_at = ? WHERE id = ?').run(Date.now(), id);
     this.events.emit('changed', id);
   }
-  /** Pastas de saves e conquistas do crack que existem fora da pasta do jogo (as que "apagar tudo" manda para a Lixeira). */
   saveDirs(id: string): string[] {
     const r = this.row(id);
     const ids = new Set(keysOf(r).filter(k => k.startsWith('steam:')).map(k => k.slice(6)));
@@ -300,7 +288,6 @@ export class AchievementService {
         const def = this.db.prepare('SELECT name, description, points, image FROM achievement_def WHERE game_id = ? AND ach_id = ?');
         const rare = await this.rarityFor(id, fresh.some(a => { const at = unlocks!.find(u => u.id === a)?.at; return at == null || now - at <= 15 * 60_000; }));
         for (const achId of fresh) {
-          // Conquistas antigas que aparecem agora (importadas) entram caladas; só avisa o que acabou de acontecer.
           const at = unlocks.find(u => u.id === achId)?.at ?? null;
           if (at != null && now - at > 15 * 60_000) continue;
           const d = def.get(id, achId) as { name: string; description: string; points: number | null; image: Uint8Array | null } | undefined;
@@ -309,13 +296,11 @@ export class AchievementService {
           announced = true;
         }
       }
-      // Fechou os 100% agora (com uma conquista que acabou de sair): comemora uma vez por jogo.
       const g = this.toGame(this.row(id));
       if (g.achievements?.complete && !kvGet(this.db, `ach.platina.${id}`)) {
         kvSet(this.db, `ach.platina.${id}`, String(now));
         if (announced) this.events.emit('complete', { gameId: id, gameTitle: g.title, console: g.console, platformName: g.platformName, coverUrl: g.coverUrl, total: g.achievements.total, at: now });
       }
-      // Ganhou conquistas novas (DLC, lista atualizada): quando fechar de novo, comemora de novo.
       else if (!g.achievements?.complete && kvGet(this.db, `ach.platina.${id}`)) kvSet(this.db, `ach.platina.${id}`, '');
     }
     return fresh;
@@ -326,7 +311,6 @@ export class AchievementService {
     if (!adapter || this.watching.has(id)) return;
     const ctx = this.ctx(r);
     if (adapter.remote) {
-      // Da internet: confere a cada 5 minutos com o jogo aberto, e quando ele fecha (pelo index).
       const t = setInterval(() => { if (this.isRunning(id)) void this.syncUnlocks(id).catch(() => {}); }, 5 * 60_000);
       t.unref?.();
       this.watching.set(id, { files: [], stop: () => clearInterval(t) });
@@ -342,7 +326,6 @@ export class AchievementService {
     const w = this.watching.get(id);
     if (w) { w.stop(); this.watching.delete(id); }
   }
-  /** Jogos que já estavam na biblioteca ganham leitor quando um novo serve para eles. */
   private detectAdapters() {
     const rows = this.db.prepare(`SELECT g.id, g.install_dir, g.adapter, COALESCE(g.source_repo, c.repo) repo FROM installed_game g LEFT JOIN catalog_game c ON c.id = g.catalog_id
       WHERE g.adapter IS NULL OR g.adapter IN ('recomp-local', 'indice')`).all() as { id: string; install_dir: string; adapter: string | null; repo: string | null }[];
@@ -354,13 +337,11 @@ export class AchievementService {
       if ((a?.id ?? null) !== r.adapter && (a || r.adapter === 'indice')) { this.unwatch(r.id); this.db.prepare('UPDATE installed_game SET adapter = ? WHERE id = ?').run(a?.id ?? null, r.id); }
     }
   }
-  /** Índice de conquistas: a cópia guardada na hora, a mais nova da internet quando chegar (em até 8 s). */
   private async loadIndice() {
     try { const v = validar(JSON.parse(kvGet(this.db, 'ach.indice') ?? 'null')); if (v?.jogos.length) usarIndice(v); } catch { }
     const novo = await Promise.race([atualizarIndice(), sleep(8000).then(() => null)]).catch(() => null);
     if (novo?.jogos.length) kvSet(this.db, 'ach.indice', JSON.stringify(novo));
   }
-  /** Porcentagens guardadas; sem nenhuma ainda e com conquista para avisar, tenta buscar agora (até 4 s). */
   private async rarityFor(id: string, announcing: boolean): Promise<Record<string, number>> {
     const read = () => { try { return JSON.parse(kvGet(this.db, `ach.rarity.${id}`) ?? '{}') as Record<string, number>; } catch { return {}; } };
     let m = read();
@@ -370,7 +351,6 @@ export class AchievementService {
     }
     return m;
   }
-  /** Busca a porcentagem de jogadores de cada conquista (quando a origem publica) e guarda. */
   async syncRarity(id: string) {
     const r = this.row(id), adapter = adapterById(r.adapter);
     if (!adapter?.rarity) return;
@@ -379,7 +359,6 @@ export class AchievementService {
       if (m?.size) { kvSet(this.db, `ach.rarity.${id}`, JSON.stringify(Object.fromEntries([...m].map(([k, v]) => [k, Math.round(v * 10) / 10])))); kvSet(this.db, `ach.rarityAt.${id}`, String(Date.now())); }
     } catch { }
   }
-  /** Relê lista e desbloqueios dos jogos com esses leitores (depois de pôr a chave da Steam ou entrar na GOG). */
   async resyncKind(kinds: string[]) {
     for (const g of this.listGames()) {
       if (!g.adapter || !kinds.includes(g.adapter) || g.missing) continue;
@@ -389,15 +368,15 @@ export class AchievementService {
       this.events.emit('changed', g.id);
     }
   }
-  /** Confere os desbloqueios de um jogo que veio da internet (chamado quando o jogo fecha). */
   async refreshRemote(id: string) {
     let r; try { r = this.row(id); } catch { return; }
     if (adapterById(r.adapter)?.remote) await this.syncUnlocks(id).catch(() => {});
   }
   async start() {
-    for (const r of this.db.prepare('SELECT id, title, install_dir, exe FROM installed_game WHERE catalog_id IS NULL').all() as { id: string; title: string; install_dir: string; exe: string | null }[]) {
-      if (r.title.toLowerCase() !== basename(r.install_dir).toLowerCase()) continue;
-      const name = steamManifest(r.install_dir, r.exe)?.name;
+    for (const r of this.db.prepare('SELECT id, title, install_dir, exe, adapter FROM installed_game WHERE catalog_id IS NULL').all() as { id: string; title: string; install_dir: string; exe: string | null; adapter: string | null }[]) {
+      const folder = basename(r.install_dir), wrong = !!r.adapter && !ADAPTER_CONSOLE[r.adapter] && r.title === adapterById(r.adapter)?.label;
+      if (!wrong && r.title.toLowerCase() !== folder.toLowerCase()) continue;
+      const name = steamManifest(r.install_dir, r.exe)?.name ?? (wrong ? folder : null);
       if (name && name !== r.title) this.db.prepare('UPDATE installed_game SET title = ? WHERE id = ?').run(name, r.id);
     }
     for (const r of this.db.prepare(`SELECT g.id, g.install_dir, g.exe, g.source_repo, c.repo FROM installed_game g LEFT JOIN catalog_game c ON c.id = g.catalog_id
@@ -410,7 +389,6 @@ export class AchievementService {
     this.detectAdapters();
     for (const g of this.listGames()) {
       if (!g.adapter || g.missing) continue;
-      // Sem a lista do jogo (nenhuma conquista vinda dela, só as conhecidas pelo desbloqueio): tenta buscar de novo.
       if (adapterById(g.adapter)?.refreshDefs || !this.db.prepare('SELECT 1 FROM achievement_def WHERE game_id = ? AND sort < ? LIMIT 1').get(g.id, AUTO_SORT)) await this.syncDefinitions(g.id);
       if (Date.now() - Number(kvGet(this.db, `ach.rarityAt.${g.id}`) ?? 0) > 3 * 86400_000) await this.syncRarity(g.id);
       const first = !this.db.prepare('SELECT 1 FROM achievement_unlock WHERE game_id = ? LIMIT 1').get(g.id);
@@ -420,7 +398,6 @@ export class AchievementService {
   }
   stop() { for (const id of [...this.watching.keys()]) this.unwatch(id); }
 
-  /** Conquistas recentes, como notificações: somem sozinhas depois de FEED_DAYS dias ou quando a pessoa apaga. */
   recentUnlocks(limit = 8): RecentUnlock[] {
     const since = Date.now() - FEED_DAYS * 86400_000, hidden = this.hiddenFeed();
     return (this.db.prepare(`SELECT u.game_id, g.title game, u.ach_id, COALESCE(d.name, 'Conquista #' || u.ach_id) name, d.points, d.image, COALESCE(u.unlocked_at, u.seen_at) at
@@ -430,7 +407,6 @@ export class AchievementService {
       .map(r => ({ gameId: r.game_id, gameTitle: r.game, achId: r.ach_id, name: r.name, points: r.points, at: r.at, icon: r.image ? `data:${imgType(r.image)};base64,${Buffer.from(r.image).toString('base64')}` : null }));
   }
   private hiddenFeed() { try { return new Set(JSON.parse(kvGet(this.db, 'ach.feed.hidden') ?? '[]') as string[]); } catch { return new Set<string>(); } }
-  /** Tira conquistas da lista de recentes (todas, se nenhuma for passada). Elas continuam desbloqueadas no jogo. */
   dismissRecent(keys?: { gameId: string; achId: number }[]) {
     const since = Date.now() - FEED_DAYS * 86400_000;
     const live = new Set((this.db.prepare('SELECT game_id, ach_id FROM achievement_unlock WHERE COALESCE(unlocked_at, seen_at) >= ?').all(since) as { game_id: string; ach_id: number }[]).map(r => `${r.game_id}:${r.ach_id}`));

@@ -45,6 +45,20 @@ describe('biblioteca guarda jogos desinstalados', async () => {
     expect(db.prepare('SELECT COUNT(*) n FROM achievement_unlock WHERE game_id = ?').get(g.id)).toEqual({ n: 1 });
   });
 
+  it('jogo da Steam entra com o nome do jogo, não "Steam"', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    const lib = tmp(), dir = join(lib, 'steamapps', 'common', 'Moonlighter 2 The Endless Vault');
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'Moonlighter2.exe'), 'x');
+    writeFileSync(join(lib, 'steamapps', 'appmanifest_2350790.acf'), '"AppState"\n{\n\t"appid"\t\t"2350790"\n\t"name"\t\t"Moonlighter 2: The Endless Vault"\n\t"installdir"\t\t"Moonlighter 2 The Endless Vault"\n}\n');
+    const db = openDb(':memory:'), svc = new AchievementService(db, tmp());
+    const g = await svc.addGame(dir);
+    expect(g).toMatchObject({ title: 'Moonlighter 2: The Endless Vault', adapter: 'steam' });
+    db.prepare("UPDATE installed_game SET title = 'Steam' WHERE id = ?").run(g.id);
+    await svc.start();
+    expect(svc.getGame(g.id).title).toBe('Moonlighter 2: The Endless Vault');
+  });
+
   it('crack reinstalado (mesmo appid, outro .exe) também é reconhecido', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
     const db = openDb(':memory:'), svc = new AchievementService(db, tmp());
