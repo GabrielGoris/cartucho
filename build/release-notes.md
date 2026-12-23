@@ -1,11 +1,10 @@
-## Cartucho 1.7.3
+## Cartucho 1.8.0
 
 ### Novo
 
-- **Biblioteca sem instalar:** segure **Instalar** (A / Enter ou o clique do mouse) para abrir o menu com **Adicionar à biblioteca** e guardar o jogo para depois. A opção também fica em **Mais opções**. O jogo aparece na biblioteca como "não instalado" e sai dessa lista sozinho quando você instala.
+- **Imagens e fundo para mais jogos:** quando o LaunchBox não tem capturas de tela ou imagem de fundo de um jogo do catálogo, o Cartucho usa as do IGDB. Vale para a tela do jogo e para o fundo dos hubs.
+- **Catálogo extra bem maior:** mais de 900 recomps e ports achados no GitHub que não estão em outras listas, com nome, console e capa conferidos e sem ferramentas, mods ou golpes.
 
 ### Correções
 
-- **Instalação travada no Windows Defender:** a verificação agora mostra os segundos e, se passar de 2 minutos, o Cartucho segue com a instalação. A proteção em tempo real do Windows continua de olho no jogo.
-- **Download parado:** se o download ficar 1 minuto sem receber nada, o Cartucho avisa e libera para tentar de novo, em vez de ficar preso.
-- **Capas no catálogo:** jogos do catálogo extra sem capa agora usam a capa do IGDB.
+- **Jogos da Steam com o nome certo:** um jogo adicionado de uma pasta da Steam (ou da GOG) entrava com o nome "Steam". Agora entra com o nome do jogo, e os que já estavam assim são corrigidos sozinhos ao abrir o Cartucho.
