@@ -411,6 +411,12 @@ export function createRouter(deps: RouterDeps) {
         else db.prepare('DELETE FROM wanted_game WHERE catalog_id = ?').run(input.catalogId);
       }),
       get: t.procedure.input(z.object({ id: z.string() })).query(({ input }) => ach.getGame(input.id)),
+      rename: t.procedure.input(z.object({ id: z.string(), title: z.string() })).mutation(({ input }) => {
+        const title = input.title.replace(/\s+/g, ' ').trim().slice(0, 120);
+        if (!title) throw new Error(tt('O nome não pode ficar vazio.'));
+        ach.patchGame(input.id, { title });
+        return ach.getGame(input.id);
+      }),
       chooseExe: t.procedure.input(z.object({ id: z.string() })).mutation(async ({ input }) => {
         const g = ach.getGame(input.id);
         const file = await pick(tt('Qual programa abre {0}?', { 0: g.title }), ['openFile'], { defaultPath: g.installDir, filters: process.platform === 'win32' ? [{ name: 'Programas', extensions: ['exe', 'bat', 'lnk'] }] : [] });

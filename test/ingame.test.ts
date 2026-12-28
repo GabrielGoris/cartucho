@@ -1,5 +1,8 @@
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { Combos, padKeys, rarePage, safeName } from '../src/main/ingame';
+import { Combos, moveShotFolder, padKeys, rarePage, safeName } from '../src/main/ingame';
 import { bindsFor, HOLD, readAllBinds } from '../src/shared/binds';
 import { moveTo, ownedBy, xinputButtons } from '../src/main/win32';
 import { mergeSessions } from '../src/main/play';
@@ -53,6 +56,17 @@ describe('atalhos do controle durante o jogo', () => {
   it('nome da pasta das capturas sem caracteres proibidos no Windows', () => {
     expect(safeName('Zelda: Majora\'s Mask?')).toBe("Zelda Majora's Mask");
     expect(safeName('...')).toBe('Jogo');
+  });
+
+  it('capturas acompanham o jogo quando o nome muda', () => {
+    const root = mkdtempSync(join(tmpdir(), 'cartucho-shots-'));
+    mkdirSync(join(root, 'Jogo 1.2')); writeFileSync(join(root, 'Jogo 1.2', 'a.png'), 'x'); writeFileSync(join(root, 'Jogo 1.2', 'b.png'), 'x');
+    moveShotFolder(root, 'Jogo 1.2', 'Jogo');
+    expect(readdirSync(join(root, 'Jogo')).sort()).toEqual(['a.png', 'b.png']);
+    mkdirSync(join(root, 'Outro')); writeFileSync(join(root, 'Outro', 'a.png'), 'y');
+    moveShotFolder(root, 'Outro', 'Jogo');
+    expect(readdirSync(join(root, 'Jogo')).sort()).toEqual(['a (2).png', 'a.png', 'b.png']);
+    expect(existsSync(join(root, 'Outro'))).toBe(false);
   });
 
   it('leva a janela do jogo para o monitor do Cartucho', () => {

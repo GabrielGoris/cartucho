@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTRPC } from '../trpc';
 import { SELF_INSTALL_NOTE, STATUS_LABEL } from '@shared/consoles';
-import { Glyph, isDown, LONG_PRESS_MS as HOLD_MS, useKeys, type Key } from '../lib/input';
+import { Glyph, isDown, lastInput, LONG_PRESS_MS as HOLD_MS, useKeys, type Key } from '../lib/input';
 import { openWeb } from '../lib/web';
 import { askConfirm } from '../lib/dialogs';
 import { sfx } from '../lib/sfx';
@@ -14,6 +14,7 @@ import { useGameProgress, type HubGame } from '../hubs/data';
 import type { DOpt } from './Discover';
 import type { GameAchievements as GameAchievementsData } from '@shared/types';
 import { WineDialog } from './WineDialog';
+import { Osk } from './Osk';
 import { getLang, tt } from '@shared/i18n';
 import { fmtPct, isRare } from '@shared/rarity';
 
@@ -55,6 +56,15 @@ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true,
     });
   };
   const plat = useMutation(trpc.games.changePlatform.mutationOptions({ onSuccess: () => void qc.invalidateQueries() }));
+  const [name, setName] = useState<string | null>(null);
+  const [nameOsk, setNameOsk] = useState(false);
+  const rename = useMutation(trpc.games.rename.mutationOptions({ onSuccess: () => void qc.invalidateQueries(), onError: e => setNote(e.message) }));
+  const startRename = () => { if (!inst) return; sfx.play('ok'); setName(g.title); setNameOsk(lastInput() === 'pad'); };
+  const endRename = (save: boolean) => {
+    const v = name?.replace(/\s+/g, ' ').trim();
+    setName(null); setNameOsk(false);
+    if (save && inst && v && v !== g.title) rename.mutate({ id: inst.id, title: v });
+  };
   const coverDone = (msg: string) => { setNote(msg); void qc.invalidateQueries({ queryKey: trpc.art.get.pathKey() }); };
   const pickCover = useMutation(trpc.art.pickCover.mutationOptions({ onSuccess: ok => { if (ok) coverDone(tt('Capa trocada.')); }, onError: e => setNote(e.message) }));
   const resetCover = useMutation(trpc.art.resetCover.mutationOptions({ onSuccess: () => coverDone(tt('Capa original de volta.')), onError: e => setNote(e.message) }));
@@ -72,6 +82,7 @@ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true,
     ...(inst && !inst.missing && !base.some(o => o.k === 'relink') ? [{ k: '__dir', l: tt('Trocar a pasta') }] : []),
     ...(inst && !inst.missing && inst.exe && /Windows|Linux/.test(navigator.userAgent) ? [{ k: '__lnk', l: tt('Atalho na Área de Trabalho') }] : []),
     ...(inst && !inst.missing && inst.exe && navigator.userAgent.includes('Linux') && /\.(exe|bat|cmd|lnk)$/i.test(inst.exe) ? [{ k: '__wine', l: tt('Opções do Wine') }] : []),
+    ...(inst ? [{ k: '__rename', l: tt('Mudar o nome') }] : []),
     ...(inst && !g.catalog ? [{ k: '__plat', l: tt('Trocar a plataforma') }] : []),
     ...(caps.length ? [{ k: '__shots', l: tt('Abrir pasta das capturas') }] : []),
     ...(g.console ? [{ k: '__cover', l: tt('Trocar a capa') }] : []),
@@ -102,7 +113,7 @@ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true,
   const [view, setView] = useState<number | null>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
-  useEffect(() => { setNote(null); setZone('acts'); setAi(0); setSi(0); setView(null); setMore(false); setHold(false); stopHold(); scroll.current?.scrollTo({ top: 0 }); }, [g.key]);
+  useEffect(() => { setNote(null); setZone('acts'); setAi(0); setSi(0); setView(null); setMore(false); setHold(false); stopHold(); setName(null); setNameOsk(false); scroll.current?.scrollTo({ top: 0 }); }, [g.key]);
   useEffect(() => { if (ai >= shown.length && shown.length) setAi(shown.length - 1); }, [shown.length]);
   useEffect(() => { if (zone === 'score' && !tops.length) setZone('acts'); if ((zone === 'meta' || zone === 'side') && !achs) setZone('acts'); }, [zone, tops.length, !!achs]);
 
@@ -118,7 +129,7 @@ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true,
 
   const mv = (f: () => void) => { sfx.play('move'); f(); };
   const goSide = (from: Zone) => { sfx.play('ok'); sideFrom.current = from; setZone('side'); };
-  const runOpt = (o: DOpt | undefined) => { if (!o) return; setMore(false); if (o.k === '__lnk') { sfx.play('ok'); lnk.mutate({ id: inst!.id }); } else if (o.k === '__wine') { sfx.play('ok'); setWine(true); } else if (o.k === '__dir') { sfx.play('ok'); dir.mutate({ id: inst!.id }); } else if (o.k === '__plat') { sfx.play('ok'); plat.mutate({ id: inst!.id }); } else if (o.k === '__shots') { sfx.play('ok'); openShots.mutate({ title: g.title }); } else if (o.k === '__cover') changeCover(); else if (o.k === '__coverReset') { sfx.play('ok'); resetCover.mutate({ console: g.console!, title: g.title }); } else run(o.k, g); };
+  const runOpt = (o: DOpt | undefined) => { if (!o) return; setMore(false); if (o.k === '__lnk') { sfx.play('ok'); lnk.mutate({ id: inst!.id }); } else if (o.k === '__wine') { sfx.play('ok'); setWine(true); } else if (o.k === '__dir') { sfx.play('ok'); dir.mutate({ id: inst!.id }); } else if (o.k === '__plat') { sfx.play('ok'); plat.mutate({ id: inst!.id }); } else if (o.k === '__shots') { sfx.play('ok'); openShots.mutate({ title: g.title }); } else if (o.k === '__rename') startRename(); else if (o.k === '__cover') changeCover(); else if (o.k === '__coverReset') { sfx.play('ok'); resetCover.mutate({ console: g.console!, title: g.title }); } else run(o.k, g); };
   const pressInstall = () => {
     stopHold();
     const t0 = performance.now();
@@ -130,7 +141,7 @@ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true,
   const act = (j: number) => { const o = shown[j]; if (o?.k === '__more') { sfx.play(more ? 'back' : 'ok'); setMi(0); setMore(!more); } else runOpt(o); };
 
   useKeys((k: Key) => {
-    if (wine) return;
+    if (wine || name != null) return;
     const R = k === 'ArrowRight', L = k === 'ArrowLeft', U = k === 'ArrowUp', D = k === 'ArrowDown';
     if (view != null) {
       if (k === 'X' && view < caps.length) return askDrop(view);
@@ -210,7 +221,12 @@ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true,
         <div className="gv-hero">
           <span className="gv-cover" role="button" tabIndex={-1} title={tt('Trocar a capa')} onClick={changeCover}><GameArt title={g.title} console={g.console} platformName={g.platformName} fallback={g.coverUrl} variant="cover" done={!!inst?.achievements?.complete} />{g.console && <span className="gv-cover-edit">{tt('Trocar a capa')}</span>}</span>
           <div className="gv-head">
-            {logo && art.logo ? <img className="gv-logo" src={art.logo} alt={g.title} /> : <h1>{g.title}</h1>}
+            {name != null
+              ? <input className="gv-name" autoFocus value={name} maxLength={120} spellCheck={false} aria-label={tt('Nome do jogo')} onChange={e => setName(e.target.value)}
+                  onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); endRename(true); } else if (e.key === 'Escape') { e.preventDefault(); endRename(false); } }}
+                  onBlur={() => { if (!nameOsk) endRename(true); }} />
+              : logo && art.logo ? <img className="gv-logo" src={art.logo} alt={g.title} onDoubleClick={startRename} title={inst ? tt('Clique duas vezes para mudar o nome') : undefined} />
+              : <h1 onDoubleClick={startRename} title={inst ? tt('Clique duas vezes para mudar o nome') : undefined}>{g.title}</h1>}
             {(meta || achs) && <div className="gv-metarow">{meta && <p className="gv-meta">{meta}</p>}
               {achs && <button className={`gv-achpill ${zone === 'meta' ? 'on' : ''} ${inst?.achievements?.complete ? 'done' : ''}`} onClick={() => goSide('meta')}>
                 <span className="gv-achpill-ic">{inst?.achievements?.complete ? '🏆' : '★'}</span>{inst?.achievements?.complete ? tt('100% · {0} conquistas', { 0: achs.list.length }) : achs.complete ? tt('{0}/{1} conquistas', { 0: achs.list.filter(a => a.unlockedAt != null).length, 1: achs.list.length }) : tt('{0} conquistas', { 0: achs.list.filter(a => a.unlockedAt != null).length })}</button>}</div>}
@@ -307,6 +323,7 @@ export function GameView({ theme, g, opts: base, run, onBack, self, logo = true,
       {view != null && shots[view] && (
         <div className="gv-view" onClick={() => setView(null)}><img src={shots[view]} alt="" /><span>{view < caps.length ? tt('Sua captura · ') : ''}{view + 1} / {shots.length}</span></div>
       )}
+      {nameOsk && name != null && <Osk value={name} onChange={setName} label={tt('Nome do jogo')} onDone={() => endRename(true)} onCancel={() => endRename(false)} />}
       {wine && inst && <WineDialog id={inst.id} title={g.title} onClose={() => setWine(false)} />}
     </div>
   );

@@ -12,7 +12,7 @@ const gameDir = (files: Record<string, string>) => {
 
 describe('biblioteca guarda jogos desinstalados', async () => {
   const { openDb } = await import('../src/main/db');
-  const { AchievementService, matchKeys } = await import('../src/main/achievements/service');
+  const { AchievementService, matchKeys, tidyFolderName } = await import('../src/main/achievements/service');
   afterEach(() => vi.unstubAllGlobals());
 
   const history = (db: ReturnType<typeof openDb>, id: string) => {
@@ -57,6 +57,44 @@ describe('biblioteca guarda jogos desinstalados', async () => {
     db.prepare("UPDATE installed_game SET title = 'Steam' WHERE id = ?").run(g.id);
     await svc.start();
     expect(svc.getGame(g.id).title).toBe('Moonlighter 2: The Endless Vault');
+    svc.patchGame(g.id, { title: 'Moonlighter 2' });
+    await svc.start();
+    expect(svc.getGame(g.id).title).toBe('Moonlighter 2');
+  });
+
+  it('nome do jogo sem número de versão, e pelo nome do jogo Unity quando tem', async () => {
+    expect(['ON THY KNEES 1.2', 'Game v1.0.3', 'Cool_Game-v2', 'Thing (1.4b)', 'Demo build 1234', 'Half-Life 2', 'SimCity 2000', '1.2'].map(tidyFolderName))
+      .toEqual(['ON THY KNEES', 'Game', 'Cool_Game', 'Thing', 'Demo', 'Half-Life 2', 'SimCity 2000', '1.2']);
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    const root = tmp(), dir = join(root, 'ON THY KNEES 1.2');
+    mkdirSync(join(dir, 'ON THY KNEES', 'ON THY KNEES_Data'), { recursive: true });
+    writeFileSync(join(dir, 'ON THY KNEES', 'ON THY KNEES.exe'), 'x');
+    writeFileSync(join(dir, 'ON THY KNEES', 'ON THY KNEES_Data', 'app.info'), 'DanMcGrath\nON THY KNEES');
+    const db = openDb(':memory:'), svc = new AchievementService(db, tmp());
+    expect((await svc.addGame(dir)).title).toBe('ON THY KNEES');
+    const named = join(root, 'Pequeno Jogo v0.9');
+    mkdirSync(named); writeFileSync(join(named, 'Game.exe'), 'x');
+    expect((await svc.addGame(named)).title).toBe('Pequeno Jogo');
+  });
+
+  it('tirar da biblioteca e pôr de volta com a pasta renomeada atualiza o nome automático, não o escolhido', async () => {
+    const db = openDb(':memory:'), svc = new AchievementService(db, tmp());
+    const renamed: string[][] = [];
+    svc.events.on('renamed', (_id, from, to) => renamed.push([from, to]));
+    const root = tmp(), d1 = join(root, 'Jogo Legal 1.2');
+    mkdirSync(d1); writeFileSync(join(d1, 'JogoLegal.exe'), 'x');
+    const g = await svc.addGame(d1);
+    db.prepare("UPDATE installed_game SET title = 'Jogo Legal 1.2' WHERE id = ?").run(g.id);
+    svc.rememberKeys(g.id); svc.hideGame(g.id);
+    rmSync(d1, { recursive: true });
+    const d2 = join(root, 'Jogo Legal');
+    mkdirSync(d2); writeFileSync(join(d2, 'JogoLegal.exe'), 'x');
+    const back = await svc.addGame(d2);
+    expect(back).toMatchObject({ id: g.id, title: 'Jogo Legal' });
+    expect(renamed).toEqual([['Jogo Legal 1.2', 'Jogo Legal']]);
+    svc.patchGame(g.id, { title: 'Meu Jogo' });
+    svc.hideGame(g.id);
+    expect((await svc.addGame(d2)).title).toBe('Meu Jogo');
   });
 
   it('crack reinstalado (mesmo appid, outro .exe) também é reconhecido', async () => {

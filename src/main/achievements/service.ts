@@ -1,7 +1,7 @@
 import { EventEmitter } from 'node:events';
-import { existsSync, unwatchFile, watchFile } from 'node:fs';
+import { existsSync, readFileSync, unwatchFile, watchFile } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { basename, dirname, resolve } from 'node:path';
+import { basename, dirname, extname, join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { isSelfInstall } from '@shared/consoles';
 import type { CompleteEvent, ConsoleId, GameAchievements, InstalledGame, InstalledRelease, RecentUnlock, UnlockEvent } from '@shared/types';
@@ -19,6 +19,28 @@ import { steamManifest, windowsAppData } from '../steam';
 import { readPatch } from '../wine/config';
 
 const ADAPTER_CONSOLE: Record<string, ConsoleId> = { 'unleashed-recomp': 'x360', 'marathon-recomp': 'x360', sonic3air: 'other', rsdkv4: 'other' };
+
+export function tidyFolderName(name: string) {
+  const t = name.replace(/[\s._-]*[([]?\b(?:v(?:er(?:sion)?)?\.?\s*)?\d+(?:\.\d+)+[a-z]?[)\]]?\s*$/i, '').replace(/[\s._-]+v\d+\s*$/i, '').replace(/[\s._-]*\(?build\s*\d+\)?\s*$/i, '').trim();
+  return t || name;
+}
+
+export function guessTitle(dir: string, exe: string | null) {
+  const steam = steamManifest(dir, exe)?.name;
+  if (steam) return steam;
+  if (exe) {
+    try {
+      const product = readFileSync(join(dirname(exe), basename(exe, extname(exe)) + '_Data', 'app.info'), 'utf8').split(/\r?\n/)[1]?.trim();
+      if (product) return product;
+    } catch { }
+  }
+  return tidyFolderName(basename(dir));
+}
+
+function autoTitle(title: string, dir: string, adapter: string | null) {
+  if (adapter && !ADAPTER_CONSOLE[adapter] && title === adapterById(adapter)?.label) return true;
+  return tidyFolderName(title).toLowerCase() === tidyFolderName(basename(dir)).toLowerCase();
+}
 
 type GameRow = {
   id: string; catalog_id: string | null; title: string; console: string; install_dir: string; adapter: string | null; added_at: number; cover_url: string | null; platform_name: string | null;
@@ -48,7 +70,7 @@ const msg = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 export class AchievementService {
-  readonly events = new EventEmitter<{ unlock: [UnlockEvent]; changed: [string]; complete: [CompleteEvent] }>();
+  readonly events = new EventEmitter<{ unlock: [UnlockEvent]; changed: [string]; complete: [CompleteEvent]; renamed: [string, string, string] }>();
   private watching = new Map<string, { files: string[]; stop: () => void }>();
   private busy = new Map<string, Promise<number[]>>();
 
@@ -99,6 +121,7 @@ export class AchievementService {
 
   patchGame(id: string, p: { exe?: string | null; sourceRepo?: string | null; release?: InstalledRelease | null; manifest?: Record<string, number> | null; title?: string; console?: string }) {
     const sets: string[] = [], args: (string | null)[] = [];
+    const was = p.title !== undefined ? (this.db.prepare('SELECT title FROM installed_game WHERE id = ?').get(id) as { title: string } | undefined)?.title : undefined;
     if (p.exe !== undefined) { sets.push('exe = ?'); args.push(p.exe); }
     if (p.sourceRepo !== undefined) { sets.push('source_repo = ?'); args.push(p.sourceRepo); }
     if (p.release !== undefined) { sets.push('release_json = ?', 'version = ?'); args.push(p.release ? JSON.stringify(p.release) : null, p.release?.tag ?? null); }
@@ -106,6 +129,7 @@ export class AchievementService {
     if (p.title !== undefined) { sets.push('title = ?'); args.push(p.title); }
     if (p.console !== undefined) { sets.push('console = ?'); args.push(p.console); }
     if (sets.length) this.db.prepare(`UPDATE installed_game SET ${sets.join(', ')} WHERE id = ?`).run(...args, id);
+    if (was !== undefined && p.title !== undefined && was !== p.title) this.events.emit('renamed', id, was, p.title);
     this.events.emit('changed', id);
   }
 
@@ -130,6 +154,10 @@ export class AchievementService {
     const keys = [...new Set([...matchKeys(dir, exe), ...keysOf(r)])];
     this.db.prepare('UPDATE installed_game SET install_dir = ?, exe = ?, uninstalled_at = NULL, hidden_at = NULL, match_keys = ? WHERE id = ?').run(dir, exe, JSON.stringify(keys), id);
     if (p.managed !== undefined) this.db.prepare('UPDATE installed_game SET managed = ? WHERE id = ?').run(p.managed ? 1 : 0, id);
+    if (!r.catalog_id && autoTitle(r.title, r.install_dir, r.adapter)) {
+      const name = guessTitle(dir, exe);
+      if (name !== r.title) this.patchGame(id, { title: name });
+    }
     const found = back ? this.pickAdapter(dir, r.source_repo ?? r.catalog_repo ?? null) : null;
     if (found && found.id !== r.adapter) this.db.prepare('UPDATE installed_game SET adapter = ? WHERE id = ?').run(found.id, id);
     this.patchGame(id, { ...(p.release !== undefined ? { release: p.release } : {}), ...(p.manifest !== undefined ? { manifest: p.manifest } : {}) });
@@ -171,7 +199,7 @@ export class AchievementService {
     const keyList = matchKeys(dir, exe);
     this.db.prepare(`INSERT INTO installed_game (id, catalog_id, title, console, install_dir, adapter, added_at, exe, source_repo, release_json, version, managed, manifest_json)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
-      id, cat?.id ?? null, extra.title ?? cat?.title ?? (adapter && ADAPTER_CONSOLE[adapter.id] ? adapter.label : null) ?? steamManifest(dir, exe)?.name ?? basename(dir),
+      id, cat?.id ?? null, extra.title ?? cat?.title ?? (adapter && ADAPTER_CONSOLE[adapter.id] ? adapter.label : null) ?? guessTitle(dir, exe),
       extra.console ?? cat?.console ?? (adapter ? ADAPTER_CONSOLE[adapter.id] : 'other') ?? 'other', dir, adapter?.id ?? null, Date.now(),
       exe, extra.sourceRepo ?? cat?.repo ?? null, extra.release ? JSON.stringify(extra.release) : null, extra.release?.tag ?? null,
       extra.managed ? 1 : 0, extra.manifest ? JSON.stringify(extra.manifest) : null);
@@ -374,10 +402,9 @@ export class AchievementService {
   }
   async start() {
     for (const r of this.db.prepare('SELECT id, title, install_dir, exe, adapter FROM installed_game WHERE catalog_id IS NULL').all() as { id: string; title: string; install_dir: string; exe: string | null; adapter: string | null }[]) {
-      const folder = basename(r.install_dir), wrong = !!r.adapter && !ADAPTER_CONSOLE[r.adapter] && r.title === adapterById(r.adapter)?.label;
-      if (!wrong && r.title.toLowerCase() !== folder.toLowerCase()) continue;
-      const name = steamManifest(r.install_dir, r.exe)?.name ?? (wrong ? folder : null);
-      if (name && name !== r.title) this.db.prepare('UPDATE installed_game SET title = ? WHERE id = ?').run(name, r.id);
+      if (!autoTitle(r.title, r.install_dir, r.adapter)) continue;
+      const name = guessTitle(r.install_dir, r.exe);
+      if (name && name !== r.title) this.patchGame(r.id, { title: name });
     }
     for (const r of this.db.prepare(`SELECT g.id, g.install_dir, g.exe, g.source_repo, c.repo FROM installed_game g LEFT JOIN catalog_game c ON c.id = g.catalog_id
         WHERE g.exe IS NULL OR (g.source_repo IS NULL AND c.repo IS NOT NULL)`).all() as { id: string; install_dir: string; exe: string | null; source_repo: string | null; repo: string | null }[]) {

@@ -1,6 +1,6 @@
 import { EventEmitter } from 'node:events';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
-import { join, relative, resolve, sep } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { extname, join, relative, resolve, sep } from 'node:path';
 import { app, BrowserWindow, desktopCapturer, type Display, ipcMain, nativeImage, type NativeImage, screen, shell } from 'electron';
 import { type Binds, DEFAULT_BINDS, HOLD, padTokens } from '@shared/binds';
 import { type Desk, moveTo, ownedBy, type Rect, type Win, xinputButtons } from './win32';
@@ -80,7 +80,6 @@ span{display:block;font-size:14px;opacity:.85;margin-top:3px;white-space:nowrap;
 @keyframes out{to{transform:translateY(20px);opacity:0}}
 </style><div class="t">${thumb ? `<img src="data:image/jpeg;base64,${thumb}">` : ''}<div><b>${thumb ? '📷 ' : '⚠ '}${esc(label)}</b><span>${esc(title)}</span></div></div>`;
 
-/** Aviso dos 100% por cima do jogo: dourado, com troféu e brilho passando. */
 const goldPage = (title: string, label: string) => `<!doctype html><meta charset="utf-8"><style>
 html,body{margin:0;background:transparent;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif}
 .t{position:absolute;inset:8px;display:flex;align-items:center;gap:16px;padding:12px 22px 12px 16px;border-radius:16px;overflow:hidden;
@@ -96,7 +95,6 @@ span{display:block;font-size:15px;opacity:.9;margin-top:3px;white-space:nowrap;o
 @keyframes pop{from{transform:scale(.2) rotate(-25deg);opacity:0}}
 </style><div class="t"><div class="tr">🏆</div><div><b>${esc(label)}</b><span>${esc(title)}</span></div></div>`;
 
-/** Conquista rara por cima do jogo: roxo e ciano, com o ícone da conquista e brilhos. */
 export const rarePage = (name: string, label: string, icon: string | null) => `<!doctype html><meta charset="utf-8"><style>
 html,body{margin:0;background:transparent;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif}
 .t{position:absolute;inset:8px;display:flex;align-items:center;gap:16px;padding:12px 22px 12px 12px;border-radius:16px;overflow:hidden;
@@ -128,6 +126,21 @@ export interface InGameDeps {
   sameScreen: () => boolean;
   dirsOf: (id: string) => string[];
   binds: (padId: string) => Binds;
+}
+
+export function moveShotFolder(root: string, from: string, to: string) {
+  const src = join(root, safeName(from)), dst = join(root, safeName(to));
+  if (src.toLowerCase() === dst.toLowerCase() || !existsSync(src)) return;
+  try {
+    if (!existsSync(dst)) { renameSync(src, dst); return; }
+    for (const f of readdirSync(src)) {
+      const ext = extname(f), base = f.slice(0, f.length - ext.length);
+      let out = join(dst, f);
+      for (let n = 2; existsSync(out); n++) out = join(dst, `${base} (${n})${ext}`);
+      renameSync(join(src, f), out);
+    }
+    rmdirSync(src);
+  } catch (e) { log('não consegui mover as capturas', from, '→', to, String(e)); }
 }
 
 export class InGame {
@@ -221,7 +234,6 @@ export class InGame {
     }
   }
 
-  /** Atalhos fixos do teclado durante o jogo (Home e Print Screen). */
   fromKeyboard(a: 'summon' | 'shot') {
     if (this.d.focused()) return;
     if (a === 'summon') { log('Cartucho chamado pelo teclado (Home)'); void this.summon(); }
@@ -302,6 +314,8 @@ export class InGame {
 
   folder(title: string) { return join(this.d.root, safeName(title)); }
 
+  moveShots(from: string, to: string) { moveShotFolder(this.d.root, from, to); }
+
   private async display(fg: Win | null): Promise<Display> {
     if (fg) {
       try {
@@ -355,12 +369,10 @@ export class InGame {
     } finally { this.busy = false; }
   }
 
-  /** Fechou os 100% durante o jogo: o aviso dourado aparece por cima dele. */
   celebrate(title: string, label: string) {
     try { this.toast(screen.getDisplayNearestPoint(screen.getCursorScreenPoint()), null, title, label, true); } catch { }
   }
 
-  /** Conquista rara destravada durante o jogo: aviso próprio por cima dele (as comuns não aparecem por cima). */
   rare(name: string, label: string, icon: string | null) {
     try { this.toast(screen.getDisplayNearestPoint(screen.getCursorScreenPoint()), null, name, label, true, rarePage(name, label, icon)); } catch { }
   }
