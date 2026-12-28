@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "gerado": "2026-12-21T16:11:39.091Z",
+ "gerado": "2026-12-28T17:16:09.963Z",
  "jogos": [
   {
    "repos": [
@@ -60,6 +60,14 @@
   },
   {
    "repos": [
+    "dalves408/mvsc2-recomp"
+   ],
+   "procurar": [
+    "bot_learned.txt"
+   ]
+  },
+  {
+   "repos": [
     "deadinside28/bloodborne_pc"
    ],
    "procurar": [
@@ -68,20 +76,18 @@
   },
   {
    "repos": [
-    "Dittobyte/Recompia"
-   ],
-   "procurar": [
-    "achievement-counts.json",
-    "achievements.json",
-    "earned.tsv"
-   ]
-  },
-  {
-   "repos": [
     "djrobson5/Hellmouth-buffy-recomp"
    ],
    "procurar": [
     "achievements.txt"
+   ]
+  },
+  {
+   "repos": [
+    "emurphy04/LBPPC"
+   ],
+   "procurar": [
+    "learned_words.txt"
    ]
   },
   {
@@ -204,6 +210,14 @@
   },
   {
    "repos": [
+    "hruayala/openkami"
+   ],
+   "procurar": [
+    "test_page_trophies.ini"
+   ]
+  },
+  {
+   "repos": [
     "iMrBurn/wwe12-pc"
    ],
    "procurar": [
@@ -217,6 +231,20 @@
    "procurar": [
     "achievements.txt"
    ]
+  },
+  {
+   "repos": [
+    "koenhendriks/SSX3-recomp"
+   ],
+   "procurar": [
+    "ssx3-achievements.json"
+   ]
+  },
+  {
+   "repos": [
+    "linkssy2/Hellboy-The-Science-of-Evil-BPRD-Edition"
+   ],
+   "nota": "formato binário: achievements.bin"
   },
   {
    "repos": [
@@ -299,6 +327,7 @@
    ],
    "procurar": [
     "achievement-rewards.txt",
+    "achievements-report-test.txt",
     "achievements.txt"
    ]
   },
@@ -419,6 +448,20 @@
   },
   {
    "repos": [
+    "TGP482/FCIP-XEXRecomp"
+   ],
+   "nota": "formato binário: achievements.dat"
+  },
+  {
+   "repos": [
+    "TheRealAfsan/Enter-the-Matrix-Remastered"
+   ],
+   "procurar": [
+    "achievements.json"
+   ]
+  },
+  {
+   "repos": [
     "vascon-es/lego-dimensions-pc"
    ],
    "nota": "formato binário: trophies.dat"
@@ -429,6 +472,14 @@
    ],
    "procurar": [
     "achievements.toml"
+   ]
+  },
+  {
+   "repos": [
+    "wusel-engine/wusel-engine"
+   ],
+   "procurar": [
+    "earned.json"
    ]
   },
   {
