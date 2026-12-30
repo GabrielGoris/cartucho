@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { centerOnSquare, exeHasIcon, pngToIco } from './exeicon';
 import { app, Menu, nativeImage, shell, Tray } from 'electron';
 import { kvGet, kvSet, type DB } from './db';
 import type { Player } from './play';
@@ -36,7 +37,7 @@ export class Background {
   quitting = false;
   hiddenStart = false;
 
-  constructor(private db: DB, private ctl: () => WinCtl | null, private player: Player, private games: AchievementService, private icon: string) {
+  constructor(private db: DB, private ctl: () => WinCtl | null, private player: Player, private games: AchievementService, private icon: string, private cover: (id: string) => Promise<Buffer | null> = async () => null) {
     app.on('before-quit', () => { this.quitting = true; });
   }
 
@@ -91,7 +92,22 @@ export class Background {
     return true;
   }
 
-  shortcut(id: string) {
+  private async coverIcon(id: string): Promise<string | null> {
+    const buf = await this.cover(id).catch(() => null);
+    if (!buf) return null;
+    const img = nativeImage.createFromBuffer(buf);
+    if (img.isEmpty()) return null;
+    const { width, height } = img.getSize(), size = 256, k = size / Math.max(width, height);
+    const fit = img.resize({ width: Math.max(1, Math.round(width * k)), height: Math.max(1, Math.round(height * k)), quality: 'best' });
+    const s = fit.getSize();
+    const square = nativeImage.createFromBitmap(centerOnSquare(fit.toBitmap(), s.width, s.height, size), { width: size, height: size });
+    const dir = join(app.getPath('userData'), 'icons'), file = join(dir, `${id}.ico`);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(file, pngToIco(square.toPNG(), size));
+    return file;
+  }
+
+  async shortcut(id: string) {
     const g = this.games.getGame(id);
     const name = g.title.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '').trim() || 'Jogo';
     if (process.platform === 'linux') {
@@ -108,7 +124,8 @@ export class Background {
     if (process.platform !== 'win32') throw new Error(tt('Atalhos só no Windows por enquanto.'));
     const file = join(app.getPath('desktop'), `${name}.lnk`);
     const args = `${app.isPackaged ? '' : `"${app.getAppPath()}" `}--play ${id}`;
-    const ok = shell.writeShortcutLink(file, { target: process.execPath, args, description: `${g.title} pelo Cartucho`, ...(g.exe ? { icon: g.exe, iconIndex: 0 } : {}) });
+    const own = g.exe && /\.exe$/i.test(g.exe) && exeHasIcon(g.exe) ? g.exe : await this.coverIcon(id);
+    const ok = shell.writeShortcutLink(file, { target: process.execPath, args, description: `${g.title} pelo Cartucho`, ...(own ? { icon: own, iconIndex: 0 } : {}) });
     if (!ok) throw new Error(tt('Não consegui criar o atalho na Área de Trabalho.'));
     return file;
   }

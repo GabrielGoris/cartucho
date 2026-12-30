@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { dirname, join, normalize, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { app, BrowserWindow, globalShortcut, net, protocol, shell } from 'electron';
@@ -215,7 +216,15 @@ void app.whenReady().then(async () => {
   const startLink = process.argv.map(parseHorizonDeepLink).find(Boolean);
   if (startLink) horizon.pushLink(startLink);
   setTimeout(() => horizon?.scheduleSync(0), 10_000);
-  bg = new Background(db, () => ctl, player, ach, appIcon() ?? '');
+  bg = new Background(db, () => ctl, player, ach, appIcon() ?? '', async id => {
+    const g = ach.getGame(id);
+    const f = art.coverFile(g.console, g.platformName, g.title);
+    if (f) return readFile(f);
+    const url = g.coverUrl ?? (g.catalogId ? info.coverOf(g.catalogId) : null);
+    if (!url || !/^https:/i.test(url)) return null;
+    const r = await net.fetch(url, { signal: AbortSignal.timeout(15_000) });
+    return r.ok ? Buffer.from(await r.arrayBuffer()) : null;
+  });
   upd = new Updater(() => { if (bg) bg.quitting = true; });
   bg.hiddenStart = startHidden(process.argv) || !!playArg(process.argv);
   bg.apply();
